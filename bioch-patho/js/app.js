@@ -110,14 +110,18 @@ Réponse de l'étudiante : ${mine.trim() || '(aucune)'}${v ? '\nCorrection de Ge
   /* ---------- Réglages ---------- */
   function openSettings() {
     const s = state.settings;
-    modal(`<h3>Réglages</h3>
+    const bg = modal(`<h3>Réglages</h3>
       <p class="note">La clé Gemini sert uniquement aux boutons « Gemini ». Elle reste dans ce navigateur et n'est jamais écrite dans les fichiers de l'application.
       Clé gratuite : <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener"><span class="nw">aistudio.google.com/apikey</span></a> (<span class="nw">Create API key</span>).</p>
       <label>Couleurs de l'application</label><div class="pal-grid">${Object.keys(Palettes.P).map(k => { const p = Palettes.P[k]; return `<button class="pal${k === Palettes.current() ? ' on' : ''}" data-pal="${k}" title="${esc(p.desc)}"><div class="sw" style="background:linear-gradient(135deg, ${p.accent}, ${p.primary})"></div><b>${esc(p.name)}</b><span>${esc(p.desc)}</span></button>`; }).join('')}</div>
       <label for="stKey">Clé API Gemini (propre à ce cours)</label><input id="stKey" type="password" autocomplete="off" value="${esc(s.geminiKey || '')}">
       <label for="stModel">Modèle (laisser vide = <span class="nw">${Gemini.DEFAULT_MODEL}</span>)</label><input id="stModel" value="${esc(s.geminiModel || '')}">
       <div class="row" style="margin-top:20px"><button class="btn primary" data-act="save">Enregistrer</button><button class="btn" data-act="test">Tester la connexion</button><button class="btn" data-act="reset">Effacer les scores</button><button class="btn" data-act="close">Fermer</button></div>
-      <p class="note" id="stMsg"></p>`, {
+      <p class="note" id="stMsg"></p>
+      <label>Ma progression</label>
+      <p class="note">Elle est enregistrée dans ce navigateur. Pour la transférer (ordinateur → tablette, version locale → site), exportez-la ici puis importez le fichier sur l'autre appareil. La clé Gemini n'est jamais incluse.</p>
+      <div class="row"><button class="btn" data-act="export"><i class="fa-solid fa-download"></i> Exporter ma progression</button><button class="btn" data-act="import"><i class="fa-solid fa-upload"></i> Importer</button></div>
+      <input type="file" id="stImport" accept=".json,application/json" hidden>`, {
       save: bg => { s.geminiKey = bg.querySelector('#stKey').value.trim(); s.geminiModel = bg.querySelector('#stModel').value.trim(); save(); toast('Réglages enregistrés'); if (!$('#planView').classList.contains('hidden')) renderPlan(); },
       test: bg => {
         s.geminiKey = bg.querySelector('#stKey').value.trim(); s.geminiModel = bg.querySelector('#stModel').value.trim(); save();
@@ -125,7 +129,37 @@ Réponse de l'étudiante : ${mine.trim() || '(aucune)'}${v ? '\nCorrection de Ge
         Gemini.test().then(r => { m.textContent = r.ok ? 'Connexion réussie (modèle ' + r.model + ').' : 'Réponse inattendue.'; }).catch(e => { m.textContent = e.message; }).finally(done);
         return true;
       },
-      reset: () => { state.stats = {}; save(); renderPicker(); toast('Scores effacés'); }
+      reset: () => { state.stats = {}; save(); renderPicker(); toast('Scores effacés'); },
+      export: () => { exportProgress(); return true; },
+      import: bg => { bg.querySelector('#stImport').click(); return true; }
+    });
+    bg.querySelector('#stImport').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) importProgress(f); };
+  }
+
+  /* ---------- Export / import de la progression (sans la clé Gemini) ---------- */
+  function exportProgress() {
+    const copie = JSON.parse(JSON.stringify(state));
+    if (copie.settings) { delete copie.settings.geminiKey; }
+    const blob = new Blob([JSON.stringify({ app: 'biochPatho', format: 1, date: new Date().toISOString(), state: copie })], { type: 'application/json' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+    a.download = 'biochpatho-progression-' + new Date().toISOString().slice(0, 10) + '.json';
+    document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    toast('Progression exportée');
+  }
+  function importProgress(f) {
+    f.text().then(t => {
+      let j; try { j = JSON.parse(t); } catch (e) { j = null; }
+      if (!j || j.app !== 'biochPatho' || !j.state || typeof j.state !== 'object') { toast('Ce fichier n\'est pas une progression BIOCH PATHO'); return; }
+      const quand = new Date(j.date).toLocaleDateString('fr-BE');
+      modal(`<h3>Importer la progression ?</h3><p class="note">La progression actuelle de cet appareil sera remplacée par celle exportée le ${esc(quand)}. Votre clé Gemini et vos réglages actuels sont conservés.</p>
+        <div class="row" style="margin-top:18px"><button class="btn primary" data-act="ok">Importer</button><button class="btn" data-act="close">Annuler</button></div>`, {
+        ok: () => {
+          const garde = state.settings || {};
+          state = Object.assign({ settings: {}, chapter: null, stats: {}, prog: {}, errs: [], plan: {}, exams: [] }, j.state);
+          state.settings = Object.assign({}, j.state.settings || {}, { geminiKey: garde.geminiKey || '', geminiModel: garde.geminiModel || '' });
+          save(); toast('Progression importée'); setTimeout(() => location.reload(), 700);
+        }
+      });
     });
   }
   $('#btnSettings').onclick = openSettings;
