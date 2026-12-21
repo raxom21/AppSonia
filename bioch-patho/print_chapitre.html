@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<title>Biochimie pathologique · Synthèse de chapitre</title>
+<link rel="stylesheet" href="vendor/jost/jost.css">
+<link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/palettes.js"></script>
+<script>Palettes.apply(new URLSearchParams(location.search).get("palette") || undefined);</script>
+<style>
+  /* Synthèse PDF d'un chapitre : print_chapitre.html?ch=<id>. Même charte que print.html (synthèse globale). */
+  @page { size: A4; margin: 15mm 14mm 16mm; }
+  body { background: #fff; font-size: 10.4pt; line-height: 1.6; } body::before { display: none; } .synth { max-width: none; } .panel, .card { box-shadow: none; } .lead { background: #faf3ea; font-size: 11pt; }
+  .head { border-left: 6px solid var(--accent); padding: 4mm 0 4mm 10mm; margin-bottom: 6mm; }
+  .head .k { letter-spacing: .25em; text-transform: uppercase; color: var(--accent); font-size: 9.5pt; }
+  .head h1 { font-weight: 500; font-size: 26pt; margin: 4px 0 6px; line-height: 1.12; }
+  .head p { color: var(--ink2); margin: 4px 0; max-width: 165mm; }
+  .bar { height: 8px; background: var(--grad); border-radius: 4px; display: inline-block; vertical-align: middle; margin: 0 6px; }
+  .synth h3 { font-size: 14pt; margin: 16px 0 6px; page-break-after: avoid; }
+  .synth h4 { font-size: 11.5pt; page-break-after: avoid; }
+  .fig, .key, .trap, .tip, .ex, .tbl, tr, .ann { page-break-inside: avoid; }
+  .fig { padding: 8px; background: #fff; }
+  .tbl { font-size: 9.6pt; }
+  .ex { background: #fff; }
+  .ex .ans { display: block !important; background: var(--accent-soft); }
+  h3.part { color: var(--accent); border-bottom: 1px solid var(--line); page-break-before: always; }
+  h3.part.first { page-break-before: auto; }
+  .qa { margin: 6px 0 10px; } .qa b { color: var(--accent); }
+  .ann { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; margin: 8px 0; }
+  .ann .src { font-size: 8.6pt; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  .ann .q { font-weight: 500; margin: 2px 0 4px; }
+  .ann .err { margin-top: 6px; padding: 5px 9px; border-left: 3px solid #b3261e; background: #fbeceb; font-size: 9.6pt; }
+  .ann .err b { color: #b3261e; }
+  .toc-mini { columns: 2; font-size: 9.6pt; margin: 6px 0 0; padding-left: 18px; }
+  .lvl-title { font-size: 11pt; margin: 12px 0 4px; color: var(--ink2); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker>
+  <marker id="ahw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker>
+</defs></svg>
+<div id="doc"></div>
+<script src="js/core.js"></script>
+<script src="data/ch01.js"></script>
+<script src="data/ch03.js"></script>
+<script src="data/ch04.js"></script>
+<script src="data/ch05.js"></script>
+<script src="data/ch06a.js"></script>
+<script src="data/ch06b.js"></script>
+<script src="data/ch07.js"></script>
+<script src="data/ch08.js"></script>
+<script src="data/ch10a.js"></script>
+<script src="data/ch10b.js"></script>
+<script src="data/ch11a.js"></script>
+<script src="data/ch11b.js"></script>
+<script src="data/ch11c.js"></script>
+<script src="data/expert.js"></script>
+<script src="data/complements.js"></script>
+<script src="data/enrichissement1.js"></script>
+<script src="data/annales_tuyaux.js"></script>
+<script src="data/methode.js"></script>
+<script src="data/essentiel.js"></script>
+<script>
+(function () {
+  const id = new URLSearchParams(location.search).get('ch') || BP.list()[0].id;
+  const c = BP.get(id);
+  const all = BP.list(), max = Math.max(...all.map(x => x.freq));
+  const rank = all.slice().sort((a, b) => b.freq - a.freq).findIndex(x => x.id === id) + 1;
+  const ann = (BP.ANN || {})[id] || [];
+  const ex = c.exercises.slice().sort((a, b) => a.lvl - b.lvl);
+  const nErr = ann.filter(a => a.err).length;
+  const g = (BP.GUIDE || {})[id];
+  const parts = [['Comment travailler ce chapitre', g], ['Synthèse du cours', true], ['Annales et tuyaux vérifiés', ann.length], ['Exercices résolus', ex.length], ['Questions courtes', c.short.length], ['Grandes questions', c.open.length]].filter(p => p[1]);
+  document.title = `BIOCH PATHO · Chapitre ${c.num} · ${c.title}`;
+  let h = `<section class="head">
+    <div class="k">Biochimie pathologique · Pr Piagnerelli · Chapitre ${c.num}</div>
+    <h1>${c.title}</h1>
+    <p><b>Poids aux examens</b> <span class="bar" style="width:${Math.round(90 * c.freq / max)}px"></span> ${c.freq} % des points analysés (2011 à 2025), ${rank}<sup>e</sup> chapitre sur ${all.length}.</p>
+    <p>Synthèse tirée des diapositives du cours, complétée par les annales. ${ann.length ? `${ann.length} questions d'examen de ce chapitre sont corrigées dans la partie « Annales et tuyaux vérifiés »${nErr ? `, dont ${nErr} où un tuyau qui circule contient une erreur (encadrés rouges)` : ''}.` : ''}</p>
+    <ol class="toc-mini">${parts.map(p => `<li>${p[0]}</li>`).join('')}</ol>
+  </section>
+  <div class="synth">`;
+  if (g) h += `<h3 class="part first">Comment travailler ce chapitre</h3><p><b>Ce que le professeur demande.</b> ${g.focus}</p>
+    <p><b>Schémas à savoir redessiner :</b> ${g.schema.join(' ; ')}.</p>
+    <div class="key"><b>À savoir par cœur</b><ul>${g.coeur.map(x => `<li>${x}</li>`).join('')}</ul></div>` +
+    g.meth.map(m => `<div class="ex"><h4>Méthode : ${m.t}</h4><p class="meta">${m.quand}</p><ol>${m.steps.map(x => `<li>${x}</li>`).join('')}</ol>
+      <div class="ans"><b>Exemple d'annale.</b> ${m.ex.q}<br><b>Corrigé.</b> ${m.ex.a}</div></div>`).join('');
+  h += `<h3 class="part">Synthèse du cours</h3>${c.synth}`;
+  if (ann.length) h += `<h3 class="part">Annales et tuyaux vérifiés</h3>
+    <p class="meta">Questions réellement posées, avec la réponse attendue contrôlée sur le cours. Les encadrés rouges signalent ce qu'il ne faut pas apprendre dans les tuyaux.</p>` +
+    ann.map(a => `<div class="ann"><div class="src">${a.src}</div><div class="q">${a.q}</div><div>${a.a}</div>${a.err ? `<div class="err"><b>Erreur de tuyau :</b> ${a.err}</div>` : ''}</div>`).join('');
+  if (ex.length) h += `<h3 class="part">Exercices résolus</h3><p class="meta">Du plus guidé au niveau examen. Cherchez d'abord par écrit, puis lisez le corrigé.</p>` +
+    ex.map((x, i) => `<div class="ex"><div class="ex-h"><span class="lvl lvl-${x.lvl}">${BP.LVL[x.lvl]}</span><h4>${i + 1}. ${x.t}</h4></div><div>${x.q}</div><div class="ans"><b>Corrigé.</b> ${x.a}</div></div>`).join('');
+  if (c.short.length) {
+    h += `<h3 class="part">Questions courtes (1 point)</h3>`;
+    [1, 2, 3].forEach(l => { const qs = c.short.filter(q => (q.lvl || 1) === l); if (qs.length) h += `<div class="lvl-title">${BP.LVL[l]} · ${qs.length} question${qs.length > 1 ? 's' : ''}</div>` + qs.map(x => `<div class="qa"><b>Q.</b> ${x.q}<br><b>R.</b> ${x.a}</div>`).join(''); });
+  }
+  if (c.open.length) h += `<h3 class="part">Grandes questions (5 points)</h3>` +
+    c.open.map((o, i) => `<div class="ex"><h4>${i + 1}. ${o.q}</h4><div class="ans"><b>Éléments attendus :</b><ul>${o.grid.map(g => `<li>${g}</li>`).join('')}</ul></div></div>`).join('');
+  h += `</div>`;
+  document.getElementById('doc').innerHTML = h;
+  BP.enrichSynth(document.querySelector('#doc .synth'), id, true);
+  BP.typo(document.getElementById('doc'));
+  document.body.setAttribute('data-ready', '1');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MICROBIO · Bactériologie et virologie</title>
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+  <meta name="theme-color" content="#3a1e14">
+  <script>
+    /* Thème appliqué avant l'affichage pour éviter un flash : choix mémorisé, sinon réglage du système. */
+    (function () {
+      var t = null; try { t = localStorage.getItem('microbioTheme'); } catch (e) {}
+      var q = /[?&]theme=(light|dark)/.exec(location.search); if (q) t = q[1];
+      if (!t) t = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <script src="js/palettes.js"></script>
+  <script>Palettes.apply();</script>
+  <link rel="stylesheet" href="vendor/jost/jost.css">
+  <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+<style id="appsonia-style">
+.appsonia-home{display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;padding:0 16px;min-height:40px;box-sizing:border-box;border-radius:999px;
+  background:#fff;color:#1d2433 !important;font:600 .9rem/1 'Jost','Segoe UI',sans-serif;text-decoration:none !important;
+  letter-spacing:.02em;box-shadow:0 2px 8px rgba(0,0,0,.25);white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.appsonia-home:hover,.appsonia-home:focus-visible{background:#ffe9a8;outline:none}
+.appsonia-home svg{width:16px;height:16px;flex:0 0 auto}
+.appsonia-home .appsonia-court{display:none}
+@media (max-width:700px){.appsonia-home .appsonia-long{display:none}.appsonia-home .appsonia-court{display:inline}.appsonia-home{padding:0 12px}}
+@media print{.appsonia-home{display:none !important}}
+</style>
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="../icones/apple-touch-icon.png">
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(function(){});}</script>
+<script>try{localStorage.setItem('appsoniaDerniere','microbio')}catch(e){}</script>
+</head>
+<body>
+<div class="readbar" id="readbar"></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="appsonia-home" href="../" title="Revenir à l'accueil pour changer d'application"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span class="appsonia-long">Toutes les apps</span><span class="appsonia-court">Apps</span></a>
+    <div class="brand" data-go="study">
+      <span class="brand-mark">MICROBIO</span>
+      <span class="brand-sub">Bactériologie · Virologie · BAC3 UMONS</span>
+    </div>
+    <nav class="nav">
+      <button class="nav-btn" data-go="study"><i class="fa-solid fa-book-open"></i> Étudier</button>
+      <button class="nav-btn" data-go="train"><i class="fa-solid fa-dumbbell"></i> Entraînement</button>
+      <button class="nav-btn" data-go="exam"><i class="fa-solid fa-stopwatch"></i> Examen blanc</button>
+      <button class="nav-btn" data-go="annales"><i class="fa-solid fa-scroll"></i> Annales</button>
+      <button class="nav-btn" data-go="errors"><i class="fa-solid fa-rotate"></i> Mes erreurs <span class="nav-badge" id="err-badge" hidden></span></button>
+      <button class="nav-btn" data-go="settings"><i class="fa-solid fa-gear"></i> Réglages</button>
+      <a class="nav-btn" href="docs/Synthese_Microbio.pdf" target="_blank"><i class="fa-solid fa-file-pdf"></i> PDF</a>
+    </nav>
+    <button class="theme-btn" id="theme-toggle" type="button" aria-label="Mode clair ou sombre"><i class="fa-solid fa-moon"></i></button>
+  </div>
+</header>
+
+<main id="view"></main>
+
+<div class="modal-back" id="modal-back" hidden>
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head"><h3 id="modal-title"></h3><button class="icon-btn" id="modal-x" aria-label="Fermer"><i class="fa-solid fa-xmark"></i></button></div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-foot" id="modal-foot"></div>
+  </div>
+</div>
+
+<script src="js/core.js"></script>
+<script src="data/ch00_intro.js"></script>
+<script src="data/ch01_cocci.js"></script>
+<script src="data/ch02_bgp_neisseria.js"></script>
+<script src="data/ch03_enterobacteries.js"></script>
+<script src="data/ch04_bgn_exigeants.js"></script>
+<script src="data/ch05_anaerobies.js"></script>
+<script src="data/ch06_spirochetes.js"></script>
+<script src="data/ch07_mycobacteries.js"></script>
+<script src="data/ch08_hepatites.js"></script>
+<script src="data/ch09_herpes.js"></script>
+<script src="data/ch10_eruptions.js"></script>
+<script src="data/ch11_respi_digestif.js"></script>
+<script src="data/ch12_snc_arbo.js"></script>
+<script src="data/ch13_vih.js"></script>
+<script src="data/complements1.js"></script>
+<script src="data/complements2.js"></script>
+<script src="data/complements3.js"></script>
+<script src="data/complements4.js"></script>
+<script src="data/complements5.js"></script>
+<script src="data/annales.js"></script>
+<script src="data/themes.js"></script>
+<script src="js/typo.js"></script>
+<script src="js/gemini.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<title>Biochimie pathologique · Synthèse globale</title>
+<link rel="stylesheet" href="vendor/jost/jost.css">
+<link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/palettes.js"></script>
+<script>Palettes.apply(new URLSearchParams(location.search).get("palette") || undefined);</script>
+<style>
+  @page { size: A4; margin: 15mm 14mm 16mm; }
+  body { background: #fff; font-size: 10.4pt; line-height: 1.6; } body::before { display: none; } .synth { max-width: none; } .panel, .card { box-shadow: none; } .lead { background: #faf3ea; }
+  .cover { height: 260mm; display: flex; flex-direction: column; justify-content: center; page-break-after: always; border-left: 6px solid var(--accent); padding-left: 14mm; }
+  .cover .k { letter-spacing: .3em; text-transform: uppercase; color: var(--accent); font-size: 11pt; }
+  .cover h1 { font-weight: 500; font-size: 34pt; margin: 6px 0 4px; line-height: 1.1; }
+  .cover p { color: var(--ink2); max-width: 140mm; }
+  .intro { page-break-after: always; }
+  .intro h2, .chap h2 { font-weight: 500; font-size: 20pt; margin: 0 0 4px; }
+  .bar { height: 9px; background: var(--grad); border-radius: 4px; display: inline-block; vertical-align: middle; }
+  .chap { page-break-before: always; }
+  .chap-head { border-bottom: 2px solid var(--ink); padding-bottom: 6px; margin-bottom: 8px; }
+  .chap-head .eyebrow { font-size: 9pt; }
+  .synth h3 { font-size: 14pt; margin: 16px 0 6px; page-break-after: avoid; }
+  .synth h4 { font-size: 11.5pt; page-break-after: avoid; }
+  .fig, .key, .trap, .tip, .ex, .tbl, tr { page-break-inside: avoid; }
+  .fig { padding: 8px; background: #fff; }
+  .lead { font-size: 11pt; }
+  .tbl { font-size: 9.6pt; }
+  .ex { background: #fff; }
+  .ex .ans { display: block !important; background: var(--accent-soft); }
+  h3.part { color: var(--accent); border-bottom: 1px solid var(--line); }
+  .qa { margin: 4px 0; }
+  .qa b { color: var(--accent); } .qa { margin: 6px 0 10px; }
+  .prio-tbl td { padding: 3px 8px; border-bottom: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker>
+  <marker id="ahw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker>
+</defs></svg>
+<div id="doc"></div>
+<script src="js/core.js"></script>
+<script src="data/ch01.js"></script>
+<script src="data/ch03.js"></script>
+<script src="data/ch04.js"></script>
+<script src="data/ch05.js"></script>
+<script src="data/ch06a.js"></script>
+<script src="data/ch06b.js"></script>
+<script src="data/ch07.js"></script>
+<script src="data/ch08.js"></script>
+<script src="data/ch10a.js"></script>
+<script src="data/ch10b.js"></script>
+<script src="data/ch11a.js"></script>
+<script src="data/ch11b.js"></script>
+<script src="data/ch11c.js"></script>
+<script src="data/expert.js"></script>
+<script>
+(function () {
+  const ch = BP.list();
+  const byFreq = ch.slice().sort((a, b) => b.freq - a.freq);
+  const max = byFreq[0].freq;
+  const nShortPdf = c => c.prio === 1 ? 8 : c.prio === 2 ? 6 : 4;
+  let h = `
+  <section class="cover">
+    <div class="k">Biochimie pathologique · 3e bachelier en médecine</div>
+    <h1>Synthèse globale<br>du cours</h1>
+    <p>Cours du Pr Michaël Piagnerelli. Synthèse rédigée à partir des 17 diaporamas du cours et pondérée par l'analyse des annales disponibles (2011 à 2025) : plus un chapitre rapporte de points à l'examen, plus il est développé ici.</p>
+    <p>Chaque chapitre contient l'essentiel du cours, des schémas redessinés, les pièges, des exercices résolus et des questions types avec leur réponse.</p>
+  </section>
+  <section class="intro">
+    <h2>Mode d'emploi et priorités</h2>
+    <p>L'examen comporte 2 à 3 grandes questions ouvertes (5 points, souvent un cas clinique ou un schéma à expliquer) et 10 à 15 petites questions (1 point). Le tableau indique la part de chaque chapitre dans les annales analysées. <b>Peu de temps ?</b> Lisez les chapitres dans l'ordre de ce tableau.</p>
+    <table class="tbl prio-tbl"><tr><th>Ordre conseillé</th><th>Chapitre</th><th>Poids aux examens</th></tr>
+    ${byFreq.map((c, i) => `<tr><td>${i + 1}</td><td>${c.num}. ${c.title}</td><td><span class="bar" style="width:${Math.round(110 * c.freq / max)}px"></span> ${c.freq} %</td></tr>`).join('')}
+    </table>
+    <div class="key"><b>Légende des encadrés</b> : encadré au <b>marque-page</b> = à savoir par cœur ; encadré au <b>triangle</b> = piège ou question déjà tombée ; encadré à l'<b>ampoule</b> = astuce de compréhension. Niveaux des exercices : Base, Intermédiaire, Examen ++. Les étiquettes <span class="exam">Examen</span> signalent une question d'annale.</div>
+  </section>`;
+  ch.forEach(c => {
+    h += `<section class="chap"><div class="chap-head"><div class="eyebrow">Chapitre ${c.num} · ${c.freq} % des points d'examen</div><h2>${c.title}</h2></div>
+      <div class="synth">${c.synth}`;
+    if (c.exercises.length) h += `<h3 class="part">Exercices résolus</h3>` + c.exercises.slice().sort((a, b) => a.lvl - b.lvl).map((x, i) => `<div class="ex"><div class="ex-h"><span class="lvl lvl-${x.lvl}">${BP.LVL[x.lvl]}</span><h4>${i + 1}. ${x.t}</h4></div><div>${x.q}</div><div class="ans"><b>Corrigé.</b> ${x.a}</div></div>`).join('');
+    h += `<h3 class="part">Questions types d'examen</h3>` + c.short.filter(q => q.lvl === 1).slice(0, nShortPdf(c)).concat(c.short.filter(q => q.lvl > 1).slice(0, 4)).map(x => `<div class="qa"><b>Q.</b> ${x.q}<br><b>R.</b> ${x.a}</div>`).join('');
+    if (c.open.length) h += `<div class="ex"><h4>Grande question type</h4><div>${c.open[0].q}</div><div class="ans"><b>Éléments attendus :</b><ul>${c.open[0].grid.map(g => `<li>${g}</li>`).join('')}</ul></div></div>`;
+    h += `</div></section>`;
+  });
+  document.getElementById('doc').innerHTML = h;
+  BP.typo(document.getElementById('doc'));
+})();
+</script>
+</body>
+</html>

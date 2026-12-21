@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Révisions</title>
+<meta name="theme-color" content="#080b15">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icones/icone-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Révisions">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preload" href="accueil/polices/fraunces-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="accueil/polices.css">
+<style>
+  * { box-sizing: border-box; }
+  html { background: #080b15; }
+  body { margin: 0; min-height: 100vh; color: #eef1f8; font-family: Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased;
+    background: radial-gradient(1100px 520px at 78% -8%, rgba(92,110,190,.22), transparent 70%), #080b15;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+  .page { max-width: 1180px; margin: 0 auto; padding: 0 28px 64px; }
+  .serif { font-family: Fraunces, Georgia, serif; }
+
+  header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 30px; }
+  .marque { display: flex; align-items: center; gap: 12px; }
+  .logo { width: 34px; height: 34px; border-radius: 10px; border: 1px solid rgba(238,241,248,.5); display: grid; grid-template-columns: 1fr 1fr; gap: 3px; padding: 8px; }
+  .logo span { border-radius: 2px; background: rgba(238,241,248,.45); } .logo span:nth-child(1), .logo span:nth-child(4) { background: #eef1f8; }
+  .marque b { font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 21px; letter-spacing: .02em; }
+
+  #hl { display: flex; align-items: center; gap: 8px; padding: 0 14px; min-height: 36px; border-radius: 999px; font: 500 13px Inter, sans-serif;
+    border: 0; background: rgba(255,255,255,.06); color: #9aa3bd; cursor: default; }
+  #hl i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  #hl.ok { background: rgba(143,227,182,.08); color: #8fe3b6; } #hl.ok i { box-shadow: 0 0 10px #8fe3b6; }
+  #hl.encours i { animation: pulse 1.2s ease-in-out infinite; }
+  #hl.erreur { background: rgba(240,166,64,.1); color: #f0b866; cursor: pointer; }
+  @keyframes pulse { 50% { opacity: .25; } }
+
+  h1 { margin: 0; padding: 96px 0 64px; font-family: Fraunces, Georgia, serif; font-weight: 300; font-size: clamp(48px, 7.4vw, 100px);
+    line-height: .98; letter-spacing: -.03em; }
+  h1 em { font-weight: 300; color: #b9c2dc; }
+
+  .reprendre { display: inline-flex; align-items: center; gap: 16px; text-decoration: none; color: inherit; padding: 10px 10px 10px 22px; border-radius: 999px;
+    background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); margin-bottom: 36px; }
+  .reprendre[hidden] { display: none; }
+  .reprendre small { font-size: 13px; color: #9aa3bd; } .reprendre b { font-size: 16px; font-weight: 500; }
+  .rond { width: 38px; height: 38px; border-radius: 50%; background: #eef1f8; color: #080b15; display: flex; align-items: center; justify-content: center; flex: 0 0 auto; transition: transform .4s; }
+  .reprendre:hover .rond { transform: translateX(4px); }
+
+  .grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
+  .carte { position: relative; display: block; height: 420px; border-radius: 26px; overflow: hidden; text-decoration: none; color: inherit;
+    background: #121626; border: 1px solid rgba(255,255,255,.08); -webkit-tap-highlight-color: transparent;
+    transition: transform .6s cubic-bezier(.2,.7,.2,1), border-color .6s ease; }
+  .carte img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .32; filter: grayscale(.65) brightness(.8);
+    transition: transform 1.6s cubic-bezier(.2,.7,.2,1), opacity .7s ease, filter .7s ease; }
+  .carte::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,11,21,0) 35%, rgba(8,11,21,.92) 100%); }
+  .carte .bas { position: absolute; z-index: 1; left: 24px; right: 24px; bottom: 24px; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+  .carte .tag { font-size: 11px; font-weight: 600; letter-spacing: .26em; }
+  .carte .titre { font-family: Fraunces, Georgia, serif; font-size: 27px; line-height: 1.1; margin-top: 6px; }
+  .carte .fl { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,.35); display: flex; align-items: center; justify-content: center;
+    transition: transform .5s ease, background .5s ease, color .5s ease; }
+  .carte:hover, .carte:focus-visible, .carte.actif { transform: translateY(-8px); border-color: rgba(255,255,255,.28); outline: none; }
+  .carte:hover img, .carte:focus-visible img, .carte.actif img { opacity: 1; filter: none; transform: scale(1.09); }
+  .carte:hover .fl, .carte:focus-visible .fl, .carte.actif .fl { transform: translateX(4px); background: #eef1f8; color: #080b15; }
+
+  footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-top: 56px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.08); }
+  #msg { font-size: 13px; color: #8c94ab; }
+  .boutons { display: flex; gap: 10px; flex-wrap: wrap; }
+  .boutons button, .boutons label { font: 500 13px Inter, sans-serif; color: #eef1f8; background: transparent; border: 1px solid rgba(255,255,255,.12);
+    padding: 0 18px; min-height: 44px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; }
+  .boutons button { background: rgba(255,255,255,.06); }
+  .boutons button:hover, .boutons label:hover { border-color: rgba(255,255,255,.3); }
+
+  @media (max-width: 600px) { h1 { padding: 64px 0 44px; } .carte { height: 300px; } .page { padding: 0 18px 48px; } }
+  @media (prefers-reduced-motion: reduce) { .carte, .carte img, .carte .fl, .rond { transition: none; } .carte:hover, .carte.actif { transform: none; }
+    .carte:hover img, .carte.actif img { transform: none; } #hl.encours i { animation: none; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="marque"><div class="logo" aria-hidden="true"><span></span><span></span><span></span><span></span></div><b>Révisions</b></div>
+    <button id="hl" type="button" title="Disponibilité hors ligne"><i></i><span>Hors ligne</span></button>
+  </header>
+
+  <h1>Tes applications<br><em>de révision.</em></h1>
+
+  <a class="reprendre" id="reprendre" href="#" hidden>
+    <small>Reprendre</small><b id="reprendreNom"></b>
+    <span class="rond"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+
+  <div class="grille">
+    <a class="carte" href="anat/"><img src="accueil/images/anat.jpg" alt="" loading="lazy">
+      <div class="bas"><div><div class="tag" style="color:#ff8a7c">ANAT</div><div class="titre">Splanchnologie</div></div>
+      <span class="fl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+    <a class="carte" href="bioch-patho/"><img src="accueil/images/bioch.jpg" alt="" loading="lazy">
+      <div class="bas"><div><div class="tag" style="color:#7dbbe8">BIOCH PATHO</div><div class="titre">Biochimie pathologique</div></div>
+      <span class="fl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+    <a class="carte" href="histo/"><img src="accueil/images/histo.jpg" alt="" loading="lazy">
+      <div class="bas"><div><div class="tag" style="color:#b8a3f5">HISTO</div><div class="titre">Histologie spéciale</div></div>
+      <span class="fl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+    <a class="carte" href="microbio/"><img src="accueil/images/microbio.jpg" alt="" loading="lazy">
+      <div class="bas"><div><div class="tag" style="color:#ebb866">MICROBIO</div><div class="titre">Bactériologie et virologie</div></div>
+      <span class="fl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+  </div>
+
+  <footer>
+    <span id="msg">Progression enregistrée sur cet appareil</span>
+    <div class="boutons">
+      <button type="button" id="btnExport">Sauvegarder</button>
+      <label for="fichierImport">Restaurer</label>
+      <input type="file" id="fichierImport" accept=".json,application/json" hidden>
+    </div>
+  </footer>
+</div>
+<script>
+(function () {
+  var APPS = [{"id": "anat", "titre": "Splanchnologie"}, {"id": "bioch-patho", "titre": "Biochimie pathologique"}, {"id": "histo", "titre": "Histologie spéciale"}, {"id": "microbio", "titre": "Bactériologie et virologie"}], PREFIXES = ["anat", "histo", "microbio", "biochPatho", "appsonia"];
+
+  // --- « Reprendre » : dernière app ouverte (notée par chaque app au démarrage)
+  try {
+    var der = localStorage.getItem('appsoniaDerniere');
+    var app = APPS.filter(function (a) { return a.id === der; })[0];
+    if (app) { var r = document.getElementById('reprendre'); r.href = app.id + '/'; document.getElementById('reprendreNom').textContent = app.titre; r.hidden = false; }
+  } catch (_) {}
+
+  // --- sur écran tactile : l'image s'allume au toucher, juste avant l'ouverture
+  document.querySelectorAll('.carte').forEach(function (c) {
+    c.addEventListener('touchstart', function () { c.classList.add('actif'); }, { passive: true });
+  });
+  window.addEventListener('pageshow', function () { document.querySelectorAll('.carte.actif').forEach(function (c) { c.classList.remove('actif'); }); });
+
+  // --- hors ligne : le service worker télécharge tout, la pastille affiche l'état
+  var hl = document.getElementById('hl'), hlt = hl.querySelector('span');
+  function etat(cls, txt, titre) { hl.className = cls; hlt.textContent = txt; hl.title = titre; }
+  function afficher(d) {
+    var pc = d.total ? Math.round(100 * d.octets / d.total) : 0;
+    if (d.ok === d.n) etat('ok', 'Hors ligne', 'Tout est disponible sans réseau (' + Math.round(d.total / 1e6) + ' Mo)');
+    else if (d.enCours) etat('encours', 'Téléchargement ' + pc + ' %', 'Préparation du mode hors ligne : laisse cette page ouverte');
+    else etat('erreur', 'Hors ligne ' + pc + ' % · réessayer', 'Téléchargement incomplet : touche pour reprendre');
+  }
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    navigator.serviceWorker.addEventListener('message', function (e) { if (e.data && e.data.type === 'etat') afficher(e.data); });
+    navigator.serviceWorker.register('sw.js').then(function () { return navigator.serviceWorker.ready; }).then(function (reg) {
+      var sw = function () { return navigator.serviceWorker.controller || reg.active; };
+      sw().postMessage({ type: 'telecharger' });
+      setTimeout(function () { sw().postMessage({ type: 'etat' }); }, 400);
+      hl.onclick = function () { if (hl.className === 'erreur') { sw().postMessage({ type: 'telecharger' }); etat('encours', 'Téléchargement…', ''); } };
+    }).catch(function () { etat('', 'En ligne', 'Mode hors ligne indisponible sur ce navigateur'); });
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
+  } else { etat('', 'En ligne', 'Mode hors ligne indisponible ici'); }
+
+  // --- sauvegarde / restauration de la progression
+  var msg = document.getElementById('msg');
+  function aGarder(k) { return PREFIXES.some(function (p) { return k.indexOf(p) === 0; }); }
+  document.getElementById('btnExport').onclick = function () {
+    var donnees = {};
+    for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (aGarder(k)) donnees[k] = localStorage.getItem(k); }
+    if (!Object.keys(donnees).length) { msg.textContent = 'Rien à sauvegarder pour l\'instant'; return; }
+    var blob = new Blob([JSON.stringify({ format: 'revisions-progression', date: new Date().toISOString(), donnees: donnees })], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'progression-revisions-' + new Date().toISOString().slice(0, 10) + '.json';
+    document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    msg.textContent = '✓ Sauvegarde créée : range-la dans Fichiers ou iCloud';
+  };
+  document.getElementById('fichierImport').onchange = function (e) {
+    var f = e.target.files[0]; if (!f) return;
+    var lecteur = new FileReader();
+    lecteur.onload = function () {
+      try {
+        var j = JSON.parse(lecteur.result);
+        if (!j || j.format !== 'revisions-progression' || typeof j.donnees !== 'object') throw 0;
+        var cles = Object.keys(j.donnees).filter(aGarder);
+        if (!confirm('Remplacer la progression actuelle par la sauvegarde du ' + new Date(j.date).toLocaleDateString('fr-BE') + ' ?')) return;
+        cles.forEach(function (k) { localStorage.setItem(k, j.donnees[k]); });
+        msg.textContent = '✓ Progression restaurée';
+      } catch (_) { msg.textContent = 'Ce fichier n\'est pas une sauvegarde valide'; }
+      e.target.value = '';
+    };
+    lecteur.readAsText(f);
+  };
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HISTO · Histologie spéciale</title>
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+  <meta name="theme-color" content="#1e2b29">
+  <script>
+    // Thème appliqué avant l'affichage (évite un flash clair) : choix enregistré, sinon réglage du système.
+    (function () {
+      var t = null; try { t = localStorage.getItem('histoTheme'); } catch (e) {}
+      if (t !== 'dark' && t !== 'light') t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="vendor/jost/jost.css">
+  <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+<style id="appsonia-style">
+.appsonia-home{display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;padding:0 16px;min-height:40px;box-sizing:border-box;border-radius:999px;
+  background:#fff;color:#1d2433 !important;font:600 .9rem/1 'Jost','Segoe UI',sans-serif;text-decoration:none !important;
+  letter-spacing:.02em;box-shadow:0 2px 8px rgba(0,0,0,.25);white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.appsonia-home:hover,.appsonia-home:focus-visible{background:#ffe9a8;outline:none}
+.appsonia-home svg{width:16px;height:16px;flex:0 0 auto}
+.appsonia-home .appsonia-court{display:none}
+@media (max-width:700px){.appsonia-home .appsonia-long{display:none}.appsonia-home .appsonia-court{display:inline}.appsonia-home{padding:0 12px}}
+@media print{.appsonia-home{display:none !important}}
+</style>
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="../icones/apple-touch-icon.png">
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(function(){});}</script>
+<script>try{localStorage.setItem('appsoniaDerniere','histo')}catch(e){}</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="appsonia-home" href="../" title="Revenir à l'accueil pour changer d'application"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span class="appsonia-long">Toutes les apps</span><span class="appsonia-court">Apps</span></a>
+    <div class="brand" data-go="home">
+      <span class="brand-logo"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2"><path d="M16 3c6 0 12 4.5 12 12.5S22.5 29 15.5 29 4 24 4 16.5 9.5 3 16 3Z" opacity=".55"/><circle cx="17" cy="15" r="5.5"/><circle cx="17" cy="15" r="2" fill="#fff" stroke="none"/><circle cx="9" cy="22" r="1.3" fill="#fff" stroke="none"/><circle cx="23.5" cy="23" r="1" fill="#fff" stroke="none"/></svg></span>
+      <span class="brand-mark">HISTO</span>
+      <span class="brand-sub">Histologie spéciale · BAB2 UMONS</span>
+    </div>
+    <nav class="nav" id="nav">
+      <button class="nav-btn" data-go="home">Accueil</button>
+      <button class="nav-btn" data-go="training">Entraînement</button>
+      <button class="nav-btn" data-go="exam">Examen</button>
+      <button class="nav-btn" data-go="fiches">Fiches</button>
+      <button class="nav-btn" data-go="competition">Compétition</button>
+      <button class="nav-btn" data-go="errors">Erreurs</button>
+      <button class="nav-btn" data-go="collection">Collection</button>
+      <button class="nav-btn" data-go="settings">Réglages</button>
+    </nav>
+    <button class="theme-btn" id="theme-btn" type="button" title="Passer en mode sombre" aria-label="Passer en mode sombre"><i class="fa-solid fa-moon"></i></button>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ ACCUEIL (tableau de bord) ============ -->
+  <section class="view" id="view-home">
+    <div class="hero">
+      <div class="hero-main">
+        <p class="eyebrow">Histologie spéciale · tableau de bord</p>
+        <h1>Des tissus<br><b>aux organes</b></h1>
+        <p class="lead">QCM d'examens, tableaux à relier, définitions et mots mystères, construits sur les annales et les onze cours.</p>
+        <button class="btn" data-go="training">Reprendre l'entraînement <i class="fa-solid fa-arrow-right"></i></button>
+        <svg class="hero-cells" viewBox="0 0 340 300" fill="none" stroke="#fff" aria-hidden="true">
+          <g class="cell"><path d="M120 40c42-6 82 22 86 64s-26 78-70 80-80-26-82-66 24-72 66-78Z" fill="rgba(255,255,255,.10)" stroke-opacity=".5" stroke-width="2"/><circle cx="128" cy="108" r="22" fill="rgba(255,255,255,.16)" stroke-opacity=".7" stroke-width="2"/><circle cx="132" cy="104" r="6" fill="rgba(255,255,255,.6)" stroke="none"/></g>
+          <g class="cell"><path d="M248 120c34 2 62 30 58 64s-34 56-66 52-56-30-52-62 26-56 60-54Z" fill="rgba(255,255,255,.08)" stroke-opacity=".45" stroke-width="2"/><circle cx="246" cy="176" r="17" fill="rgba(255,255,255,.14)" stroke-opacity=".6" stroke-width="2"/><circle cx="250" cy="172" r="5" fill="rgba(255,255,255,.55)" stroke="none"/></g>
+          <g class="cell"><path d="M96 210c26-2 46 16 46 38s-20 40-44 40-42-18-42-40 16-36 40-38Z" fill="rgba(255,255,255,.07)" stroke-opacity=".4" stroke-width="2"/><circle cx="98" cy="248" r="12" fill="rgba(255,255,255,.14)" stroke-opacity=".55" stroke-width="2"/></g>
+          <g class="cell"><circle cx="222" cy="58" r="9" fill="rgba(255,255,255,.35)" stroke="none"/><circle cx="292" cy="80" r="5" fill="rgba(255,255,255,.3)" stroke="none"/><circle cx="40" cy="160" r="6" fill="rgba(255,255,255,.25)" stroke="none"/></g>
+        </svg>
+      </div>
+      <div class="stats">
+        <div class="card stat"><span class="stat-ico"><i class="fa-solid fa-bolt"></i></span><div class="stat-value" id="st-xp">0</div><div class="stat-label">Points XP</div></div>
+        <div class="card stat"><span class="stat-ico"><i class="fa-solid fa-bullseye"></i></span><div class="stat-value" id="st-acc">–</div><div class="stat-label">Réussite QCM</div></div>
+        <div class="card stat"><span class="stat-ico"><i class="fa-solid fa-pen-to-square"></i></span><div class="stat-value" id="st-done">0</div><div class="stat-label">Réponses données</div></div>
+        <div class="card stat"><span class="stat-ico"><i class="fa-solid fa-trophy"></i></span><div class="stat-value" id="st-best">–</div><div class="stat-label">Meilleure note d'examen</div></div>
+      </div>
+    </div>
+    <div class="grid grid-2" style="margin-bottom:40px">
+      <div class="card mode-card" data-go="training">
+        <div class="icon"><i class="fa-solid fa-layer-group"></i></div>
+        <div>
+          <p class="eyebrow" style="margin:6px 0 4px">Mode formatif</p>
+          <h3>Entraînement par chapitre</h3>
+          <p class="muted small">QCM corrigés immédiatement, Vrai / Faux, tableaux à relier, définitions et mots mystères.</p>
+        </div>
+      </div>
+      <div class="card mode-card accent" data-go="exam">
+        <div class="icon"><i class="fa-solid fa-file-signature"></i></div>
+        <div>
+          <p class="eyebrow" style="margin:6px 0 4px">Mode sommatif</p>
+          <h3>Examen blanc</h3>
+          <p class="muted small">QCM de synthèse, Vrai / Faux, quatre tableaux et 20 mots mystères. Correction à la remise, note sur 20.</p>
+        </div>
+      </div>
+    </div>
+    <div id="home-review"></div>
+    <div class="section-head"><p class="eyebrow">Progression</p><h2>Chapitres</h2></div>
+    <div class="grid grid-3" id="home-chapters"></div>
+    <div class="section-head" style="margin-top:40px"><p class="eyebrow">Historique</p><h2>Dernières sessions</h2></div>
+    <div class="card" id="home-history"></div>
+  </section>
+
+  <!-- ============ ENTRAÎNEMENT ============ -->
+  <section class="view" id="view-training">
+    <div class="section-head">
+      <p class="eyebrow">Entraînement · correction immédiate, sans points négatifs</p>
+      <h2>Choisir un chapitre et un exercice</h2>
+    </div>
+    <div class="field">
+      <span class="field-label">1 · Chapitre</span>
+      <div class="chips" id="tr-chapters"></div>
+    </div>
+    <div id="tr-banner"></div>
+    <div class="field">
+      <span class="field-label">2 · Exercice</span>
+      <div class="grid grid-4" id="tr-modules"></div>
+    </div>
+    <div id="tr-options"></div>
+  </section>
+
+  <!-- ============ EXAMEN ============ -->
+  <section class="view" id="view-exam">
+    <div id="exam-setup">
+      <div class="section-head">
+        <p class="eyebrow">Examen blanc · simulation de l'épreuve</p>
+        <h2>Épreuve complète sur tous les chapitres</h2>
+        <p class="lead">Les réponses ne sont corrigées qu'à la remise de la copie. Une seule bonne réponse par QCM, aucun point négatif.</p>
+      </div>
+      <div class="setup">
+        <div class="card card-pad">
+          <div class="field">
+            <span class="field-label">Chronomètre</span>
+            <div class="seg" id="ex-timer-mode">
+              <button data-v="up" class="on">Chronomètre simple</button><button data-v="down">Durée imposée</button>
+            </div>
+            <p class="small muted" id="ex-timer-help" style="margin-top:10px">Le temps écoulé s'affiche sans interrompre l'épreuve.</p>
+          </div>
+          <div class="field" id="ex-duration-field" hidden>
+            <span class="field-label">Durée de l'épreuve</span>
+            <div class="seg" id="ex-duration">
+              <button data-v="60">1 h</button><button data-v="90">1 h 30</button><button data-v="120" class="on">2 h</button><button data-v="150">2 h 30</button><button data-v="180">3 h</button>
+            </div>
+            <p class="small muted" style="margin-top:10px">À la fin du décompte, la copie est rendue automatiquement.</p>
+          </div>
+          <div class="field">
+            <span class="field-label">Mots mystères</span>
+            <div class="seg" id="ex-words-mode">
+              <button data-v="free" class="on">Saisie libre</button><button data-v="list">Avec suggestions</button>
+            </div>
+            <p class="small muted" style="margin-top:10px">La saisie libre reproduit l'examen ; les suggestions proposent les termes de la base pendant la frappe.</p>
+          </div>
+          <table class="small exam-table" id="ex-composition"></table>
+        </div>
+        <aside>
+          <div class="card card-pad">
+            <p class="eyebrow">Banque disponible</p>
+            <div id="ex-availability"></div>
+            <button class="btn btn-accent btn-block" id="ex-start" style="margin-top:20px">Commencer l'épreuve</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+    <div id="exam-run" hidden></div>
+  </section>
+
+  <!-- ============ FICHES ============ -->
+  <section class="view" id="view-fiches">
+    <div class="section-head">
+      <p class="eyebrow">Fiches de révision</p>
+      <h2>Synthèses et pièges par chapitre</h2>
+      <p class="lead">Tableaux comparatifs et points qui reviennent aux examens, rédigés d'après les cours (pages citées).</p>
+    </div>
+    <div class="chips" id="fi-chapters" style="margin-bottom:24px"></div>
+    <div class="grid grid-2" id="fi-content"></div>
+  </section>
+
+  <!-- ============ COMPÉTITION ============ -->
+  <section class="view" id="view-competition">
+    <div class="section-head">
+      <p class="eyebrow">Compétition · QCM et mots mystères</p>
+      <h2>Modes chronométrés</h2>
+      <p class="lead">Questions tirées au hasard dans tous les chapitres.</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="card comp-card" data-comp="sudden">
+        <div class="icon"><i class="fa-solid fa-heart-crack"></i></div>
+        <h3 style="margin-top:14px">Mort subite</h3>
+        <p class="muted">QCM : la série s'arrête à la première erreur.</p>
+        <div class="comp-record">Record <b id="rec-sudden">0</b></div>
+      </div>
+      <div class="card comp-card" data-comp="clock">
+        <div class="icon"><i class="fa-solid fa-stopwatch"></i></div>
+        <h3 style="margin-top:14px">Contre la montre</h3>
+        <p class="muted">20 secondes par QCM, 30 QCM.</p>
+        <div class="comp-record">Record <b id="rec-clock">0</b></div>
+      </div>
+      <div class="card comp-card" data-comp="words">
+        <div class="icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+        <h3 style="margin-top:14px">Mots mystères éclair</h3>
+        <p class="muted">30 secondes par définition, 20 définitions.</p>
+        <div class="comp-record">Record <b id="rec-words">0</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LECTEUR (session) ============ -->
+  <section class="view" id="view-runner">
+    <div class="runner" id="runner"></div>
+  </section>
+
+  <!-- ============ ERREURS ============ -->
+  <section class="view" id="view-errors">
+    <div class="section-head">
+      <p class="eyebrow">Suivi des erreurs</p>
+      <h2>Questions à retravailler</h2>
+      <p class="lead">Toute question ratée arrive ici (QCM, Vrai / Faux, définitions, lignes de tableaux). Elle disparaît après deux réussites consécutives.</p>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px">
+      <button class="btn" id="err-start">Réviser mes erreurs</button>
+      <button class="btn btn-ghost" id="err-clear">Vider la liste</button>
+    </div>
+    <div class="card" id="err-list"></div>
+  </section>
+
+  <!-- ============ COLLECTION ============ -->
+  <section class="view" id="view-collection">
+    <div class="section-head">
+      <p class="eyebrow">Collection</p>
+      <h2>Distinctions</h2>
+      <p class="lead">Cinq rangs par distinction : bronze, argent, or, platine, diamant.</p>
+    </div>
+    <div class="grid grid-4" id="badges"></div>
+  </section>
+
+  <!-- ============ RÉGLAGES ============ -->
+  <section class="view" id="view-settings">
+    <div class="section-head">
+      <p class="eyebrow">Réglages</p>
+      <h2>Aide par Gemini et données</h2>
+    </div>
+    <div class="grid grid-2">
+      <div class="card card-pad">
+        <h3>Clé Gemini (facultative)</h3>
+        <p class="muted small">Sans clé, tout fonctionne hors ligne. Avec une clé, plusieurs aides s'ajoutent : le bouton « Plus d'explications » sous chaque correction (avec questions de suivi), la validation des mots mystères proches de la bonne réponse, et la correction des définitions rédigées librement.</p>
+        <ol class="small" style="color:var(--ink-2);padding-left:18px">
+          <li>Ouvrir <b>aistudio.google.com/apikey</b> et se connecter avec son propre compte Google.</li>
+          <li>Cliquer sur <b>Create API key</b> (gratuit), puis copier la clé en entier (les clés récentes commencent par « AQ »).</li>
+          <li>La coller dans le champ ci-dessous, puis cliquer sur <b>Enregistrer</b> et <b>Tester la connexion</b>.</li>
+        </ol>
+        <p class="small muted">La clé reste uniquement dans ce navigateur : elle n'est écrite dans aucun fichier de l'application et n'est jamais incluse dans l'export de la progression.</p>
+        <div class="field"><span class="field-label">Clé API</span><input class="input" id="set-key" type="password" placeholder="AQ…" autocomplete="off"></div>
+        <div class="field"><span class="field-label">Modèle</span><input class="input" id="set-model" placeholder="gemini-flash-latest"></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn" id="set-save">Enregistrer</button>
+          <button class="btn btn-ghost" id="set-test">Tester la connexion</button>
+          <button class="btn btn-ghost" id="set-forget">Effacer la clé</button>
+        </div>
+        <p class="small" id="set-msg" style="margin-top:12px"></p>
+      </div>
+      <div class="card card-pad">
+        <h3>Données</h3>
+        <p class="muted small">La progression est enregistrée dans ce navigateur, sur cet ordinateur. Pour la transférer, exportez-la puis importez le fichier ailleurs.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-ghost" id="set-export">Exporter ma progression</button>
+          <button class="btn btn-ghost" id="set-import">Importer</button>
+          <button class="btn btn-ghost" id="set-reset">Réinitialiser</button>
+        </div>
+        <input type="file" id="set-import-file" accept=".json" hidden>
+        <h3 style="margin-top:32px">Contenu</h3>
+        <div id="set-content" class="small"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="toasts" id="toasts"></div>
+<div id="modal-root"></div>
+<datalist id="words-list"></datalist>
+
+<script src="js/core.js"></script>
+<script src="data/qcm_banque.js"></script>
+<script src="data/tableaux.js"></script>
+<script src="data/definitions.js"></script>
+<script src="data/ch01_vaisseaux.js"></script>
+<script src="data/ch02_peau.js"></script>
+<script src="data/ch03_buccale.js"></script>
+<script src="data/ch04_digestif.js"></script>
+<script src="data/ch05_foie.js"></script>
+<script src="data/ch06_endocrine.js"></script>
+<script src="data/ch07_respiratoire.js"></script>
+<script src="data/ch08_urinaire.js"></script>
+<script src="data/ch09_male.js"></script>
+<script src="data/ch10_femelle.js"></script>
+<script src="data/ch11_lymphoide.js"></script>
+<script src="data/complements.js"></script>
+<script src="data/complements2.js"></script>
+<script src="data/tableaux_plus.js"></script>
+<script src="data/fiches.js"></script>
+<script src="data/fiches_incontournables.js"></script>
+<script src="data/jumeaux.js"></script>
+<script src="data/qcm_experts.js"></script>
+<script src="data/fiches_transversales.js"></script>
+<script src="js/gemini.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+/* Prépa interro · Abdomen : affirmations composées et pièges (style de l'interro abdomen 2024 : 2 ou 3 notions par phrase,
+   un seul élément faux suffit). Niveau égal ou légèrement supérieur aux interros. 12 items par chapitre. */
+(function () {
+  const SY = c => `Syllabus « L'abdomen », chapitre ${c}`;
+  const CH = p => `Diaporama « Aorte, VCI, plexus nerveux », p. ${p}`;
+  const out = []; let n = 0;
+  const add = (ch, src) => (a, trap, s, exp) => out.push({ id: 'ica' + String(++n).padStart(3, '0'), ch, a, trap, s, src, scope: 'interro',
+    exp: `<p><b>${a ? 'Vrai' : 'Faux'}.</b> ${exp}</p>` });
+
+  let v = add('paroi', SY('Paroi abdominale'));
+  v(false, 'def', "Le ligament inguinal, tendu de l'épine iliaque antéro-supérieure au tubercule pubien, forme le toit du canal inguinal.", "Il en forme le plancher ; le toit est formé par les fibres arciformes de l'oblique interne et du transverse.");
+  v(false, 'rap', "La paroi antérieure du canal inguinal est formée par l'aponévrose de l'oblique externe et sa paroi postérieure par le muscle transverse.", "La paroi postérieure est le fascia transversalis (renforcé médialement par le tendon conjoint).");
+  v(true, 'clin', "La hernie inguinale indirecte emprunte l'anneau profond, latéralement aux vaisseaux épigastriques inférieurs, et peut descendre dans le scrotum.", "Elle suit le trajet du cordon spermatique.");
+  v(false, 'clin', "La hernie inguinale directe est le plus souvent congénitale et passe latéralement aux vaisseaux épigastriques inférieurs.", "Elle est acquise et médiale aux vaisseaux épigastriques (triangle de Hesselbach).");
+  v(false, 'def', "Sous la ligne arquée, la gaine des droits a un feuillet postérieur formé par l'aponévrose du transverse et l'oblique interne.", "Sous la ligne arquée, toutes les aponévroses passent en avant : le muscle droit repose sur le fascia transversalis.");
+  v(false, 'def', "Le crémaster provient du muscle transverse et le fascia spermatique interne de l'aponévrose de l'oblique externe.", "Crémaster : oblique interne ; fascia spermatique interne : fascia transversalis ; fascia spermatique externe : oblique externe.");
+  v(true, 'vasc', "L'artère épigastrique inférieure naît de l'iliaque externe, monte dans la gaine des droits et s'anastomose avec l'épigastrique supérieure.", "L'épigastrique supérieure est la terminaison de la thoracique interne.");
+  v(false, 'nerf', "Le nerf ilio-inguinal entre dans le canal inguinal par l'anneau profond, avec le cordon spermatique, à l'intérieur du fascia spermatique interne.", "Il entre par la paroi du canal (entre les muscles) et chemine hors des enveloppes du cordon.");
+  v(false, 'clin', "La hernie fémorale sort au-dessus du ligament inguinal, latéralement à l'artère fémorale, et est plus fréquente chez l'homme.", "Elle sort sous le ligament inguinal, médialement à la veine fémorale, et est plus fréquente chez la femme.");
+  v(false, 'def', "La ligne blanche, formée par l'entrecroisement des fibres musculaires des droits, s'étend du processus xiphoïde à l'ombilic.", "Elle est formée par l'entrecroisement des aponévroses des muscles larges et s'étend du processus xiphoïde à la symphyse pubienne.");
+  v(true, 'nerf', "La paroi abdominale antérieure est innervée par les nerfs T7 à T12 et L1, l'ombilic correspondant au dermatome T10.", "L1 : ilio-hypogastrique et ilio-inguinal.");
+  v(false, 'def', "Les fibres de l'oblique externe sont dirigées en haut et en dedans, et son aponévrose forme l'anneau inguinal profond.", "Elles vont en bas et en dedans ; l'aponévrose de l'oblique externe forme l'anneau superficiel ; l'anneau profond est un orifice du fascia transversalis.");
+
+  v = add('peritoine', SY('Péritoine'));
+  v(false, 'perit', "Le foramen omental est limité en avant par le pédicule hépatique, en arrière par l'aorte et en haut par le lobe carré du foie.", "En arrière : la VCI ; en haut : le lobe caudé ; en bas : D1.");
+  v(false, 'perit', "Le petit omentum relie la grande courbure de l'estomac au foie et contient dans son bord libre l'artère splénique.", "Il relie la petite courbure et D1 au foie ; son bord libre contient veine porte, artère hépatique propre et cholédoque.");
+  v(true, 'perit', "Le grand omentum part de la grande courbure de l'estomac, descend en tablier devant le grêle et remonte jusqu'au côlon transverse.", "Le ligament gastro-colique en fait partie.");
+  v(false, 'perit', "Les côlons ascendant et descendant sont mobiles car suspendus par un méso, alors que le côlon sigmoïde est fixé par un fascia de Toldt.", "C'est l'inverse : ascendant et descendant fixés (Toldt), sigmoïde mobile (mésocôlon sigmoïde).");
+  v(false, 'perit', "La bourse omentale est située en avant de l'estomac, en arrière du foie, et communique avec la cavité péritonéale par le hiatus œsophagien.", "Elle est en arrière de l'estomac, en avant du pancréas, et communique par le foramen omental.");
+  v(true, 'perit', "Le pancréas et les portions D2 à D4 du duodénum sont secondairement rétropéritonéaux par le fascia de Treitz, alors que les reins sont primitivement rétropéritonéaux.", "Les accolements font disparaître les mésos.");
+  v(false, 'perit', "La racine du mésentère croise l'aorte, la VCI, l'uretère gauche et le psoas gauche avant de se terminer dans la fosse iliaque gauche.", "Elle croise l'uretère et le psoas droits et se termine à l'articulation sacro-iliaque droite.");
+  v(false, 'nerf', "Le péritoine viscéral est innervé par les nerfs intercostaux, ce qui explique qu'une douleur viscérale soit précise et bien localisée.", "Il a une innervation autonome : la douleur viscérale est sourde, mal localisée et médiane.");
+  v(false, 'perit', "Le ligament falciforme relie la petite courbure de l'estomac au foie et contient dans son bord libre la veine porte.", "Il relie le foie à la paroi antérieure et au diaphragme ; son bord libre contient le ligament rond.");
+  v(true, 'clin', "En décubitus dorsal, les liquides de l'étage sus-mésocolique se collectent dans le récessus hépato-rénal, et en position debout dans le cul-de-sac le plus déclive du pelvis.", "Récessus de Morison ; cul-de-sac recto-utérin ou recto-vésical.");
+  v(false, 'perit', "Le mésocôlon transverse sépare la cavité péritonéale en étages et sa racine croise la queue du pancréas et D4 seulement.", "Sa racine croise D2, la tête et le corps du pancréas.");
+  v(false, 'perit', "Chez l'homme comme chez la femme, la cavité péritonéale est close et ne communique pas avec l'extérieur.", "Chez la femme, elle communique avec l'extérieur par les trompes, l'utérus et le vagin.");
+
+  v = add('estomac', SY('Estomac'));
+  v(false, 'vasc', "La vascularisation de la grande courbure est assurée par les gastro-omentales, et le tronc cœliaque est formé par les artères gastrique droite, splénique et hépatique commune.", "Le tronc cœliaque donne la gastrique gauche (pas la droite), la splénique et l'hépatique commune.");
+  v(false, 'rap', "Le lit de l'estomac est formé par la rate, le rein droit, la surrénale droite et l'artère splénique.", "Il comprend le rein et la surrénale gauches.");
+  v(true, 'rap', "La face postérieure de l'estomac répond, par l'intermédiaire de la bourse omentale, au pancréas, au rein gauche, à la rate et au mésocôlon transverse.", "C'est le lit de l'estomac.");
+  v(false, 'vasc', "Les artères gastriques courtes naissent de la gastrique gauche et gagnent le fundus par le petit omentum.", "Elles naissent de la splénique et passent par le ligament gastro-splénique.");
+  v(false, 'num', "Le cardia est situé à droite de la ligne médiane en regard de L1, et le pylore à gauche en regard de T11.", "Cardia : gauche, T11 ; pylore : droite, L1.");
+  v(false, 'nerf', "Le tronc vagal antérieur provient surtout du nerf vague droit et innerve la face postérieure de l'estomac.", "Il provient surtout du vague gauche et innerve la face antérieure.");
+  v(true, 'vasc', "La veine gastrique gauche se jette dans la veine porte et s'anastomose avec les veines œsophagiennes tributaires de l'azygos.", "Base des varices œsophagiennes.");
+  v(false, 'vasc', "L'artère gastrique droite naît de la splénique et l'artère gastro-omentale gauche de la gastro-duodénale.", "Gastrique droite : hépatique propre ; gastro-omentale gauche : splénique.");
+  v(false, 'perit', "La petite courbure donne insertion au grand omentum et la grande courbure au petit omentum.", "C'est l'inverse.");
+  v(false, 'def', "Le fundus est situé sous le plan horizontal passant par le cardia et contient habituellement la poche à air en position couchée.", "Il est au-dessus de ce plan ; la poche à air y est visible en position debout.");
+  v(true, 'clin', "Dans la hernie hiatale par glissement le cardia monte dans le thorax, alors que dans la hernie par roulement c'est le fundus qui monte et le cardia reste en place.", "Distinction classique.");
+  v(false, 'lymph', "La lymphe de l'estomac gagne les nœuds mésentériques inférieurs, puis la veine porte.", "Elle gagne les nœuds gastriques, gastro-omentaux, pyloriques, pancréatico-spléniques puis cœliaques ; la lymphe ne va pas à la veine porte.");
+
+  v = add('duodenum', SY('Duodénum'));
+  v(false, 'perit', "Le duodénum est divisé en quatre parties toutes rétropéritonéales, et le cholédoque fait communiquer le lobe hépatique gauche avec la troisième portion.", "Le bulbe est intrapéritonéal ; le cholédoque s'abouche dans D2 (papille majeure).");
+  v(false, 'cross', "La troisième portion du duodénum passe en avant des vaisseaux mésentériques supérieurs et en arrière de l'aorte.", "Elle passe en arrière des vaisseaux mésentériques supérieurs et en avant de l'aorte.");
+  v(true, 'rap', "En arrière de D1 cheminent le cholédoque, l'artère gastro-duodénale et la veine porte, alors qu'au-dessus se trouve le foramen omental.", "Ulcère bulbaire postérieur : risque d'hémorragie.");
+  v(false, 'def', "La papille duodénale majeure, située sur D3, reçoit le conduit pancréatique accessoire et le cholédoque.", "Elle est sur D2 et reçoit l'ampoule (cholédoque + conduit principal) ; l'accessoire va à la papille mineure.");
+  v(false, 'num', "L'angle duodéno-jéjunal se situe à droite de L4 et est suspendu par le ligament phrénico-colique.", "Il est à gauche de L2, suspendu par le muscle suspenseur du duodénum.");
+  v(false, 'rap', "D2 répond en arrière au rein gauche et en dedans à la queue du pancréas.", "D2 répond au rein droit (hile) et à la tête du pancréas.");
+  v(true, 'vasc', "Les artères pancréatico-duodénales supérieures naissent de la gastro-duodénale et les inférieures de l'AMS, formant des arcades autour de la tête du pancréas.", "Double vascularisation tronc cœliaque / AMS.");
+  v(false, 'vasc', "Les veines du duodénum se drainent dans la VCI par les veines rénales.", "Elles rejoignent le système porte (veine porte, VMS).");
+  v(false, 'rap', "D4 monte à droite de l'aorte, en avant de la VCI, jusqu'à l'angle de Treitz.", "D4 monte à gauche de l'aorte, sur le psoas gauche.");
+  v(false, 'def', "Le duodénum mesure environ 2,5 m et constitue la partie la plus mobile de l'intestin grêle.", "Il mesure environ 25 cm et est la partie la plus fixe (sauf le bulbe).");
+  v(true, 'def', "Les deux papilles duodénales s'ouvrent sur D2, la papille mineure environ 2 cm au-dessus de la majeure.", "La majeure est à environ 10 cm du pylore.");
+  v(false, 'clin', "La pince aorto-mésentérique peut comprimer la quatrième portion du duodénum et la veine rénale droite.", "Elle comprime la troisième portion et la veine rénale gauche.");
+
+  v = add('jejuno', SY('Jéjuno-iléon'));
+  v(false, 'vasc', "Les artères jéjuno-iléales proviennent des artères mésentériques supérieure et inférieure.", "Elles proviennent uniquement de l'AMS (bord gauche).");
+  v(false, 'def', "Le jéjunum a une paroi plus fine, des plis circulaires plus bas et des arcades plus nombreuses que l'iléon.", "C'est l'inverse : paroi plus épaisse, plis plus hauts, arcades moins nombreuses.");
+  v(true, 'def', "Le diverticule de Meckel, reliquat du canal vitellin, est situé sur le bord antimésentérique de l'iléon et peut contenir de la muqueuse gastrique.", "Environ 60 cm avant la valve iléo-cæcale.");
+  v(false, 'cross', "La racine du mésentère va de l'angle duodéno-jéjunal à l'articulation sacro-iliaque gauche en croisant l'uretère gauche.", "Elle se termine à droite et croise l'uretère droit.");
+  v(false, 'vasc', "Les veines jéjunales et iléales rejoignent la veine mésentérique inférieure puis la VCI.", "Elles rejoignent la VMS puis la veine porte.");
+  v(false, 'nerf', "La douleur viscérale du grêle est projetée à l'épigastre par les segments T5 à T6.", "Elle est projetée autour de l'ombilic (T8-T10).");
+  v(true, 'rap', "Les anses jéjunales occupent surtout la partie supérieure gauche de l'étage sous-mésocolique et les anses iléales la partie inférieure droite et le pelvis.", "Le grand omentum les recouvre.");
+  v(false, 'def', "Les plaques de Peyer siègent sur le bord mésentérique du jéjunum.", "Elles siègent surtout sur le bord antimésentérique de l'iléon.");
+  v(false, 'perit', "Le jéjuno-iléon est fixé à la paroi postérieure par le fascia de Toldt, ce qui le rend immobile.", "Il est mobile, suspendu par le mésentère.");
+  v(false, 'num', "Le jéjunum représente les trois cinquièmes distaux du grêle mobile et l'iléon les deux cinquièmes proximaux.", "Jéjunum : 2/5 proximaux ; iléon : 3/5 distaux.");
+  v(true, 'clin', "L'occlusion de l'AMS peut entraîner une ischémie de tout le grêle, du cæcum, du côlon ascendant et d'une partie du transverse.", "C'est son territoire.");
+  v(false, 'def', "La graisse mésentérique est plus abondante au niveau du jéjunum, ce qui masque ses arcades.", "Elle est plus abondante au niveau de l'iléon.");
+
+  v = add('colon', SY('Côlon'));
+  v(false, 'def', "Le côlon droit est un organe qui possède deux ténias et le côlon gauche trois ténias.", "Tout le côlon possède trois ténias (énoncé de l'interro 2024).");
+  v(false, 'perit', "L'angle colique droit est fixé par les ligaments hépato-colique et phrénico-colique droit, et est situé plus haut que l'angle colique gauche.", "L'angle colique gauche est le plus haut.");
+  v(true, 'vasc', "Le côlon ascendant et les deux tiers droits du transverse dépendent de l'AMS, le reste du côlon de l'AMI, et l'arcade marginale relie les deux territoires.", "Zone de faiblesse à l'angle gauche.");
+  v(false, 'vasc', "L'artère colique moyenne naît de l'AMI et chemine dans le mésocôlon sigmoïde.", "Elle naît de l'AMS et chemine dans le mésocôlon transverse.");
+  v(false, 'nerf', "Les nerfs vagues assurent l'innervation parasympathique de tout le côlon jusqu'au rectum.", "Ils s'arrêtent vers les deux tiers droits du transverse ; au-delà, nerfs splanchniques pelviens.");
+  v(false, 'perit', "Le côlon sigmoïde est fixé par le fascia de Toldt gauche et le côlon transverse par le fascia de Toldt droit.", "Sigmoïde et transverse sont mobiles (mésocôlons).");
+  v(true, 'clin', "L'appendice s'implante à la convergence des trois ténias du cæcum et est vascularisé par l'artère appendiculaire, branche de l'iléo-colique.", "Le plus souvent rétro-cæcal.");
+  v(false, 'clin', "La position la plus fréquente de l'appendice est pelvienne, et le point de McBurney se situe au milieu de la ligne ombilic-épine iliaque antéro-supérieure.", "La plus fréquente est rétro-cæcale ; McBurney est à l'union du tiers latéral et des deux tiers médiaux.");
+  v(false, 'rap', "Le côlon ascendant répond en arrière au muscle psoas gauche et au rein gauche.", "Il répond en arrière au muscle iliaque, au carré des lombes, au transverse et au rein droit.");
+  v(false, 'vasc', "Les veines coliques se drainent dans la VCI par les veines gonadiques.", "Elles rejoignent les veines mésentériques supérieure et inférieure, donc la veine porte.");
+  v(true, 'rap', "La racine du mésocôlon sigmoïde croise les vaisseaux iliaques communs gauches et l'uretère gauche.", "Repère : récessus intersigmoïdien.");
+  v(false, 'def', "Les haustrations et les appendices omentaux sont présents sur le côlon et sur l'iléon terminal.", "Ils sont propres au côlon.");
+
+  v = add('rectum', SY('Rectum et canal anal'));
+  v(false, 'perit', "Le tiers inférieur du rectum est recouvert de péritoine sur ses faces antérieure et latérales, et le tiers supérieur est sous-péritonéal.", "C'est l'inverse.");
+  v(false, 'vasc', "L'artère rectale supérieure naît de l'iliaque interne et les rectales moyennes de l'AMI.", "Rectale supérieure : AMI ; moyennes : iliaques internes ; inférieures : pudendales internes.");
+  v(true, 'vasc', "La veine rectale supérieure rejoint la VMI, alors que les veines rectales moyennes et inférieures rejoignent les veines iliaques internes.", "Anastomose porto-cave.");
+  v(false, 'lymph', "Au-dessus de la ligne pectinée, la lymphe gagne les nœuds inguinaux superficiels ; au-dessous, les nœuds mésentériques inférieurs.", "C'est l'inverse.");
+  v(false, 'def', "Le sphincter interne de l'anus est strié et volontaire, le sphincter externe lisse et innervé par le système nerveux autonome.", "Interne : lisse ; externe : strié, nerf rectal inférieur (pudendal).");
+  v(false, 'rap', "Chez l'homme, le rectum répond en avant à l'utérus par l'intermédiaire du cul-de-sac recto-vésical.", "Chez l'homme : vessie, vésicules séminales, prostate ; l'utérus n'existe que chez la femme.");
+  v(true, 'num', "Le rectum fait suite au sigmoïde en regard de S3, mesure 12 à 15 cm et suit la concavité antérieure du sacrum.", "Il se termine au niveau du diaphragme pelvien.");
+  v(false, 'def', "Le rectum possède trois ténias et des haustrations comme le côlon.", "Les ténias s'étalent : le rectum n'a ni ténias ni haustrations.");
+  v(false, 'nerf', "La muqueuse située au-dessus de la ligne pectinée est très sensible car innervée par le nerf rectal inférieur.", "Elle a une innervation autonome, peu sensible ; c'est sous la ligne pectinée que le nerf rectal inférieur rend la peau sensible.");
+  v(false, 'def', "Le pli transverse moyen du rectum, le plus constant, est situé à gauche, à distance de la réflexion péritonéale.", "Il est situé à droite, en regard de la réflexion péritonéale.");
+  v(true, 'def', "Le muscle pubo-rectal, faisceau du muscle élévateur de l'anus, forme une sangle qui maintient l'angle ano-rectal et participe à la continence.", "C'est un muscle strié.");
+  v(false, 'num', "Le canal anal mesure environ 15 cm et commence au niveau de S3.", "Il mesure 3 à 4 cm, de la jonction ano-rectale (diaphragme pelvien) à l'anus.");
+
+  v = add('foie', SY('Foie'));
+  v(false, 'perit', "Le ligament falciforme va de la face antérieure du foie à la paroi abdominale ; son bord libre inférieur contient la veine cave inférieure.", "Son bord libre contient le ligament rond (énoncé de l'interro 2024).");
+  v(false, 'def', "Le lobe carré, situé sur la face diaphragmatique, est limité à gauche par la fosse de la vésicule biliaire et à droite par la fissure du ligament rond.", "Il est sur la face viscérale ; la vésicule est à sa droite et le ligament rond à sa gauche.");
+  v(true, 'perit', "Les ligaments coronaires antérieur et postérieur encadrent l'area nuda et se réunissent latéralement pour former les ligaments triangulaires.", "L'area nuda est sans péritoine.");
+  v(false, 'vasc', "Le hile hépatique comprend l'artère splénique, la veine porte et les veines hépatiques.", "Il comprend la veine porte, l'artère hépatique propre et les conduits hépatiques ; les veines hépatiques sortent vers la VCI.");
+  v(false, 'def', "Le conduit cholédoque est formé par la réunion du conduit cystique et du conduit pancréatique accessoire.", "Il est formé par le cystique et l'hépatique commun.");
+  v(false, 'vasc', "L'artère cystique naît de l'artère hépatique gauche dans le triangle de Calot, limité par le cholédoque, le duodénum et le pancréas.", "Elle naît de l'hépatique droite ; le triangle est limité par le cystique, l'hépatique commun et le bord inférieur du foie.");
+  v(true, 'rap', "Sur la face viscérale, le lobe caudé est situé entre la VCI et la fissure du ligament veineux, en arrière et au-dessus du lobe carré.", "Le hile les sépare.");
+  v(false, 'vasc', "Le foie reçoit les trois quarts de son sang par l'artère hépatique propre et un quart par la veine porte.", "C'est l'inverse : environ 75 % par la veine porte.");
+  v(false, 'def', "La séparation fonctionnelle entre foie droit et foie gauche passe par le ligament falciforme.", "Elle passe par la ligne vésicule / VCI (Cantlie).");
+  v(false, 'num', "Le fond de la vésicule biliaire se projette au niveau du 5e cartilage costal gauche.", "Il se projette à l'extrémité du 9e cartilage costal droit.");
+  v(true, 'clin', "Le pincement du ligament hépato-duodénal à travers le foramen omental permet de contrôler une hémorragie hépatique, car il contient la veine porte et l'artère hépatique propre.", "Manœuvre de Pringle.");
+  v(false, 'def', "Le ligament rond du foie est le reliquat du conduit veineux, et le ligament veineux celui de la veine ombilicale.", "C'est l'inverse.");
+
+  v = add('pancreas', SY('Pancréas'));
+  v(false, 'rap', "Le pancréas est un organe rétropéritonéal ; la veine porte se forme derrière son corps.", "Elle se forme derrière le col (énoncé de l'interro 2024).");
+  v(false, 'rap', "Le processus uncinatus passe en avant des vaisseaux mésentériques supérieurs, et la tête du pancréas répond en arrière à l'aorte.", "Il passe en arrière des vaisseaux ; la tête répond en arrière à la VCI.");
+  v(true, 'rap', "Le corps du pancréas croise l'aorte et l'origine de l'AMS en regard de L1-L2, et la veine splénique chemine à sa face postérieure.", "L'artère splénique longe son bord supérieur.");
+  v(false, 'def', "Le conduit pancréatique accessoire s'unit au cholédoque dans l'ampoule hépato-pancréatique, qui s'ouvre sur D3.", "C'est le conduit principal ; l'ampoule s'ouvre sur D2.");
+  v(false, 'perit', "La queue du pancréas est fixée par le fascia de Treitz contre le rein droit.", "Elle est mobile dans le ligament spléno-rénal, au contact du rein gauche.");
+  v(false, 'vasc', "Le corps et la queue du pancréas sont vascularisés par l'AMI, et la tête par des branches de l'artère splénique.", "Corps et queue : splénique ; tête : arcades pancréatico-duodénales.");
+  v(true, 'clin', "Un cancer de la tête du pancréas peut donner un ictère en comprimant le cholédoque, qui longe la face postérieure de la tête.", "Ictère souvent indolore.");
+  v(false, 'num', "Le pancréas se projette en regard de T10-T11, à droite de la colonne pour son corps.", "Il est en L1-L2 ; le corps croise l'aorte sur la ligne médiane.");
+  v(false, 'def', "Les îlots de Langerhans sont surtout situés dans la tête du pancréas.", "Ils sont plus nombreux dans la queue.");
+  v(false, 'rap', "En arrière du corps du pancréas se trouvent la VCI et le rein droit.", "En arrière du corps : aorte, AMS, veine splénique, rein et surrénale gauches.");
+  v(true, 'perit', "Le pancréas est secondairement rétropéritonéal : seule sa face antérieure est péritonisée et seule sa queue reste mobile.", "Accolement par le fascia de Treitz.");
+  v(false, 'vasc', "L'artère splénique chemine derrière le pancréas et la veine splénique le long de son bord supérieur.", "C'est l'inverse.");
+
+  v = add('rate', SY('Rate'));
+  v(false, 'perit', "La rate est un organe en partie intrapéritonéal et en partie sous-péritonéal, présentant une face en rapport avec le diaphragme et le foie.", "Elle est intrapéritonéale (énoncé de l'interro 2024) ; sa face viscérale répond à l'estomac, au rein et au côlon.");
+  v(false, 'perit', "Le ligament gastro-splénique contient les vaisseaux spléniques et la queue du pancréas.", "Il contient les gastriques courtes et gastro-omentales gauches ; le spléno-rénal contient vaisseaux spléniques et queue du pancréas.");
+  v(true, 'rap', "La face viscérale de la rate porte les empreintes gastrique, rénale et colique, et son hile reçoit la queue du pancréas.", "Le hile est sur la face viscérale.");
+  v(false, 'vasc', "L'artère splénique naît de l'AMS, chemine au bord inférieur du pancréas et donne l'artère gastro-omentale droite.", "Elle naît du tronc cœliaque, longe le bord supérieur et donne la gastro-omentale gauche.");
+  v(false, 'vasc', "La veine splénique se jette dans la VCI après avoir reçu la veine mésentérique supérieure.", "Elle reçoit la VMI et rejoint la VMS pour former la veine porte.");
+  v(false, 'clin', "Une rupture de rate donne une douleur projetée à l'épaule droite par irritation du nerf vague.", "Épaule gauche, par irritation du diaphragme (nerf phrénique).");
+  v(true, 'num', "La rate se projette en regard des côtes 9 à 11 gauches, son grand axe suivant la 10e côte.", "Elle n'est normalement pas palpable.");
+  v(false, 'clin', "Une splénomégalie se développe vers la fosse iliaque gauche en passant derrière le rein gauche.", "Elle se développe vers le bas et l'avant, en direction de la fosse iliaque droite.");
+  v(false, 'def', "La rate se développe dans le mésogastre ventral et ses branches artérielles segmentaires sont largement anastomosées.", "Elle se développe dans le mésogastre dorsal ; ses branches segmentaires sont terminales.");
+  v(false, 'rap', "Le pôle inférieur de la rate repose sur le ligament hépato-duodénal.", "Il repose sur le ligament phrénico-colique.");
+  v(true, 'clin', "Après splénectomie, le risque d'infection grave par le pneumocoque augmente, d'où la vaccination.", "Rôle immunitaire de la rate.");
+  v(false, 'lymph', "La lymphe de la rate gagne les nœuds mésentériques inférieurs puis les nœuds inguinaux.", "Elle gagne les nœuds spléniques, pancréatico-spléniques puis cœliaques.");
+
+  v = add('rein', SY('Rein'));
+  v(false, 'rap', "Le rein gauche est en rapport postérieur avec la queue du pancréas, le muscle carré des lombes et le muscle psoas.", "La queue du pancréas est un rapport antérieur (énoncé de l'interro 2024).");
+  v(false, 'vasc', "La veine surrénalienne inférieure gauche se draine dans la VCI et l'artère surrénalienne moyenne naît de l'artère rénale.", "La veine surrénale gauche rejoint la veine rénale gauche ; l'artère moyenne naît de l'aorte (énoncé de l'interro 2024).");
+  v(true, 'rap', "Au hile rénal, la veine est antérieure, l'artère intermédiaire et le bassinet postérieur.", "VAB.");
+  v(false, 'vasc', "L'artère rénale droite, plus courte que la gauche, passe en avant de la VCI.", "Elle est plus longue et passe en arrière de la VCI.");
+  v(false, 'def', "La glande surrénale droite est semi-lunaire et se draine dans la veine rénale droite.", "Elle est pyramidale et se draine directement dans la VCI.");
+  v(false, 'num', "Le rein droit est plus haut que le rein gauche car le foie le repousse vers le haut.", "Il est plus bas, repoussé vers le bas par le foie.");
+  v(true, 'cross', "L'uretère descend sur le psoas, passe en arrière des vaisseaux gonadiques puis en avant des vaisseaux iliaques.", "Trois rétrécissements.");
+  v(false, 'rap', "Les reins ont des rapports postérieurs avec le diaphragme, le psoas, le muscle iliaque et le grand dorsal.", "Diaphragme, psoas, carré des lombes et transverse.");
+  v(false, 'vasc', "Les artères segmentaires du rein sont largement anastomosées, si bien qu'une occlusion segmentaire est sans conséquence.", "Elles sont terminales : infarctus segmentaire.");
+  v(false, 'def', "Les pyramides rénales appartiennent au cortex, et les colonnes rénales à la médulla.", "Pyramides : médulla ; colonnes : prolongements du cortex.");
+  v(true, 'vasc', "Chaque surrénale reçoit trois artères : supérieure (phrénique inférieure), moyenne (aorte) et inférieure (rénale).", "Une seule veine principale.");
+  v(false, 'clin', "Les calculs se bloquent préférentiellement au niveau des calices mineurs, du croisement des vaisseaux gonadiques et de l'urètre.", "Jonction pyélo-urétérale, croisement des vaisseaux iliaques, jonction urétéro-vésicale.");
+
+  v = add('vaisseaux', SY('Vaisseaux'));
+  v(false, 'vasc', "Le tronc cœliaque donne trois branches importantes : l'artère gastrique droite, l'AMS et l'artère splénique.", "Gastrique gauche, hépatique commune, splénique (énoncé de l'interro 2024).");
+  v(false, 'vasc', "La veine porte se forme derrière le corps du pancréas suite à la réunion de la VMI et de la veine splénique.", "Derrière le col, par la réunion de la VMS et de la splénique (énoncé de l'interro 2024).");
+  v(true, 'cross', "La veine rénale gauche passe devant l'aorte abdominale et derrière l'AMS, dans la pince aorto-mésentérique.", "Énoncé de l'interro 2024.");
+  v(false, 'vasc', "L'artère hépatique commune donne l'artère gastro-duodénale et l'artère splénique.", "Elle donne la gastro-duodénale et l'hépatique propre.");
+  v(false, 'num', "L'AMS naît en L3, l'AMI en L1 et l'aorte se divise en L5.", "AMS L1, AMI L3, bifurcation L4.");
+  v(false, 'vasc', "La veine gonadique droite se jette dans la veine rénale droite, et la gauche directement dans la VCI.", "Droite → VCI ; gauche → veine rénale gauche.");
+  v(true, 'vasc', "Les veines hépatiques se jettent dans la VCI, alors que la veine porte apporte le sang digestif au foie.", "Le sang porte traverse le foie avant la VCI.");
+  v(false, 'vasc', "La VCI reçoit les veines iliaques communes, les veines rénales et la veine mésentérique supérieure.", "La VMS appartient au système porte.");
+  v(false, 'clin', "Les varices œsophagiennes de l'hypertension portale s'expliquent par l'anastomose entre la veine gastrique droite et les veines azygos.", "Par la veine gastrique gauche.");
+  v(false, 'rap', "La VCI monte à gauche de l'aorte et traverse le diaphragme en T12 avec l'aorte.", "Elle monte à droite et traverse en T8 par son propre foramen.");
+  v(true, 'rap', "L'aorte abdominale est en rapport en avant avec le corps du pancréas, la veine rénale gauche, D3 et les anses grêles.", "Elle descend légèrement à gauche de la ligne médiane.");
+  v(false, 'vasc', "Les artères rénales naissent du tronc cœliaque et les artères gonadiques de l'AMI.", "Toutes naissent directement de l'aorte.");
+
+  v = add('diaphragme', SY('Diaphragme'));
+  v(false, 'num', "Le hiatus œsophagien est le plus haut situé (T8) et est également utilisé par le nerf phrénique gauche.", "Il est en T10 ; le plus haut est le foramen de la VCI (T8) ; le phrénique gauche n'y passe pas (énoncé de l'interro 2012).");
+  v(false, 'num', "Le hiatus aortique, en T10, est situé au-dessus du hiatus œsophagien.", "Il est en T12, le plus bas.");
+  v(true, 'num', "Le foramen de la VCI, dans le centre tendineux, se situe en T8 et s'élargit à l'inspiration.", "Il laisse passer des rameaux du phrénique droit.");
+  v(false, 'nerf', "Le diaphragme est innervé pour sa motricité par les nerfs intercostaux 7 à 12 et pour sa sensibilité centrale par les nerfs vagues.", "Motricité et sensibilité centrale : nerfs phréniques (C3-C5).");
+  v(false, 'def', "Le hiatus œsophagien est formé par le pilier gauche, et le hiatus aortique est situé en avant du ligament arqué médian.", "Il est formé par le pilier droit ; le hiatus aortique est en arrière du ligament arqué médian.");
+  v(false, 'num', "La coupole diaphragmatique gauche est plus haute que la droite, et les piliers s'insèrent sur T10 et T11.", "La droite est plus haute ; les piliers s'insèrent sur les corps lombaires (L1 à L3).");
+  v(true, 'def', "Le hiatus aortique livre passage à l'aorte et au conduit thoracique, en arrière du ligament arqué médian.", "Parfois aussi à la veine azygos.");
+  v(false, 'clin', "Dans la hernie hiatale par roulement, le cardia monte dans le thorax et le fundus reste en place.", "C'est le glissement ; dans le roulement, le fundus monte et le cardia reste en place.");
+  v(false, 'def', "Le ligament arqué médial passe devant le muscle carré des lombes et le ligament arqué latéral devant le psoas.", "C'est l'inverse : médial devant le psoas, latéral devant le carré des lombes.");
+  v(false, 'clin', "La hernie de Bochdalek passe par la fente sterno-costale, en avant.", "Elle passe par le trigone lombo-costal (postérieur) ; la fente sterno-costale est celle de Morgagni.");
+  v(true, 'def', "Le muscle psoas s'insère sur T12 à L5 et se termine sur le petit trochanter, et le carré des lombes s'étend de la crête iliaque à la 12e côte.", "Muscles de la paroi postérieure.");
+  v(false, 'clin', "Une paralysie du nerf phrénique droit abaisse la coupole droite sur la radiographie.", "Elle surélève la coupole.");
+
+  v = add('plexus', CH(18));
+  v(false, 'nerf', "Le nerf fémoral sort au bord médial du psoas et innerve les muscles adducteurs.", "Il sort au bord latéral et innerve l'iliaque, les fléchisseurs de la cuisse et le quadriceps ; les adducteurs dépendent de l'obturateur.");
+  v(false, 'nerf', "Le nerf ilio-inguinal naît de L3, accompagne l'artère fémorale et innerve le quadriceps.", "Il naît de L1, accompagne le cordon ou le ligament rond et est sensitif.");
+  v(true, 'nerf', "Le nerf génito-fémoral (L1-L2) perce la face antérieure du psoas ; sa branche génitale innerve le crémaster.", "Sa branche fémorale innerve la peau sous le ligament inguinal.");
+  v(false, 'nerf', "Le nerf cutané latéral de la cuisse est un nerf moteur qui innerve le quadriceps et passe au-dessus du ligament inguinal.", "Il est sensitif (peau antéro-latérale de la cuisse) et passe sous le ligament inguinal.");
+  v(false, 'nerf', "Le nerf grand splanchnique naît des 10e et 11e ganglions thoraciques et rejoint le ganglion aortico-rénal.", "Il naît des 5e à 9e et rejoint le ganglion cœliaque ; c'est le petit splanchnique qui naît des 10e-11e.");
+  v(false, 'nerf', "Les nerfs splanchniques thoraciques traversent le diaphragme par le foramen de la VCI et font synapse dans la chaîne sympathique.", "Ils traversent les piliers et font synapse dans les ganglions pré-aortiques.");
+  v(true, 'nerf', "Le plexus cœliaque reçoit des fibres des nerfs vagues et des nerfs grand et petit splanchniques.", "Il comprend deux ganglions.");
+  v(false, 'nerf', "Les nerfs vagues assurent l'innervation parasympathique jusqu'à l'angle splénique ; leur stimulation diminue la sécrétion de suc gastrique et pancréatique.", "Leur stimulation augmente ces sécrétions (énoncé inspiré de l'interro 2024).");
+  v(false, 'nerf', "Le plexus hypogastrique supérieur est situé de part et d'autre du rectum et reçoit les nerfs splanchniques pelviens sympathiques.", "Il est en avant de la bifurcation aortique ; les splanchniques pelviens sont parasympathiques et rejoignent le plexus hypogastrique inférieur.");
+  v(false, 'nerf', "Le plexus intermésentérique, situé au-dessus du tronc cœliaque, donne les plexus rénaux et les nerfs phréniques.", "Il est entre l'AMS et l'AMI et donne les plexus rénaux, gonadiques et urétériques.");
+  v(true, 'nerf', "Le nerf obturateur descend le long du bord médial du psoas vers le petit bassin et innerve les adducteurs.", "Il passe par le canal obturateur.");
+  v(false, 'nerf', "Le tronc lombo-sacral, formé par L1 et L2, relie le plexus lombaire au plexus brachial.", "Il est formé par L4-L5 et relie le plexus lombaire au plexus sacral.");
+
+  ANAT.register('abdomen', { vf: out });
+})();

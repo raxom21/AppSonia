@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BIOCH PATHO · Choix des couleurs</title>
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<link rel="stylesheet" href="vendor/jost/jost.css">
+<link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/palettes.js"></script>
+<style>
+  body { background: #e9e9e9; } body::before { display: none; }
+  main { max-width: 1320px; }
+  .intro { margin-bottom: 26px; }
+  .intro h1 { font-weight: 500; font-size: 2rem; margin: 0 0 6px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); gap: 26px; }
+  .demo { background: var(--paper); border-radius: 26px; padding: 18px; color: var(--ink); box-shadow: 0 18px 40px -24px rgba(0,0,0,.4); }
+  .demo .bar { display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 14px; border-radius: 999px; background: var(--chrome); color: #fff; margin-bottom: 14px; }
+  .demo .bar .brand-mark { font-size: .8rem; padding: 3px 10px; }
+  .demo .hero { padding: 22px 24px; border-radius: 18px; }
+  .demo .hero h1 { font-size: 1.35rem; margin: 4px 0 10px; }
+  .demo .chip { font-size: .68rem; padding: 4px 10px; }
+  .demo .panel { padding: 20px 22px; margin: 14px 0 0; border-radius: 18px; }
+  .demo .key, .demo .trap, .demo .tip { margin: 12px 0; font-size: .9rem; padding: 12px 14px 12px 46px; }
+  .demo .key::before, .demo .trap::before, .demo .tip::before { left: 16px; top: 13px; }
+  .demo h3.t { margin: 0 0 6px; font-weight: 500; font-size: 1.1rem; display: flex; gap: 10px; align-items: baseline; }
+  .demo h3.t::before { content: ''; width: 9px; height: 9px; border-radius: 3px; background: var(--grad); }
+  .pick { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .pick b { font-size: 1.1rem; font-weight: 600; }
+  .pick span { display: block; font-size: .85rem; color: var(--muted); }
+  .dark-row { margin-top: 12px; border-radius: 16px; padding: 14px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker>
+</defs></svg>
+<main>
+  <div class="intro">
+    <h1>Choisissez les couleurs de l'application</h1>
+    <p class="meta">Chaque carte montre la barre, le bandeau du chapitre, les trois encadrés (à savoir, piège, astuce), un schéma, les boutons et l'aperçu du mode sombre. Cliquez sur « Choisir » : la palette est appliquée immédiatement à l'application (vous pourrez en changer à tout moment dans Réglages).</p>
+  </div>
+  <div class="grid" id="grid"></div>
+</main>
+<script>
+const g = document.getElementById('grid');
+Object.keys(Palettes.P).forEach(k => {
+  const p = Palettes.P[k];
+  const card = document.createElement('div'); card.className = 'demo';
+  const v = Palettes.vars(p, false); Object.keys(v).forEach(x => card.style.setProperty(x, v[x]));
+  card.style.setProperty('--primary', p.primary);
+  card.innerHTML = `
+    <div class="pick"><div><b>${p.name}</b><span>${p.desc}</span></div><button class="btn small accent" data-k="${k}">${k === Palettes.current() ? '<i class="fa-solid fa-check"></i> Active' : 'Choisir'}</button></div>
+    <div class="bar"><span class="brand-mark">BIOCH PATHO</span><span style="font-size:.6rem;letter-spacing:.16em;opacity:.65">BIOCHIMIE PATHOLOGIQUE</span></div>
+    <div class="card hero"><div class="eyebrow">Chapitre 10.2</div><h1>Équilibre acido-basique et dysnatrémies</h1>
+      <div class="chips" style="margin:0"><span class="chip"><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span> Priorité examen</span><span class="chip">≈ 16 % des points</span></div></div>
+    <div class="card panel">
+      <h3 class="t">Acidose métabolique</h3>
+      <p style="margin:0;font-size:.92rem;line-height:1.7">HCO<sub>3</sub><sup>-</sup> &lt; 22 mEq/L : <b>consommé</b> par un acide (TA élevé) ou <b>perdu</b> (TA normal).</p>
+      <div class="key"><b>À savoir :</b> TA = (Na + K) &minus; (Cl + HCO<sub>3</sub>) = 10 &plusmn; 2.</div>
+      <div class="trap"><b>Piège :</b> un pH normal n'exclut pas un trouble mixte.</div>
+      <div class="tip"><b>Astuce :</b> &minus;0,08 de pH par 10 mmHg de PaCO<sub>2</sub>.</div>
+      <figure class="fig" style="margin:10px 0;padding:10px"><svg viewBox="0 0 400 70"><rect class="bA" x="5" y="15" width="110" height="40" rx="8"/><text class="tb" x="60" y="40" text-anchor="middle">TA augmenté</text>
+        <line class="ar" x1="115" y1="35" x2="148" y2="35"/><rect class="bB" x="150" y="15" width="110" height="40" rx="8"/><text class="tb" x="205" y="40" text-anchor="middle">Lactate ?</text>
+        <line class="ar" x1="260" y1="35" x2="288" y2="35"/><rect class="bC" x="290" y="15" width="105" height="40" rx="8"/><text class="tb" x="342" y="40" text-anchor="middle">Cétones ?</text></svg></figure>
+      <div class="row"><button class="btn small primary">Grille</button><button class="btn small accent">Gemini</button><button class="btn small">Autre question</button><span class="lvl lvl-1">Base</span><span class="lvl lvl-3">Examen ++</span></div>
+    </div>
+    <div class="dark-row" data-dark></div>`;
+  const dk = card.querySelector('[data-dark]'); const dv = Palettes.vars(p, true);
+  Object.keys(dv).forEach(x => dk.style.setProperty(x, dv[x]));
+  dk.style.background = dv['--paper'];
+  dk.innerHTML = `<div class="meta" style="color:${dv['--muted']};margin-bottom:8px">Mode sombre</div>
+    <div class="key" style="margin:0 0 8px;color:${dv['--ink']}"><b style="color:${dv['--ink']}">À savoir</b> en mode sombre.</div>
+    <div class="trap" style="margin:0;color:${dv['--ink']}"><b style="color:${dv['--ink']}">Piège</b> en mode sombre.</div>`;
+  g.appendChild(card);
+});
+g.addEventListener('click', e => {
+  const b = e.target.closest('[data-k]'); if (!b) return;
+  Palettes.choose(b.dataset.k);
+  g.querySelectorAll('[data-k]').forEach(x => x.innerHTML = x === b ? '<i class="fa-solid fa-check"></i> Active' : 'Choisir');
+});
+</script>
+</body>
+</html>

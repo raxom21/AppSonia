@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BIOCH PATHO · Synthèses et questions</title>
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+  <meta name="theme-color" content="#0b3c5d">
+  <script>
+    /* Thème appliqué avant l'affichage pour éviter un flash : choix mémorisé, sinon réglage du système. */
+    (function () {
+      var t = null; try { t = localStorage.getItem('biochPathoTheme'); } catch (e) {}
+      var q = /[?&]theme=(light|dark)/.exec(location.search); if (q) t = q[1];
+      if (!t) t = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <script src="js/palettes.js"></script>
+  <script>Palettes.apply();</script>
+  <link rel="stylesheet" href="vendor/jost/jost.css">
+  <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+<style id="appsonia-style">
+.appsonia-home{display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;padding:0 16px;min-height:40px;box-sizing:border-box;border-radius:999px;
+  background:#fff;color:#1d2433 !important;font:600 .9rem/1 'Jost','Segoe UI',sans-serif;text-decoration:none !important;
+  letter-spacing:.02em;box-shadow:0 2px 8px rgba(0,0,0,.25);white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.appsonia-home:hover,.appsonia-home:focus-visible{background:#ffe9a8;outline:none}
+.appsonia-home svg{width:16px;height:16px;flex:0 0 auto}
+.appsonia-home .appsonia-court{display:none}
+@media (max-width:700px){.appsonia-home .appsonia-long{display:none}.appsonia-home .appsonia-court{display:inline}.appsonia-home{padding:0 12px}}
+@media print{.appsonia-home{display:none !important}}
+</style>
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="../icones/apple-touch-icon.png">
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(function(){});}</script>
+<script>try{localStorage.setItem('appsoniaDerniere','bioch-patho')}catch(e){}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker>
+  <marker id="ahw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker>
+</defs></svg>
+<div class="readbar" id="readbar"></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="appsonia-home" href="../" title="Revenir à l'accueil pour changer d'application"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span class="appsonia-long">Toutes les apps</span><span class="appsonia-court">Apps</span></a>
+    <div class="brand"><span class="brand-mark">BIOCH PATHO</span><span class="brand-sub">Biochimie pathologique · Pr Piagnerelli</span></div>
+    <button class="btn small accent plan-btn" id="btnPlan" title="Plan de révision, examen blanc, carnet d'erreurs"><i class="fa-solid fa-route"></i> <span>Mon plan</span></button>
+    <a class="icon-btn" href="docs/Synthese_BIOCH_PATHO.pdf" target="_blank" rel="noopener" title="Synthèse globale du cours (PDF)"><i class="fa-solid fa-file-pdf"></i></a>
+    <button class="icon-btn" id="btnTheme" title="Mode clair / sombre"><i class="fa-solid fa-moon"></i></button>
+    <button class="icon-btn" id="btnSettings" title="Réglages (clé Gemini)"><i class="fa-solid fa-gear"></i></button>
+  </div>
+</header>
+
+<main>
+  <section class="card hero">
+    <div class="eyebrow" id="chNum"></div>
+    <h1 id="chTitle"></h1>
+    <div class="chips" id="chChips"></div>
+    <div class="picker">
+      <label for="chSel">Changer de chapitre</label>
+      <div class="select-wrap"><select id="chSel"></select></div>
+      <button class="btn small btn-ghost-light" id="btnAskSynth"><i class="fa-solid fa-wand-magic-sparkles"></i> Question à Gemini</button>
+      <button class="btn small btn-ghost-light" id="btnMulti" title="Mélanger les questions de plusieurs chapitres"><i class="fa-solid fa-layer-group"></i> Plusieurs chapitres</button>
+    </div>
+  </section>
+
+  <section class="card panel hidden" id="multiView"></section>
+  <section class="card panel hidden" id="planView"></section>
+
+  <div class="layout">
+    <aside class="card toc" id="toc"></aside>
+    <div>
+      <section class="card panel guide" id="secGuide"></section>
+
+      <section class="card panel" id="secSynth">
+        <div class="eyebrow">Synthèse du chapitre</div>
+        <div class="meta" id="chMeta"></div>
+        <div class="row" style="margin:10px 0 4px;gap:8px;flex-wrap:wrap">
+          <a class="btn small accent" id="chPdf" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i> Synthèse PDF du chapitre</a>
+          <a class="btn small" id="chPdfDl"><i class="fa-solid fa-download"></i> Télécharger</a>
+        </div>
+        <div class="synth" id="synth"></div>
+        <div id="synthAI"></div>
+      </section>
+
+      <section class="card panel" id="secAnn">
+        <div class="panel-h"><div><div class="eyebrow">Questions réellement posées · 2011 à 2025</div><h2 class="sec-title">Annales vérifiées</h2>
+          <p class="meta">Répondez de tête (ou par écrit), puis affichez la réponse attendue et notez-vous. Les encadrés rouges signalent une erreur dans les tuyaux qui circulent.</p></div></div>
+        <div id="annList"></div>
+      </section>
+
+      <section class="card panel" id="secEx">
+        <div class="panel-h"><div><div class="eyebrow">Mise en pratique</div><h2 class="sec-title">Exercices résolus</h2>
+          <p class="meta">Du plus guidé au niveau examen. Cherchez d'abord par écrit, puis dépliez le corrigé.</p></div></div>
+        <div id="exList"></div>
+      </section>
+
+      <section class="card panel" id="secOpen">
+        <div class="panel-h">
+          <div><div class="eyebrow">Question ouverte · 5 points</div><h2 class="sec-title">Grande question</h2></div>
+          <div class="row">
+            <button class="btn small" id="btnOpenNext"><i class="fa-solid fa-shuffle"></i> Autre question</button>
+            <button class="btn small accent" id="btnOpenGen"><i class="fa-solid fa-wand-magic-sparkles"></i> Générer (Gemini)</button>
+          </div>
+        </div>
+        <div id="openBox"></div>
+      </section>
+
+      <section class="card panel" id="secShort">
+        <div class="panel-h">
+          <div><div class="eyebrow">Questions courtes · 1 point chacune</div><h2 class="sec-title">10 petites questions</h2>
+            <p class="meta">Tirage mélangé : environ 4 de base, 3 intermédiaires, 3 de niveau examen difficile.</p></div>
+          <div class="row">
+            <button class="btn small" id="btnShortNext"><i class="fa-solid fa-shuffle"></i> Nouveau tirage</button>
+            <button class="btn small accent" id="btnShortGen"><i class="fa-solid fa-wand-magic-sparkles"></i> Générer (Gemini)</button>
+          </div>
+        </div>
+        <div id="shortBox"></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<div id="modalRoot"></div>
+
+<script src="js/core.js"></script>
+<script src="data/ch01.js"></script>
+<script src="data/ch03.js"></script>
+<script src="data/ch04.js"></script>
+<script src="data/ch05.js"></script>
+<script src="data/ch06a.js"></script>
+<script src="data/ch06b.js"></script>
+<script src="data/ch07.js"></script>
+<script src="data/ch08.js"></script>
+<script src="data/ch10a.js"></script>
+<script src="data/ch10b.js"></script>
+<script src="data/ch11a.js"></script>
+<script src="data/ch11b.js"></script>
+<script src="data/ch11c.js"></script>
+<script src="data/expert.js"></script>
+<script src="data/complements.js"></script>
+<script src="data/enrichissement1.js"></script>
+<script src="data/annales_tuyaux.js"></script>
+<script src="data/methode.js"></script>
+<script src="data/essentiel.js"></script>
+<script src="js/gemini.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

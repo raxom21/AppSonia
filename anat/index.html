@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ANAT · Splanchnologie</title>
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+  <meta name="theme-color" content="#1b1e25">
+  <script>
+    /* Thème appliqué avant l'affichage pour éviter un flash : choix mémorisé, sinon réglage du système. */
+    (function () {
+      var t = null; try { t = localStorage.getItem('anatTheme'); } catch (e) {}
+      if (!t) t = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="vendor/jost/jost.css">
+  <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+<style id="appsonia-style">
+.appsonia-home{display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;padding:0 16px;min-height:40px;box-sizing:border-box;border-radius:999px;
+  background:#fff;color:#1d2433 !important;font:600 .9rem/1 'Jost','Segoe UI',sans-serif;text-decoration:none !important;
+  letter-spacing:.02em;box-shadow:0 2px 8px rgba(0,0,0,.25);white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.appsonia-home:hover,.appsonia-home:focus-visible{background:#ffe9a8;outline:none}
+.appsonia-home svg{width:16px;height:16px;flex:0 0 auto}
+.appsonia-home .appsonia-court{display:none}
+@media (max-width:700px){.appsonia-home .appsonia-long{display:none}.appsonia-home .appsonia-court{display:inline}.appsonia-home{padding:0 12px}}
+@media print{.appsonia-home{display:none !important}}
+</style>
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="../icones/apple-touch-icon.png">
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(function(){});}</script>
+<script>try{localStorage.setItem('appsoniaDerniere','anat')}catch(e){}</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="appsonia-home" href="../" title="Revenir à l'accueil pour changer d'application"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span class="appsonia-long">Toutes les apps</span><span class="appsonia-court">Apps</span></a>
+    <div class="brand" data-go="home">
+      <span class="brand-mark">ANAT</span>
+      <span class="brand-sub">Splanchnologie · BAB2 UMONS</span>
+    </div>
+    <nav class="nav" id="nav">
+      <button class="nav-btn" data-go="home">Accueil</button>
+      <button class="nav-btn" data-go="training">Entraînement</button>
+      <button class="nav-btn" data-go="exam">Examen</button>
+      <button class="nav-btn nav-hi" data-go="interro">Prépa interro</button>
+      <button class="nav-btn" data-go="competition">Compétition</button>
+      <button class="nav-btn" data-go="errors">Erreurs</button>
+      <button class="nav-btn" data-go="fiches">Fiches</button>
+      <button class="nav-btn" data-go="collection">Collection</button>
+      <button class="nav-btn" data-go="settings">Réglages</button>
+    </nav>
+    <button class="theme-btn" id="theme-toggle" type="button" aria-label="Basculer entre mode clair et mode sombre"><i class="fa-solid fa-moon"></i></button>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ ACCUEIL ============ -->
+  <section class="view" id="view-home">
+    <div class="hero">
+      <div class="hero-main">
+        <p class="eyebrow">Anatomie humaine · Splanchnologie</p>
+        <h1>Thorax, abdomen<br>et appareil urogénital</h1>
+        <p class="lead">Affirmations discriminantes, rapports topographiques, radioanatomie au stylet et cas cliniques, construits sur les supports du cours et les annales UMONS.</p>
+        <div class="hero-actions"><button class="btn btn-light" data-go="training">Commencer une session <i class="fa-solid fa-arrow-right"></i></button>
+        <button class="btn btn-ghost-light" data-go="interro">Prépa interro</button></div>
+        <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+      </div>
+      <div class="stats">
+        <div class="card stat"><div class="stat-value" id="st-xp">0</div><div class="stat-label">Points XP</div></div>
+        <div class="card stat"><div class="stat-value" id="st-acc">–</div><div class="stat-label">Réussite V/F</div></div>
+        <div class="card stat"><div class="stat-value" id="st-done">0</div><div class="stat-label">Questions traitées</div></div>
+        <div class="card stat"><div class="stat-value" id="st-badges">0</div><div class="stat-label">Badges</div></div>
+      </div>
+    </div>
+    <div class="section-head"><p class="eyebrow">Progression</p><h2>Modules</h2></div>
+    <div class="grid grid-3" id="home-modules"></div>
+    <div class="section-head" style="margin-top:40px"><p class="eyebrow">Historique</p><h2>Dernières sessions</h2></div>
+    <div class="card" id="home-history"></div>
+  </section>
+
+  <!-- ============ ENTRAÎNEMENT ============ -->
+  <section class="view" id="view-training">
+    <div class="section-head">
+      <p class="eyebrow">Entraînement · sans cotation négative</p>
+      <h2>Configurer la session</h2>
+      <p class="lead">Une erreur ne retire aucun point. Chaque réponse est suivie de sa correction justifiée.</p>
+    </div>
+    <div class="setup">
+      <div class="card card-pad">
+        <div class="field">
+          <span class="field-label">1 · Modules <span class="muted small">(un ou plusieurs)</span></span>
+          <div class="chips" id="tr-modules"></div>
+        </div>
+        <div class="field" id="tr-chapter-field">
+          <span class="field-label">2 · Chapitres <span class="muted small">(cochez-en autant que vous voulez)</span></span>
+          <div id="tr-chapters"></div>
+        </div>
+        <div class="field">
+          <span class="field-label">3 · Types de questions</span>
+          <div class="chips" id="tr-types"></div>
+        </div>
+        <div class="field">
+          <span class="field-label">4 · Volume</span>
+          <div class="seg" id="tr-amount">
+            <button data-v="10">10</button><button data-v="20" class="on">20</button><button data-v="40">40</button><button data-v="80">80</button><button data-v="0">Tout</button>
+          </div>
+        </div>
+        <div class="field">
+          <span class="field-label">5 · Origine des questions</span>
+          <div class="seg" id="tr-origin">
+            <button data-v="all" class="on">Toutes</button><button data-v="annale">Annales</button><button data-v="gen">Générées</button><button data-v="rec">Points récurrents</button>
+          </div>
+        </div>
+      </div>
+      <aside>
+        <div class="card card-pad">
+          <p class="eyebrow">Récapitulatif</p>
+          <div id="tr-summary"></div>
+          <button class="btn btn-block" id="tr-start" style="margin-top:20px">Lancer la session</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ EXAMEN ============ -->
+  <section class="view" id="view-exam">
+    <div id="exam-setup">
+      <div class="section-head">
+        <p class="eyebrow">Examen blanc · format janvier 2014</p>
+        <h2>Épreuve complète sur les trois modules</h2>
+        <p class="lead">50 affirmations Vrai/Faux à cotation négative (+1 / −1 / 0 en cas d'abstention), 5 questions ouvertes, 4 exercices d'annotation et de reconnaissance de structures (2 images radiologiques, 2 photos cadavériques ou coupes anatomiques) et 2 cas cliniques. Note finale sur 20.</p>
+      </div>
+      <div class="setup">
+        <div class="card card-pad">
+          <div class="field">
+            <span class="field-label">Chronomètre</span>
+            <div class="seg" id="ex-timer-mode">
+              <button data-v="up" class="on">Chronomètre simple</button><button data-v="down">Durée imposée</button>
+            </div>
+            <p class="small muted" id="ex-timer-help" style="margin-top:10px">Le temps écoulé s'affiche sans interrompre l'épreuve.</p>
+          </div>
+          <div class="field" id="ex-duration-field" hidden>
+            <span class="field-label">Durée de l'épreuve</span>
+            <div class="seg" id="ex-duration">
+              <button data-v="60">1 h</button><button data-v="90">1 h 30</button><button data-v="120" class="on">2 h</button><button data-v="150">2 h 30</button><button data-v="180">3 h</button>
+            </div>
+            <p class="small muted" style="margin-top:10px">À la fin du décompte, la copie est rendue automatiquement.</p>
+          </div>
+          <table class="small" style="width:100%;border-collapse:collapse;margin-top:8px">
+            <tr><td style="padding:10px 0">Vrai / Faux</td><td style="text-align:right">50 questions · 50 points</td></tr>
+            <tr><td style="padding:10px 0;border-top:1px solid var(--line)">Questions ouvertes</td><td style="text-align:right;border-top:1px solid var(--line)">5 questions · 30 points</td></tr>
+            <tr><td style="padding:10px 0;border-top:1px solid var(--line)">Annotations et reconnaissance (radio et cadavre)</td><td style="text-align:right;border-top:1px solid var(--line)">4 exercices · 20 points</td></tr>
+            <tr><td style="padding:10px 0;border-top:1px solid var(--line)">Cas cliniques</td><td style="text-align:right;border-top:1px solid var(--line)">2 cas · 4 points</td></tr>
+          </table>
+        </div>
+        <aside>
+          <div class="card card-pad">
+            <p class="eyebrow">Disponibilité</p>
+            <div id="ex-availability"></div>
+            <button class="btn btn-accent btn-block" id="ex-start" style="margin-top:20px">Commencer l'épreuve</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+    <div id="exam-run" hidden></div>
+  </section>
+
+  <!-- ============ PRÉPA INTERRO ============ -->
+  <section class="view" id="view-interro">
+    <div class="section-head">
+      <p class="eyebrow">Prépa interro · niveau des interrogations</p>
+      <h2>Préparer les interros</h2>
+      <p class="lead">Des questions plus directes que celles de l'examen, tirées des interros des années précédentes et de séries d'entraînement. Elles sont séparées de la préparation d'examen.</p>
+    </div>
+    <div class="subtabs" id="iz-tabs"></div>
+    <div id="iz-body"></div>
+  </section>
+  <section class="view" id="view-serie"><div id="serie"></div></section>
+
+  <!-- ============ COMPÉTITION ============ -->
+  <section class="view" id="view-competition">
+    <div class="section-head">
+      <p class="eyebrow">Compétition · Vrai / Faux</p>
+      <h2>Modes chronométrés</h2>
+      <p class="lead">Toutes les affirmations des modules disponibles, tirées au hasard.</p>
+    </div>
+    <div class="grid grid-2">
+      <div class="card comp-card" data-comp="sudden">
+        <div class="icon"><i class="fa-solid fa-heart-crack"></i></div>
+        <h3 style="margin-top:14px">Mort subite</h3>
+        <p class="muted">La série s'arrête à la première erreur.</p>
+        <div class="comp-record">Record <b id="rec-sudden">0</b></div>
+      </div>
+      <div class="card comp-card" data-comp="clock">
+        <div class="icon"><i class="fa-solid fa-stopwatch"></i></div>
+        <h3 style="margin-top:14px">Contre la montre</h3>
+        <p class="muted">15 secondes par affirmation, 30 affirmations.</p>
+        <div class="comp-record">Record <b id="rec-clock">0</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LECTEUR (session) ============ -->
+  <section class="view" id="view-runner">
+    <div class="runner" id="runner"></div>
+  </section>
+
+  <!-- ============ ERREURS ============ -->
+  <section class="view" id="view-errors">
+    <div class="section-head">
+      <p class="eyebrow">Suivi des erreurs</p>
+      <h2>Questions à retravailler</h2>
+      <p class="lead">Toute question ratée (ou réussie à moins de 70 %) arrive ici. Elle disparaît de la liste après deux réussites consécutives.</p>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px">
+      <button class="btn" id="err-start">Réviser mes erreurs</button>
+      <button class="btn btn-ghost" id="err-clear">Vider la liste</button>
+    </div>
+    <div class="card" id="err-list"></div>
+  </section>
+
+  <!-- ============ FICHES ============ -->
+  <section class="view" id="view-fiches">
+    <div class="section-head">
+      <p class="eyebrow">Fiches de révision</p>
+      <h2>Points clés par module</h2>
+      <p class="lead">Les asymétries, rapports et pièges qui reviennent aux examens.</p>
+    </div>
+    <div class="chips" id="fi-modules" style="margin-bottom:24px"></div>
+    <div class="grid grid-2" id="fi-content"></div>
+  </section>
+
+  <!-- ============ COLLECTION ============ -->
+  <section class="view" id="view-collection">
+    <div class="section-head">
+      <p class="eyebrow">Collection</p>
+      <h2>Distinctions</h2>
+      <p class="lead">Cinq rangs par distinction : bronze, argent, or, platine, diamant.</p>
+    </div>
+    <div class="grid grid-4" id="badges"></div>
+  </section>
+
+  <!-- ============ RÉGLAGES ============ -->
+  <section class="view" id="view-settings">
+    <div class="section-head">
+      <p class="eyebrow">Réglages</p>
+      <h2>Correction assistée et données</h2>
+    </div>
+    <div class="grid grid-2">
+      <div class="card card-pad">
+        <h3>Correction par Gemini (facultatif)</h3>
+        <p class="muted small">Sans clé, les questions ouvertes et les cas cliniques se corrigent avec la grille à cocher, hors ligne. Avec une clé, un bouton « Corriger avec Gemini » pré-coche la grille et commente la réponse. Vous gardez toujours la main sur la note.</p>
+        <ol class="small" style="color:var(--ink-2);padding-left:18px">
+          <li>Ouvrir <b>aistudio.google.com</b> et se connecter avec son compte Google.</li>
+          <li>Aller sur <b>aistudio.google.com/apikey</b> puis cliquer sur <b>Créer une clé API</b> (Create API key).</li>
+          <li>Copier la clé et la coller ci-dessous.</li>
+        </ol>
+        <div class="field"><span class="field-label">Clé API</span><input class="input" id="set-key" type="password" placeholder="Collez votre clé (AQ… ou AIza…)" autocomplete="off"></div>
+        <div class="field"><span class="field-label">Modèle</span><input class="input" id="set-model" placeholder="gemini-flash-latest"></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn" id="set-save">Enregistrer</button>
+          <button class="btn btn-ghost" id="set-test">Tester la connexion</button>
+        </div>
+        <p class="small" id="set-msg" style="margin-top:12px"></p>
+      </div>
+      <div class="card card-pad">
+        <h3>Stylet</h3>
+        <p class="muted small">Sur un écran tactile, le contact de la paume peut laisser des traits parasites. Avec cette option, seul le stylet (ou la souris) dessine.</p>
+        <label style="display:flex;gap:10px;align-items:center;cursor:pointer"><input type="checkbox" id="set-penonly" style="width:18px;height:18px;accent-color:var(--ink)"> Ignorer les contacts du doigt et de la paume</label>
+        <h3 style="margin-top:32px">Données</h3>
+        <p class="muted small">La progression est enregistrée dans ce navigateur, sur cet ordinateur.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-ghost" id="set-export">Exporter ma progression</button>
+          <button class="btn btn-ghost" id="set-import">Importer</button>
+          <button class="btn btn-ghost" id="set-reset">Réinitialiser</button>
+        </div>
+        <input type="file" id="set-import-file" accept=".json" hidden>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="toasts" id="toasts"></div>
+<div id="modal-root"></div>
+
+<script src="js/typo.js"></script>
+<script src="js/core.js"></script>
+<script src="data/thorax.js"></script>
+<script src="data/thorax_annales.js"></script>
+<script src="data/thorax_vf.js"></script>
+<script src="data/thorax_vf2.js"></script>
+<script src="data/thorax_open.js"></script>
+<script src="data/thorax_imaging.js"></script>
+<script src="data/thorax_fiches.js"></script>
+<script src="data/abdomen.js"></script>
+<script src="data/abdomen_annales.js"></script>
+<script src="data/abdomen_vf.js"></script>
+<script src="data/abdomen_open.js"></script>
+<script src="data/abdomen_imaging.js"></script>
+<script src="data/abdomen_fiches.js"></script>
+<script src="data/urogenital.js"></script>
+<script src="data/urogenital_annales.js"></script>
+<script src="data/urogenital_cours.js"></script>
+<script src="data/approfondissement.js"></script>
+<script src="data/lexique.js"></script>
+<script src="data/images_v2.js"></script>
+<script src="data/images_v3.js"></script>
+<script src="data/complements.js"></script>
+<script src="data/interro_abdomen.js"></script>
+<script src="data/interro_vf_abdo1.js"></script>
+<script src="data/interro_vf_abdo2.js"></script>
+<script src="data/interro_vf_abdo3.js"></script>
+<script src="data/interro_vf_thx1.js"></script>
+<script src="data/interro_vf_thx2.js"></script>
+<script src="data/interro_vf_thx3.js"></script>
+<script src="data/interro_vf_pel1.js"></script>
+<script src="data/interro_vf_pel2.js"></script>
+<script src="data/interro_vf_pel3.js"></script>
+<script src="data/interro_vf_pieges.js"></script>
+<script src="data/interro_vf_composes_abdo.js"></script>
+<script src="data/interro_vf_composes_thx.js"></script>
+<script src="data/interro_vf_composes_pel.js"></script>
+<script src="data/interro_vf_series_pel.js"></script>
+<script src="data/exam_vf_thx1.js"></script>
+<script src="data/exam_vf_thx2.js"></script>
+<script src="data/exam_vf_abd1.js"></script>
+<script src="data/exam_vf_abd2.js"></script>
+<script src="data/exam_vf_pel1.js"></script>
+<script src="data/exam_vf_pel2.js"></script>
+<script src="data/exam_open_complements.js"></script>
+<script src="data/images_v4.js"></script>
+<script src="data/images_v5.js"></script>
+<script src="data/audit_notions.js"></script>
+<script src="js/draw.js"></script>
+<script src="js/gemini.js"></script>
+<script src="js/voice.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
