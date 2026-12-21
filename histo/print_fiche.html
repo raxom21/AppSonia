@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Histologie spéciale · Fiche complète</title>
+<link rel="stylesheet" href="vendor/jost/jost.css">
+<style>
+  /* Fiche complète d'un chapitre au format A4 : print_fiche.html?ch=<id>.
+     Le PDF est produit par outils_dev/generer_pdf_fiches.ps1 (Edge, impression en PDF). */
+  @page { size: A4; margin: 16mm 15mm 17mm; }
+  :root { --ch: #6a4c93; --ink: #1d2422; --ink2: #3d4744; --line: #d9dedc; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Jost', system-ui, sans-serif; font-size: 10.6pt; line-height: 1.58; color: var(--ink); background: #fff; }
+  .head { border-left: 6px solid var(--ch); padding: 3mm 0 3mm 8mm; margin-bottom: 7mm; }
+  .head .k { letter-spacing: .22em; text-transform: uppercase; color: var(--ch); font-size: 9pt; }
+  .head h1 { font-weight: 500; font-size: 24pt; margin: 3px 0 4px; line-height: 1.15; }
+  .head .src { color: var(--ink2); font-size: 9pt; margin: 0; }
+  p { margin: 0 0 2.6mm; text-align: justify; hyphens: auto; }
+  h4 { font-size: 13pt; font-weight: 600; color: var(--ch); margin: 6mm 0 2mm; page-break-after: avoid; break-after: avoid; }
+  b { font-weight: 600; }
+  .fiche-intro { font-style: italic; color: var(--ink2); }
+  .fiche-exam { border-left: 3px solid var(--ch); background: color-mix(in srgb, var(--ch) 8%, #fff); padding: 2.4mm 4mm; border-radius: 2mm; break-inside: avoid; }
+  table { width: calc(100% - 2px); margin-right: 2px; border-collapse: collapse; font-size: 9.4pt; line-height: 1.42; margin: 1.5mm 0 4mm; }
+  th, td { text-align: left; vertical-align: top; padding: 1.6mm 2.2mm; border: 1px solid var(--line); }
+  th { color: var(--ch); font-weight: 600; background: color-mix(in srgb, var(--ch) 9%, #fff); }
+  tr { break-inside: avoid; page-break-inside: avoid; }
+  thead, tr:first-child { break-after: avoid; }
+</style>
+</head>
+<body>
+<div id="doc"></div>
+<script src="js/core.js"></script>
+<script src="data/fiches_completes.js"></script>
+<script>
+(function () {
+  const id = new URLSearchParams(location.search).get('ch') || 'vaisseaux';
+  const c = HISTO.chapter(id), f = HISTO.fiches.find(x => x.complete && x.ch === id);
+  if (!c || !f) { document.getElementById('doc').textContent = 'Pas de fiche complète pour ce chapitre.'; return; }
+  document.documentElement.style.setProperty('--ch', c.color);
+  document.title = `HISTO · Chapitre ${c.cours} · ${c.label} · Fiche complète`;
+  document.getElementById('doc').innerHTML = `<section class="head">
+      <div class="k">Histologie spéciale · Pr Nonclercq · Chapitre ${c.cours}</div>
+      <h1>${c.label}</h1>
+      <p class="src">Fiche complète. Source : ${f.src}</p></section>${f.html}`;
+})();
+</script>
+</body>
+</html>

@@ -254,7 +254,9 @@
       else r.due = today() + INTERVALS[r.step];
     } else if (first && ficheOf(item)) S.srs[item.id] = { step: 1, due: today() + INTERVALS[1] };
   }
-  const dueItems = () => Object.keys(S.srs).filter(id => S.srs[id].due <= today()).map(id => HISTO.byId(id)).filter(Boolean);
+  // Les Vrai / Faux ne sont plus travaillés (absents de l'examen) : ils sont exclus des révisions et des erreurs.
+  const notVF = x => x && x.kind !== 'vf';
+  const dueItems = () => Object.keys(S.srs).filter(id => S.srs[id].due <= today()).map(id => HISTO.byId(id)).filter(notVF);
 
   function pushHistory(mode, label, score) {
     S.history.unshift({ date: Date.now(), mode, label, score });
@@ -344,7 +346,7 @@
     const rv = $('#rv-start');
     if (rv) rv.onclick = () => startSession({ mode: 'review', render: 'mystery', items: shuffle(due).slice(0, 40), label: 'Révision espacée du jour' });
     $('#home-chapters').innerHTML = HISTO.chapters.map(c => {
-      const items = [...byCh(HISTO.qcm, c.id), ...byCh(HISTO.vf, c.id), ...byCh(HISTO.defs, c.id), ...byCh(HISTO.rows(), c.id)];
+      const items = [...byCh(HISTO.qcm, c.id), ...byCh(HISTO.defs, c.id), ...byCh(HISTO.rows(), c.id)];
       const seen = items.filter(x => S.seen[x.id]).length;
       const pct = items.length ? Math.round(100 * seen / items.length) : 0;
       return `<div class="card module-card ch-card"${chStyle(c.id)}>
@@ -352,7 +354,7 @@
         <h3>${esc(c.label)}</h3>
         <div class="bar"><span style="width:${pct}%"></span></div>
         <div class="module-meta"><span>${seen} / ${items.length} vues</span><span>${pct} %</span></div>
-        <div class="small muted">${byCh(HISTO.qcm, c.id).length} QCM · ${byCh(HISTO.vf, c.id).length} V/F · ${byCh(HISTO.rows(), c.id).length} lignes de tableaux · ${byCh(HISTO.defs, c.id).length} définitions</div>
+        <div class="small muted">${byCh(HISTO.qcm, c.id).length} QCM · ${byCh(HISTO.rows(), c.id).length} lignes de tableaux · ${byCh(HISTO.defs, c.id).length} définitions</div>
         <button class="btn btn-ghost btn-sm" data-train="${c.id}" style="align-self:flex-start">S'entraîner</button>
       </div>`;
     }).join('');
@@ -374,12 +376,11 @@
   const byChs = (arr, chs) => chs.length ? arr.filter(x => chs.includes(x.ch)) : arr;
   const MODULES = [
     { id: 'qcm', label: 'QCM', icon: 'fa-list-check', desc: 'Correction immédiate', count: chs => byChs(HISTO.qcm, chs).length },
-    { id: 'vf', label: 'Vrai / Faux', icon: 'fa-scale-balanced', desc: 'Affirmations justifiées', count: chs => byChs(HISTO.vf, chs).length },
     { id: 'tables', label: 'Tableaux à relier', icon: 'fa-table-list', desc: 'Menus déroulants', count: chs => byChs(HISTO.rows(), chs).length },
     { id: 'defs', label: 'Définitions', icon: 'fa-book', desc: 'Lire, retrouver, rédiger', count: chs => byChs(HISTO.defs, chs).length },
     { id: 'inc', label: 'Incontournables', icon: 'fa-star', desc: 'Thèmes tombés 3 fois ou plus', count: chs => incPool(chs).length }
   ];
-  const incPool = chs => byChs([...HISTO.qcm, ...HISTO.vf].filter(isRecurrent), chs);
+  const incPool = chs => byChs(HISTO.qcm.filter(isRecurrent), chs);
   const selLabel = () => !TR.chs.length ? 'Tous les chapitres' : TR.chs.length === 1 ? chLabel(TR.chs[0])
     : TR.chs.length <= 3 ? TR.chs.map(chLabel).join(' + ') : TR.chs.length + ' chapitres';
 
@@ -423,7 +424,7 @@
       b.onclick = () => { $$(sel + ' button').forEach(x => x.classList.toggle('on', x === b)); fn(b.dataset.v); };
     });
   }
-  const AMOUNTS = [['10', '10'], ['20', '20'], ['40', '40'], ['0', 'Tout']];
+  const AMOUNTS = [['10', '10'], ['20', '20'], ['30', '30'], ['40', '40'], ['0', 'Tout']];
 
   function renderTrOptions() {
     const host = $('#tr-options');
@@ -454,7 +455,9 @@
     }
     host.innerHTML = `<div class="card card-pad" style="margin-top:6px">
       ${extra}
-      <div class="field"><span class="field-label">Nombre de questions</span>${seg('tr-amount', AMOUNTS, TR.amount)}</div>
+      <div class="field"><span class="field-label">Nombre de questions</span><div class="amount-row">${seg('tr-amount', AMOUNTS, TR.amount)}
+        <div class="stepper" id="tr-step"><button data-d="-10" aria-label="10 questions de moins"><i class="fa-solid fa-minus"></i></button><span id="tr-step-val"></span><button data-d="10" aria-label="10 questions de plus"><i class="fa-solid fa-plus"></i></button></div></div>
+        <p class="small muted" style="margin-top:8px">Les boutons − et + ajustent le nombre par tranches de 10.</p></div>
       <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap">
         <button class="btn" id="tr-start">Lancer la session <i class="fa-solid fa-arrow-right"></i></button>
         <span class="muted small" id="tr-avail"></span>
@@ -464,6 +467,10 @@
       if (m === 'qcm') p = byChs(HISTO.qcm, TR.chs).filter(q => (TR.origin === 'all' || q.origin === TR.origin) && lvlOk(q));
       else if (m === 'vf') p = pool.filter(lvlOk);
       const n = TR.amount ? Math.min(TR.amount, p.length) : p.length;
+      $$('#tr-amount button').forEach(b => b.classList.toggle('on', b.dataset.v === String(TR.amount)));
+      $('#tr-step-val').textContent = TR.amount ? TR.amount : 'Tout';
+      $('#tr-step [data-d="-10"]').disabled = TR.amount === 10 || (!TR.amount && p.length <= 10);
+      $('#tr-step [data-d="10"]').disabled = !TR.amount || TR.amount >= p.length;
       $('#tr-avail').textContent = `${p.length} disponibles · ${n} dans la session`;
       $('#tr-start').disabled = !n;
       const help = $('#tr-dir-help');
@@ -473,6 +480,12 @@
       return p;
     };
     segBind('#tr-amount', v => { TR.amount = +v; upd(); }, TR.amount);
+    $$('#tr-step button').forEach(b => b.onclick = () => {
+      // Depuis « Tout », − part de la dizaine supérieure au nombre disponible (61 disponibles : 70 puis 60).
+      const avail = upd().length, cur = TR.amount || Math.ceil(avail / 10) * 10;
+      TR.amount = Math.max(10, cur + +b.dataset.d);
+      upd();
+    });
     if ($('#tr-origin')) segBind('#tr-origin', v => { TR.origin = v; upd(); }, TR.origin);
     if ($('#tr-dir')) segBind('#tr-dir', v => { TR.dir = v; upd(); }, TR.dir);
     if ($('#tr-lvl')) segBind('#tr-lvl', v => { TR.lvl = v; upd(); }, TR.lvl);
@@ -894,7 +907,7 @@
   }
   const KIND_LBL = { qcm: 'QCM', vf: 'Vrai / Faux', def: 'Définition', row: 'Tableau' };
   function renderErrors() {
-    const list = Object.keys(S.errors).map(id => ({ x: HISTO.byId(id), e: S.errors[id] })).filter(o => o.x).sort((a, b) => b.e.miss - a.e.miss);
+    const list = Object.keys(S.errors).map(id => ({ x: HISTO.byId(id), e: S.errors[id] })).filter(o => notVF(o.x)).sort((a, b) => b.e.miss - a.e.miss);
     $('#err-list').innerHTML = list.length ? list.map(({ x, e }) => `
       <div class="list-row"><span class="count-badge">${e.miss}×</span>
         <div class="grow"><div class="small muted"><i class="dot-ch"${chStyle(x.ch)}></i> ${esc(chLabel(x.ch))} · ${KIND_LBL[x.kind]}${e.streak ? ' · 1 réussite sur 2' : ''}</div><div>${errorText(x)}</div></div></div>`).join('')
@@ -908,6 +921,12 @@
   }
 
   /* ============================================================= FICHES */
+  // PDF de la fiche complète (généré par outils_dev/generer_pdf_fiches.ps1 dans docs/fiches).
+  function fichePdf(f) {
+    const c = HISTO.chapter(f.ch), pdf = `docs/fiches/Fiche_ch${String(c.cours).padStart(2, '0')}_${c.id}.pdf`;
+    return `<div class="fiche-pdf"><a class="btn btn-sm" href="${pdf}" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i> Ouvrir en PDF</a>
+      <a class="btn btn-ghost btn-sm" href="${pdf}" download="HISTO_chapitre_${c.cours}_${c.id}.pdf"><i class="fa-solid fa-download"></i> Télécharger le PDF</a></div>`;
+  }
   const FI = { mode: null }; // 'inc' (incontournables), 'trans' (transversales) ou null (filtre par chapitre)
   function renderFiches() {
     const chs = HISTO.chapters.filter(c => HISTO.fiches.some(f => f.ch === c.id));
@@ -923,13 +942,13 @@
       renderFiches();
     });
     applyTheme(mode ? null : TR.ch);
-    // Ordre : incontournables (par fréquence décroissante), transversales, puis fiches de chapitre.
+    // Ordre : fiche complète du chapitre, incontournables (par fréquence décroissante), transversales, puis fiches de chapitre.
     let list = mode === 'inc' ? HISTO.fiches.filter(f => f.inc) : mode === 'trans' ? HISTO.fiches.filter(f => f.trans) : byCh(HISTO.fiches, TR.ch);
-    const rank = f => f.inc ? 0 : f.trans ? 1 : 2;
+    const rank = f => f.complete ? -1 : f.inc ? 0 : f.trans ? 1 : 2;
     list = [...list].sort((a, b) => rank(a) - rank(b) || (b.freq || 0) - (a.freq || 0));
-    $('#fi-content').innerHTML = list.length ? list.map(f => `<div class="card fiche q-card chband"${f.ch ? chStyle(f.ch) : ' style="--ch:var(--accent)"'}>
+    $('#fi-content').innerHTML = list.length ? list.map(f => `<div class="card fiche q-card chband${f.complete ? ' fiche-complete' : ''}"${f.ch ? chStyle(f.ch) : ' style="--ch:var(--accent)"'}>
         <div class="q-tags">${f.ch ? `<span class="tag tag-module"${chStyle(f.ch)}>${esc(chLabel(f.ch))}</span>` : '<span class="tag tag-module">Transversale</span>'}${f.inc ?`<span class="tag tag-annale"><i class="fa-solid fa-star"></i> ${f.freq ? 'Tombé ' + f.freq + ' fois aux annales' : 'Incontournable'}</span>` : ''}</div>
-        <h3>${esc(f.title)}</h3>${f.refs ? `<p class="small muted" style="margin:-4px 0 10px">Annales : ${esc(f.refs)}</p>` : ''}${f.html}<div class="source">Source : ${esc(f.src)}</div></div>`).join('')
+        <h3>${esc(f.title)}</h3>${f.complete ? fichePdf(f) : ''}${f.refs ? `<p class="small muted" style="margin:-4px 0 10px">Annales : ${esc(f.refs)}</p>` : ''}${f.html}<div class="source">Source : ${esc(f.src)}</div></div>`).join('')
       : '<div class="empty">Aucune fiche pour ce chapitre.</div>';
   }
 
@@ -984,17 +1003,17 @@
       <div class="summary-row"><span>QCM de la banque (corrigé du document)</span><b>${cnt('banque')}</b></div>
       <div class="summary-row"><span>QCM d'annales</span><b>${cnt('annale')}</b></div>
       <div class="summary-row"><span>QCM générés depuis les cours</span><b>${cnt('gen')}</b></div>
-      <div class="summary-row"><span>Questions de niveau expert (QCM et V/F)</span><b>${[...HISTO.qcm, ...HISTO.vf].filter(x => x.lvl === 'expert').length}</b></div>
-      <div class="summary-row"><span>Vrai / Faux</span><b>${HISTO.vf.length}</b></div>
+      <div class="summary-row"><span>QCM de niveau expert</span><b>${HISTO.qcm.filter(x => x.lvl === 'expert').length}</b></div>
       <div class="summary-row"><span>Tableaux (lignes)</span><b>${HISTO.tables.length} (${HISTO.rows().length})</b></div>
       <div class="summary-row"><span>Définitions</span><b>${HISTO.defs.length}</b></div>`;
   }
 
   /* ============================================================== EXAMEN */
   const EX = { timerMode: 'up', duration: 120, words: 'free' };
-  const COUNTS = { qcm: 60, vf: 24, words: 20, define: 5 };
-  const WEIGHTS = { qcm: 8, vf: 2, tables: 6, words: 4, define: 2 };
-  const SECTIONS = [['qcm', 'QCM de synthèse'], ['vf', 'Vrai / Faux'], ['tables', 'Tableaux à relier'], ['words', 'Mots mystères'], ['define', 'Définitions à rédiger']];
+  // Composition de l'examen : QCM, tableaux à relier et définitions (pas de Vrai / Faux à l'examen).
+  const COUNTS = { qcm: 60, words: 20, define: 5 };
+  const WEIGHTS = { qcm: 8, tables: 6, words: 4, define: 2 };
+  const SECTIONS = [['qcm', 'QCM de synthèse'], ['tables', 'Tableaux à relier'], ['words', 'Mots mystères'], ['define', 'Définitions à rédiger']];
   // Termes à définir (format « Définir en une à deux phrases », Goat p. 60) : définitions assez riches, mots absents des mots mystères.
   function pickDefine(n, exclude) {
     const ex = new Set(exclude.map(d => norm(d.w)));
@@ -1028,7 +1047,7 @@
     segBind('#ex-duration', v => { EX.duration = +v; }, EX.duration);
     segBind('#ex-words-mode', v => { EX.words = v; }, EX.words);
     const n = {
-      qcm: Math.min(COUNTS.qcm, HISTO.qcm.length), vf: Math.min(COUNTS.vf, HISTO.vf.length),
+      qcm: Math.min(COUNTS.qcm, HISTO.qcm.length),
       tables: Object.keys(CAT).filter(c => HISTO.tables.some(t => t.cat === c && t.origin !== 'gen')).length, words: Math.min(COUNTS.words, uniqueWords(HISTO.defs).length),
       define: COUNTS.define
     };
@@ -1038,7 +1057,6 @@
       `<tr><td><b>Total</b></td><td><b>20 points</b></td></tr>`;
     $('#ex-availability').innerHTML = `
       <div class="summary-row"><span>QCM (une seule bonne réponse)</span><span>${HISTO.qcm.length}</span></div>
-      <div class="summary-row"><span>Vrai / Faux</span><span class="${HISTO.vf.length ? '' : 'muted'}">${HISTO.vf.length || 'à venir'}</span></div>
       <div class="summary-row"><span>Séries de tableaux d'examen</span><span>${HISTO.tables.filter(t => t.origin !== 'gen').length}</span></div>
       <div class="summary-row"><span>Définitions (mots mystères)</span><span>${uniqueWords(HISTO.defs).length}</span></div>
       <p class="small muted" style="margin-top:12px">Les QCM sont répartis équitablement entre les chapitres ; chaque tableau est une série complète tirée au hasard dans sa catégorie.</p>`;
@@ -1051,7 +1069,7 @@
       .map(t => ({ t, order: shuffle(t.rows.map((_, i) => i)), choices: shuffle([...new Set(t.rows.map(r => r.r))]), store: {} }));
     EXAM = {
       qcm: pickBalanced(HISTO.qcm, COUNTS.qcm).map(q => ({ q, order: shuffle(q.opts.map((_, i) => i)) })),
-      vf: pickBalanced(HISTO.vf, COUNTS.vf),
+      vf: [],
       tables, words: pickWords(COUNTS.words),
       qcmAns: {}, vfAns: {}, wordAns: {}, wordOk: {}, wordAi: {}, defAns: {}, defScore: {}, defAi: {},
       start: Date.now(), submitted: false, tab: 'qcm'
