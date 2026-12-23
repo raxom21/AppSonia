@@ -98,7 +98,7 @@
   v(true, 'clin', "La douleur angineuse peut irradier vers le bras gauche.", "Les afférences cardiaques entrent dans les segments T1 à T4, qui innervent aussi la face médiale du bras.");
   v(true, 'clin', "Le foyer aortique s'ausculte dans le 2e espace intercostal droit, au bord du sternum.", "Le foyer pulmonaire est dans le 2e espace intercostal gauche.");
   v(true, 'clin', "Le foyer mitral s'ausculte à l'apex, dans le 5e espace intercostal gauche sur la ligne médio-claviculaire.", "Il ne correspond pas à la position anatomique de la valve, mais à la direction du flux.");
-  v(false, 'clin', "Le foyer tricuspide s'ausculte dans le 2e espace intercostal droit.", "Il s'ausculte près du bas du sternum, au 4e-5e espace intercostal gauche (ou droit) ; le 2e droit est le foyer aortique.");
+  v(false, 'clin', "Le foyer tricuspide s'ausculte dans le 2e espace intercostal droit.", "D'après le cours, il s'ausculte à la 5e articulation chondro-sternale droite ; le 2e droit est le foyer aortique.");
   v(true, 'vasc', "Les ostiums coronaires s'ouvrent dans les sinus de l'aorte, juste au-dessus de la valve aortique.", "Le sinus aortique postérieur ne donne pas de coronaire.");
   v(false, 'vasc', "Les artères coronaires naissent du tronc pulmonaire.", "Elles naissent de l'aorte ascendante, juste au-dessus de la valve aortique.");
   v(true, 'clin', "Un pontage coronarien peut utiliser l'artère thoracique interne.", "On l'anastomose souvent à l'interventriculaire antérieure.");

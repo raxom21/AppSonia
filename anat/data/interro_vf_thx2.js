@@ -7,7 +7,7 @@
 
   /* ---------------- Œsophage ---------------- */
   let v = add('oesophage', SY('médiastin postérieur, l\'œsophage'));
-  v(true, 'num', "L'œsophage mesure environ 25 cm.", "Il va du bord inférieur du cartilage cricoïde (C6) au cardia (T11).");
+  v(true, 'num', "L'œsophage mesure 16 à 18 cm d'après le cours.", "Il va du bord inférieur du cartilage cricoïde (C6) au cardia (T11).");
   v(true, 'def', "L'œsophage comprend une partie cervicale, une partie thoracique et une partie abdominale.", "La partie thoracique est la plus longue.");
   v(true, 'clin', "L'œsophage présente des rétrécissements au niveau du cartilage cricoïde, de la crosse de l'aorte, de la bronche principale gauche et du diaphragme.", "Ce sont les zones où les corps étrangers s'arrêtent le plus souvent.");
   v(false, 'num', "L'œsophage traverse le diaphragme en regard de T12.", "Il traverse le hiatus œsophagien en regard de T10 ; c'est l'aorte qui passe en T12.");
@@ -48,7 +48,7 @@
   v(false, 'vasc', "L'artère subclavière droite naît directement de la crosse de l'aorte.", "Elle naît du tronc brachio-céphalique ; c'est la subclavière gauche qui naît de la crosse.");
   v(true, 'num', "La crosse de l'aorte commence et se termine au niveau du plan de l'angle sternal (T4-T5).", "Elle monte dans le médiastin supérieur entre les deux.");
   v(true, 'def', "Le ligament artériel relie la crosse aortique à l'artère pulmonaire gauche.", "C'est le reliquat du conduit artériel fœtal.");
-  v(true, 'nerf', "Le nerf laryngé récurrent gauche passe sous la crosse de l'aorte, en arrière du ligament artériel.", "Il peut être lésé par un anévrisme de la crosse (voix rauque).");
+  v(true, 'nerf', "Le nerf laryngé récurrent gauche passe sous la crosse de l'aorte, à gauche du ligament artériel.", "Il peut être lésé par un anévrisme de la crosse (voix rauque).");
   v(true, 'nerf', "Les nerfs phréniques passent en avant des hiles pulmonaires.", "Les nerfs vagues passent en arrière des hiles.");
   v(false, 'nerf', "Les nerfs vagues passent en avant des hiles pulmonaires.", "Ils passent en arrière des hiles ; les phréniques en avant.");
   v(true, 'nerf', "Les nerfs phréniques cheminent entre le péricarde fibreux et la plèvre médiastinale.", "Ils sont accompagnés des vaisseaux péricardiaco-phréniques.");

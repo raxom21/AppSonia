@@ -555,8 +555,8 @@
     $('#rec-clock').textContent = S.records.clock;
     $$('[data-comp]').forEach(c => c.onclick = () => {
       if (!ANAT.vf.length) return;
-      if (c.dataset.comp === 'sudden') startSession({ mode: 'sudden', items: shuffle(ANAT.vf), label: 'Mort subite' });
-      else startSession({ mode: 'clock', items: shuffle(ANAT.vf).slice(0, 30), label: 'Contre la montre' });
+      if (c.dataset.comp === 'sudden') startSession({ mode: 'sudden', items: shuffle(ANAT.exam().filter(q => q.kind === 'vf')), label: 'Mort subite' });
+      else startSession({ mode: 'clock', items: shuffle(ANAT.exam().filter(q => q.kind === 'vf')).slice(0, 30), label: 'Contre la montre' });
     });
   }
 
@@ -648,7 +648,7 @@
   /* Synthèses PDF proposées dans l'onglet Examen : une ligne par module, ajoutée après validation par Sonia
      (abdomen : docs/Synthese_Anat_Abdo.pdf ; pelvis : docs/Synthese_Anat_Pelvis.pdf). */
   const EXAM_PDFS = [
-    { pdf: 'docs/Synthese_Thorax.pdf', title: 'Synthèse du thorax', text: "Le cours expliqué (48 pages), centré sur le niveau de l'examen, avec une méthode pas à pas pour lire une radio ou un scanner et reconnaître les organes du lexique 2027, puis les vraies phrases des examens 2015, 2024 et 2025 et des cas cliniques en Vrai/Faux, corrigés." }
+    { pdf: 'docs/Synthese_Thorax.pdf', title: 'Synthèse du thorax', text: "Le cours expliqué (63 pages), qui suit tout le syllabus au niveau de l'examen, avec une méthode pas à pas pour lire une radio ou un scanner et reconnaître les organes du lexique 2027, puis les vraies phrases des examens 2015, 2024 et 2025 et des cas cliniques en Vrai/Faux, corrigés." }
   ];
 
   function renderExamSetup() {

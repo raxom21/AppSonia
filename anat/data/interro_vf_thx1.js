@@ -81,7 +81,7 @@
   v(true, 'num', "La bifurcation de la trachée se projette en regard de T4-T5 (angle sternal).", "Elle descend légèrement en position debout et à l'inspiration.");
   v(true, 'def', "La carène est l'éperon cartilagineux situé à la bifurcation trachéale.", "Elle est visible en bronchoscopie ; son élargissement suggère des adénopathies.");
   v(true, 'rap', "En arrière, la trachée répond à l'œsophage.", "L'œsophage déborde légèrement la trachée à gauche.");
-  v(true, 'rap', "L'isthme de la glande thyroïde croise la face antérieure des anneaux trachéaux 2 à 4.", "Il doit être écarté ou sectionné lors d'une trachéotomie.");
+  v(true, 'rap', "L'isthme de la glande thyroïde croise la face antérieure des 2e et 3e anneaux trachéaux.", "Il doit être écarté ou sectionné lors d'une trachéotomie.");
   v(false, 'rap', "Dans le thorax, la veine azygos croise la trachée par la gauche.", "La crosse de la veine azygos passe à droite de la trachée ; à gauche se trouve la crosse de l'aorte.");
   v(true, 'rap', "À gauche de la trachée thoracique se trouvent la crosse de l'aorte, l'artère carotide commune gauche et l'artère subclavière gauche.", "Ainsi que le nerf laryngé récurrent gauche, dans le sillon trachéo-œsophagien.");
   v(true, 'rap', "À droite de la trachée thoracique se trouvent la plèvre et le poumon droits, la crosse de l'azygos et le nerf vague droit.", "Ainsi que la veine brachio-céphalique droite et la VCS.");

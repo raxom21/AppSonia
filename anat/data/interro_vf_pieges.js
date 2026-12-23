@@ -112,7 +112,7 @@
     ["Les artères intercostales postérieures participent à la vascularisation du sein.", "Le sein ne reçoit aucune branche des artères intercostales.", "Les artères intercostales postérieures y participent par leurs rameaux mammaires latéraux."],
     ["La trachée mesure environ 10 à 12 cm chez l'adulte.", "La trachée mesure environ 25 cm chez l'adulte.", "Elle mesure environ 10 à 12 cm."],
     ["Les cartilages trachéaux ont la forme d'un fer à cheval ouvert en arrière.", "Les cartilages trachéaux ont la forme d'un fer à cheval ouvert en avant.", "Ils sont ouverts en arrière, vers l'œsophage."],
-    ["L'isthme de la glande thyroïde croise la face antérieure des anneaux trachéaux 2 à 4.", "L'isthme de la glande thyroïde croise la face postérieure de la trachée.", "Il croise la face antérieure des anneaux 2 à 4."],
+    ["L'isthme de la glande thyroïde croise la face antérieure des 2e et 3e anneaux trachéaux.", "L'isthme de la glande thyroïde croise la face postérieure de la trachée.", "Il croise la face antérieure des 2e et 3e anneaux."],
     ["La veine brachio-céphalique gauche croise la face antérieure de la trachée.", "La veine brachio-céphalique gauche croise la face postérieure de la trachée.", "Elle croise sa face antérieure."],
     ["La trachée cervicale est vascularisée par des branches des artères thyroïdiennes inférieures.", "La trachée cervicale est vascularisée par l'artère thoracique interne.", "Elle reçoit des branches des artères thyroïdiennes inférieures."],
     ["La lymphe de la trachée gagne les nœuds paratrachéaux et trachéo-bronchiques.", "La lymphe de la trachée gagne les nœuds axillaires.", "Elle gagne les nœuds paratrachéaux et trachéo-bronchiques."],

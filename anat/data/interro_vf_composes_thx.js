@@ -74,10 +74,10 @@
   v(false, 'num', "La trachée mesure environ 25 cm et comprend 6 à 8 anneaux.", "Environ 10 à 12 cm et 16 à 20 anneaux.");
   v(false, 'rap', "Dans le médiastin supérieur, l'ordre d'avant en arrière est : œsophage, trachée, thymus.", "Thymus, veines, artères, trachée, œsophage.");
   v(true, 'lymph', "Les nœuds trachéo-bronchiques inférieurs (sous-carinaires) drainent les deux poumons et sont en rapport avec l'œsophage et l'atrium gauche.", "Explorés par écho-endoscopie.");
-  v(false, 'clin', "Une trachéotomie se fait au-dessus du cartilage thyroïde pour éviter l'isthme thyroïdien.", "Elle se fait sous le cricoïde (anneaux 2 à 4) ; l'isthme est en regard des anneaux 2 à 4 et doit être écarté ou sectionné.");
+  v(false, 'clin', "Une trachéotomie se fait au-dessus du cartilage thyroïde pour éviter l'isthme thyroïdien.", "Elle se fait sous le cricoïde ; l'isthme est en regard des 2e et 3e anneaux et doit être écarté ou sectionné.");
 
   v = add('oesophage', SY("l'œsophage"));
-  v(false, 'num', "L'œsophage commence en regard de C4, mesure environ 40 cm et traverse le diaphragme en T12.", "Il commence en C6, mesure environ 25 cm et traverse en T10.");
+  v(false, 'num', "L'œsophage commence en regard de C4, mesure environ 40 cm et traverse le diaphragme en T12.", "Il commence en C6, mesure 16 à 18 cm selon le cours et traverse en T10.");
   v(false, 'rap', "Les rétrécissements de l'œsophage siègent au niveau du cricoïde, de l'arc aortique et de la bronche principale droite, et du hiatus.", "C'est la bronche principale gauche.");
   v(true, 'rap', "L'œsophage est en rapport en avant avec l'atrium gauche, ce qui permet l'échographie cardiaque trans-œsophagienne.", "Une dilatation de l'atrium gauche peut le comprimer.");
   v(false, 'vasc', "Les veines œsophagiennes thoraciques se drainent dans la veine cave inférieure et dans la veine porte.", "Thorax : azygos et hémi-azygos ; abdomen : gastrique gauche (porte).");
@@ -140,7 +140,7 @@
   v(false, 'vasc', "La grande veine du cœur accompagne l'artère interventriculaire postérieure et la veine moyenne l'interventriculaire antérieure.", "C'est l'inverse.");
   v(false, 'clin', "Une douleur d'infarctus est projetée au bras droit par les segments C3 à C5.", "Projetée au bras gauche, par les segments T1 à T4.");
   v(true, 'num', "Le foyer aortique s'ausculte au 2e espace intercostal droit et le foyer pulmonaire au 2e espace intercostal gauche, près du sternum.", "Foyers d'auscultation.");
-  v(false, 'num', "Le foyer mitral s'ausculte au 4e espace intercostal droit et le foyer tricuspide à l'apex.", "Mitral : apex (5e espace gauche) ; tricuspide : 4e-5e espace près du bord gauche du sternum.");
+  v(false, 'num', "Le foyer mitral s'ausculte au 4e espace intercostal droit et le foyer tricuspide à l'apex.", "Mitral : apex (5e espace gauche) ; tricuspide : 5e articulation chondro-sternale droite, d'après le cours.");
   v(false, 'vasc', "Les coronaires se remplissent surtout pendant la systole, quand les valvules aortiques sont ouvertes.", "Surtout pendant la diastole.");
   v(false, 'nerf', "Le plexus cardiaque reçoit uniquement des fibres sympathiques provenant des ganglions lombaires.", "Il reçoit sympathique (ganglions cervicaux et thoraciques hauts) et parasympathique (vagues).");
   v(true, 'vasc', "L'artère circonflexe chemine dans le sillon coronaire gauche et donne la marginale gauche.", "Elle vascularise l'atrium et la paroi latérale du VG.");

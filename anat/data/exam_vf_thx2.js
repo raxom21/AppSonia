@@ -7,7 +7,7 @@
 
   /* ---------------- Œsophage (21) ---------------- */
   let v = add('oesophage', SY('médiastin postérieur, l\'œsophage'));
-  v(true, 'num', "L'œsophage, long d'environ 25 cm, s'étend de C6 au cardia en T11 et traverse le diaphragme par le hiatus œsophagien en regard de T10.", "Le hiatus est formé par le pilier droit.");
+  v(true, 'num', "L'œsophage s'étend de C6 au cardia en T11 et traverse le diaphragme par le hiatus œsophagien en regard de T10.", "Le hiatus est formé par le pilier droit.");
   v(false, 'num', "L'œsophage traverse le diaphragme en T8 avec la veine cave inférieure, puis rejoint le cardia en L1.", "Il traverse en T10 par le hiatus œsophagien ; la VCI passe en T8 ; le cardia est en T11.");
   v(true, 'clin', "Les rétrécissements de l'œsophage siègent au niveau du cartilage cricoïde, de la crosse de l'aorte, de la bronche principale gauche et du hiatus diaphragmatique.", "Ce sont les zones d'arrêt des corps étrangers et de prédilection des lésions caustiques.");
   v(false, 'rap', "Dans le thorax, l'œsophage est en avant de la trachée et à droite de la crosse de l'aorte.", "Il est en arrière de la trachée ; il est bien à droite de la crosse de l'aorte, mais la première partie est fausse.");
@@ -79,7 +79,7 @@
   v(true, 'vasc', "L'aorte thoracique descendante donne les artères intercostales postérieures 3 à 11, les subcostales, les bronchiques gauches, les œsophagiennes et les phréniques supérieures.", "Les deux premières intercostales viennent de l'intercostale suprême.");
   v(false, 'vasc', "Les artères bronchiques naissent du tronc pulmonaire et assurent la circulation fonctionnelle du poumon.", "Elles naissent de l'aorte thoracique et assurent la circulation nutritive ; la circulation fonctionnelle est pulmonaire.");
   v(true, 'nerf', "Les nerfs grand (T5-T9) et petit (T10-T11) splanchniques naissent des ganglions sympathiques thoraciques et traversent les piliers du diaphragme.", "Ils rejoignent les ganglions cœliaque et aortico-rénal.");
-  v(false, 'nerf', "Les troncs sympathiques thoraciques cheminent en avant des corps vertébraux, dans le médiastin postérieur, au contact de l'œsophage.", "Ils cheminent sur les têtes des côtes, latéralement, en dehors du médiastin postérieur proprement dit.");
+  v(false, 'nerf', "Les troncs sympathiques thoraciques cheminent en avant des corps vertébraux, dans le médiastin postérieur, au contact de l'œsophage.", "Ils cheminent sur les côtés de la colonne : contre les têtes des côtes en haut, contre les faces latérales des vertèbres en bas.");
   v(true, 'def', "Le médiastin postérieur contient l'œsophage, l'aorte thoracique descendante, le système azygos, le conduit thoracique, les nerfs vagues et des nœuds médiastinaux postérieurs.", "Il est situé en arrière du péricarde.");
   v(false, 'lymph', "Le conduit thoracique draine uniquement la lymphe des membres inférieurs et de l'abdomen.", "Il draine tout le corps sauf le quadrant supérieur droit (conduit lymphatique droit).");
   v(true, 'clin', "Une lésion du conduit thoracique au cours d'une chirurgie thoracique peut provoquer un chylothorax, épanchement pleural laiteux riche en graisses.", "Le chyle vient de l'intestin.");
