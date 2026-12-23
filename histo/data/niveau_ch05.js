@@ -5,6 +5,7 @@
   const AJ = '5e proposition et explication ajoutées par l\'app';
   const RE = 'question réécrite par l\'app (elle doublait une autre question)';
   HISTO.amend({
+    a17_21: { note: "La grille du document indique la proposition sur l'acide taurocholique, mais le cours décrit l'acide taurocholique comme un sel biliaire sécrété dans la bile (fonction exocrine) : elle est donc exacte. Les VLDL passent dans le sang, pas dans les canalicules biliaires." },
     b11_27: { plus: ['Espace porte'], src: AJ,
       exp: "<p>Le lobule hépatique classique est un prisme hexagonal centré sur la <b>veine centrolobulaire</b> et encadré par 3 à 6 espaces portes (p. 3). L'artériole hépatique et le canal biliaire sont dans les espaces portes.</p>" },
     b11_28: { plus: ['Du canal de Hering vers la veine centrale'], src: AJ,
@@ -26,7 +27,7 @@
     g5_2: { q: "Dans l'acinus hépatique, quelle zone assure surtout la synthèse de glycogène et de protéines ?",
       opts: ['La zone I (périportale)', 'La zone II (intermédiaire)', 'La zone III (centrale)', "L'espace de Mall", 'La veine centrolobulaire'], a: 0, src: RE,
       exp: "<p>La <b>zone I</b>, périportale, reçoit le sang le plus oxygéné : synthèse de glycogène et de protéines. La zone III, près des veines centrolobulaires, reçoit un sang peu oxygéné : détoxication, et ses hépatocytes peuvent être lésés par l'hypoxie (p. 18).</p>" },
-    g5_3: { q: "Quelle unité fonctionnelle du foie rend compte de toutes ses activités et de la régénération hépatique ?",
+    g5_3: { page: '17-18', q: "Quelle unité fonctionnelle du foie rend compte de toutes ses activités et de la régénération hépatique ?",
       opts: ['Le lobule hépatique classique', 'Le lobule portal', "L'acinus hépatique", "L'espace porte", 'La travée hépatocytaire'], a: 2, src: RE,
       exp: "<p>L'<b>acinus hépatique</b> (losange entre deux espaces portes et deux veines centrolobulaires) rend compte de toutes les activités du foie, de la régénération et de certaines pathologies (stéatose, cirrhose) (p. 18). Le lobule classique souligne la fonction endocrine, le lobule portal la fonction exocrine (p. 17).</p>" },
     g5_4: { plus: ['Dans la capsule de Glisson uniquement'], src: AJ },

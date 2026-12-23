@@ -40,6 +40,7 @@ window.HISTO = {
       if (p.opts) x.opts = p.opts.slice();
       if (p.plus) x.opts = x.opts.concat(p.plus);
       ['q', 'a', 'exp', 'note', 'ansSrc'].forEach(k => { if (p[k] !== undefined) x[k] = p[k]; });
+      if (p.page) x.src = x.src.replace(/^(Cours \d+[^,;]*, p\. )[^;]+/, '$1' + p.page);
       if (p.src) x.src = x.src + ' ; ' + p.src;
       x.niveau = true; delete map[x.id];
     });

@@ -63,10 +63,10 @@
     b13_39: { plus: ['Thyroïde'], src: AJ,
       exp: "<p>Le système porte hypothalamo-hypophysaire : un plexus capillaire de l'éminence médiane, drainé par des veinules qui se capillarisent à nouveau dans l'adénohypophyse (p. 20). Le cours 1 cite le foie et l'<b>hypophyse</b> comme systèmes portes.</p>" },
 
-    g6_1: { q: "Au tétrachrome d'Herlant, quelles cellules de l'adénohypophyse restent incolores (chromophobes), avec de petits grains de 150 nm ?",
+    g6_1: { page: '10-17', q: "Au tétrachrome d'Herlant, quelles cellules de l'adénohypophyse restent incolores (chromophobes), avec de petits grains de 150 nm ?",
       opts: ['Les cellules somatotropes', 'Les cellules lactotropes', 'Les cellules gonadotropes', 'Les cellules thyréotropes', 'Les cellules adrénocorticotropes'], a: 4, src: RE,
       exp: "<p>Les cellules à <b>ACTH</b> sont chromophobes, avec de petits grains (150 nm) assez rares et un cytoplasme clair en ME (p. 14). Somatotropes : jaune-orange ; lactotropes : rouge ; gonadotropes et thyréotropes : bleu (p. 10-17).</p>" },
-    g6_2: { q: "Au tétrachrome d'Herlant, quelles cellules de l'adénohypophyse se colorent en bleu ?",
+    g6_2: { page: '16-17', q: "Au tétrachrome d'Herlant, quelles cellules de l'adénohypophyse se colorent en bleu ?",
       opts: ['Les somatotropes et les lactotropes', 'Les gonadotropes et les thyréotropes', 'Les adrénocorticotropes seules', 'Les lactotropes et les gonadotropes', 'Les somatotropes et les thyréotropes'], a: 1, src: RE,
       exp: "<p>Les cellules <b>gonadotropes</b> sont bleues, et les cellules à TSH se colorent « en bleu comme les gonadotropes » (p. 16-17). Somatotropes : jaune-orange ; lactotropes : rouge ; adrénocorticotropes : incolores.</p>" },
     g6_3: { plus: ['La GnRH'], src: AJ },

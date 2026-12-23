@@ -48,7 +48,7 @@
     g3_16: { plus: ['600 ml'], src: AJ },
     g3_17: { plus: ['Peu kératinisé, sur un chorion très vascularisé'], src: AJ },
     g3_18: { plus: ['Du mésenchyme issu des crêtes neurales'], src: AJ },
-    jm_bu1: { q: 'Parmi ces affirmations sur la glande sous-maxillaire, une seule est incorrecte :',
+    jm_bu1: { page: '19-22', q: 'Parmi ces affirmations sur la glande sous-maxillaire, une seule est incorrecte :',
       opts: ['Son canal excréteur est le canal de Wharton', "Elle compte 60 % d'acini séreux et 40 % d'acini muqueux",
         'Ses canaux intercalaires sont courts et ses tubes striés très développés', 'Elle fournit environ 70 % du volume de la salive',
         "Elle n'a pas de capsule et chacun de ses lobes a son propre canal excréteur"], a: 4, src: RE,

@@ -52,7 +52,7 @@
     g2_4: { plus: ['Les corps lamellaires'], src: AJ },
     g2_5: { plus: ['Les corpuscules de Golgi'], src: AJ },
     g2_6: { plus: ['Environ 1 an'], src: AJ },
-    g2_7: { q: "Parmi ces affirmations sur l'ongle, une seule est incorrecte :",
+    g2_7: { page: '4 et 33', q: "Parmi ces affirmations sur l'ongle, une seule est incorrecte :",
       opts: ['Il est formé de plaques de kératine dure', 'La lunule est une zone opaque de cellules partiellement kératinisées',
         "L'éponychium est un pli de peau qui recouvre la racine de l'ongle", "L'hyponychium est un épiderme épaissi sous le bord libre",
         "Il desquame comme l'épiderme et se renouvelle en 25 à 30 jours"], a: 4, src: RE,

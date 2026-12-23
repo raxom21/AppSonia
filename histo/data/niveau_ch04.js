@@ -90,7 +90,7 @@
     jm_es3: { plus: ['Elles sont absentes des glandes fundiques'], src: AJ },
     jm_es4: { plus: ['Le duodénum'], src: AJ },
     jm_es5: { plus: ['Une carence en vitamine A'], src: AJ },
-    x4_3: { q: 'Parmi ces affirmations sur la cellule bordante (pariétale), une seule est correcte :',
+    x4_3: { page: '12-20', q: 'Parmi ces affirmations sur la cellule bordante (pariétale), une seule est correcte :',
       opts: ["L'HCl est formé dans son cytoplasme avant d'être sécrété",
         'Le HCO₃⁻ qu\'elle produit diffuse vers le sang, puis sert aux cellules muqueuses de surface',
         'Elle prédomine dans la partie inférieure des glandes fundiques', 'Elle synthétise le pepsinogène',
