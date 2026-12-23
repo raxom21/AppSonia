@@ -121,7 +121,7 @@
     aj10: { 41: 'muscle grand pectoral', 38: 'poumon gauche', 42: 'diaphragme', 44: 'estomac', 46: 'rate', 59: 'artère splénique', 51: 'pancréas', 47: 'jejunum', 22: 'colon descendant', 32: 'os coxal', 52: 'muscle iliaque', 31: 'muscle grand fessier' },
     uj01: { 9: 'vessie', 1: 'caecum', 11: 'uretère droit', 10: 'uretère gauche', 28: 'colon sigmoïde', 7: 'muscle psoas', 8: 'muscle iliaque', 30: 'sacrum' },
     uj02: { 5: 'muscle grand droit de l\'abdomen', 28: 'colon sigmoïde', 15: 'artère iliaque interne droite', 16: 'artère iliaque interne gauche', 3: 'os coxal', 29: 'sacrum', 26: 'muscle grand fessier' },
-    uj03: { 5: 'muscle grand droit de l\'abdomen', 17: 'artère iliaque externe droite', 18: 'artère iliaque externe gauche', 34: 'canal déférent', 21: 'veine iliaque interne droite', 22: 'veine iliaque interne gauche', 26: 'muscle grand fessier' },
+    uj03: { 5: 'muscle grand droit de l\'abdomen', 17: 'artère iliaque externe droite', 18: 'artère iliaque externe gauche', 34: 'canal déférent', 26: 'muscle grand fessier' },
     uj04: { 9: 'vessie', 36: 'vésicules séminales', 33: 'rectum', 37: 'muscle piriforme', 26: 'muscle grand fessier' },
     uj05: { 46: 'prostate', 44: 'muscle piriforme', 21: 'muscle grand fessier', 27: 'muscle psoas iliaque', 2: 'os coxal' },
     uj06: { 9: 'os coxal', 41: 'muscle obturateur externe', 36: 'muscle élévateur de l\'anus', 42: 'muscle obturateur interne', 33: 'fosse ischio-anale', 21: 'muscle grand fessier' },

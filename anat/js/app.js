@@ -11,7 +11,7 @@
   const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const fmt = n => (Math.round(n * 10) / 10).toString().replace('.', ',');
 
-  const KIND_LABEL = { vf: 'Vrai / Faux', open: 'Question ouverte', imaging: 'Annotations et imagerie', clinical: 'Cas clinique' };
+  const KIND_LABEL = { vf: 'Vrai / Faux', imaging: 'Annotations et imagerie', clinical: 'Cas clinique (Vrai / Faux)' };
   const TRAP_LABEL = {
     lr: 'Asymétrie gauche / droite', rap: 'Rapports topographiques', cross: 'Croisements',
     perit: 'Péritonisation', vasc: 'Vascularisation', nerf: 'Innervation', lymph: 'Lymphatiques',
@@ -43,7 +43,7 @@
     { id: 'precision', name: 'Précision chirurgicale', icon: 'fa-scalpel', alt: 'fa-crosshairs', tiers: [10, 50, 150, 400, 800], desc: 'Vrai / Faux réussis', val: () => S.stats.vfOk },
     { id: 'annales', name: 'Annaliste', icon: 'fa-scroll', tiers: [10, 40, 100, 180, 250], desc: 'Affirmations d\'annales réussies', val: () => S.stats.annaleOk },
     { id: 'topo', name: 'Topographe', icon: 'fa-map-location-dot', tiers: [1, 5, 15, 30, 60], desc: 'Exercices d\'imagerie réalisés', val: () => S.stats.imaging },
-    { id: 'rapports', name: 'Rapports', icon: 'fa-diagram-project', tiers: [1, 5, 15, 30, 60], desc: 'Questions ouvertes réussies à 70 % ou plus', val: () => S.stats.openGood },
+    { id: 'rapports', name: 'Rapports', icon: 'fa-diagram-project', tiers: [1, 5, 15, 30, 60], desc: 'Questions ouvertes réussies (série terminée)', val: () => S.stats.openGood, old: true },
     { id: 'clinicien', name: 'Clinicien', icon: 'fa-stethoscope', tiers: [1, 5, 15, 30, 60], desc: 'Cas cliniques réussis à 70 % ou plus', val: () => S.stats.clinicalGood },
     { id: 'examen', name: 'Examen blanc', icon: 'fa-file-signature', tiers: [1, 3, 5, 10, 20], desc: 'Examens blancs terminés', val: () => S.stats.exams },
     { id: 'serie', name: 'Sang-froid', icon: 'fa-heart-pulse', tiers: [10, 20, 35, 50, 80], desc: 'Record en mort subite', val: () => S.records.sudden }
@@ -136,13 +136,13 @@
       const qs = all.filter(q => q.module === id);
       const seen = qs.filter(q => S.seen[q.id]).length;
       const pct = qs.length ? Math.round(100 * seen / qs.length) : 0;
-      const counts = ['vf', 'open', 'imaging', 'clinical'].map(k => qs.filter(q => q.kind === k).length);
+      const counts = ['vf', 'imaging', 'clinical'].map(k => qs.filter(q => q.kind === k).length);
       return `<div class="card module-card">
         <p class="eyebrow" style="margin:0">${qs.length ? 'Disponible' : 'En préparation'}</p>
         <h3>${labels[id]}</h3>
         <div class="bar"><span style="width:${pct}%"></span></div>
         <div class="module-meta"><span>${seen} / ${qs.length} vues</span><span>${pct} %</span></div>
-        <div class="small muted">${counts[0]} V/F · ${counts[1]} ouvertes · ${counts[2]} imagerie · ${counts[3]} cas</div>
+        <div class="small muted">${counts[0]} V/F · ${counts[1]} imagerie · ${counts[2]} cas cliniques</div>
         ${qs.length ? `<button class="btn btn-ghost btn-sm" data-train="${id}" style="align-self:flex-start">S'entraîner</button>` : ''}
       </div>`;
     }).join('');
@@ -155,7 +155,7 @@
   /* ===================================================== ENTRAÎNEMENT */
   /* modules : [] = tous ; chapters : clés « module|chapitre », [] = tous les chapitres des modules retenus.
      Plusieurs modules et plusieurs chapitres peuvent être combinés dans une même session. */
-  const TR = { modules: [], chapters: [], types: ['vf', 'open', 'imaging', 'clinical'], amount: 20, origin: 'all' };
+  const TR = { modules: [], chapters: [], types: ['vf', 'imaging', 'clinical'], amount: 20, origin: 'all' };
   const MOD_ORDER = ['thorax', 'abdomen', 'urogenital'];
   const MOD_LABELS = { thorax: 'Thorax', abdomen: 'Abdomen', urogenital: 'Appareil urogénital' };
   const chKey = q => q.module + '|' + q.ch;
@@ -307,8 +307,7 @@
       mode: SES.mode
     };
     if (q.kind === 'vf') renderVF(card, q, ctx);
-    else if (q.kind === 'open') renderGraded(card, q, ctx);
-    else if (q.kind === 'clinical') renderGraded(card, q, ctx);
+    else if (q.kind === 'clinical') renderCase(card, q, ctx);
     else if (q.kind === 'imaging') renderImaging(card, q, ctx);
   }
 
@@ -316,7 +315,7 @@
     const t = [`<span class="tag tag-module">${esc(modLabel(q.module))}</span>`];
     if (chLabel(q)) t.push(`<span class="tag">${esc(chLabel(q))}</span>`);
     if (q.annale) t.push(`<span class="tag tag-annale">Annale</span>`);
-    return `<div class="q-tags">${t.join('')}</div><div class="q-type">${KIND_LABEL[q.kind]}${q.kind === 'open' && q.type ? ' · ' + (q.type === 'rapports' ? 'rapports' : 'description') : ''}${q.kind === 'imaging' && q.modality ? ' · ' + esc(q.modality) : ''}</div>`;
+    return `<div class="q-tags">${t.join('')}</div><div class="q-type">${KIND_LABEL[q.kind]}${q.kind === 'imaging' && q.modality ? ' · ' + esc(q.modality) : ''}</div>`;
   }
 
   function sourceHtml(q) {
@@ -424,50 +423,43 @@
     return { ratio: () => boxes.filter(b => b.checked).length / cfg.grid.length, lock: () => { boxes.forEach(b => b.disabled = true); if (gem) gem.remove(); } };
   }
 
-  /* ----------------------------------- zone de réponse (clavier / stylet) */
-  function answerZone(host, opts = {}) {
-    host.innerHTML = `
-      <div class="answer-zone">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
-          <span class="field-label" style="margin:0">Votre réponse</span>
-          <div class="seg az-mode"><button data-v="text" class="on"><i class="fa-solid fa-keyboard"></i> Clavier</button><button data-v="pen"><i class="fa-solid fa-pen-nib"></i> Stylet</button></div>
-        </div>
-        <textarea class="textarea az-text" placeholder="${esc(opts.placeholder || 'Rédigez votre réponse…')}"></textarea>
-        <div class="az-pad" hidden></div>
-      </div>`;
-    const ta = $('.az-text', host), padHost = $('.az-pad', host);
-    let pad = null;
-    $$('.az-mode button', host).forEach(b => b.onclick = () => {
-      $$('.az-mode button', host).forEach(x => x.classList.toggle('on', x === b));
-      const pen = b.dataset.v === 'pen';
-      ta.hidden = pen; padHost.hidden = !pen;
-      if (pen && !pad) pad = Draw.create(padHost, { height: opts.padHeight || 460 });
-    });
-    return {
-      get: () => ({ text: ta.value, image: pad && !pad.isEmpty() ? pad.toDataURL() : null }),
-      lock: () => { ta.readOnly = true; if (pad) pad.lock(); }
-    };
+  /* ------------------------------------------- cas cliniques en Vrai/Faux */
+  /* Trois affirmations tirées au hasard, dans un ordre variable : le nombre de « vrai » n'est donc jamais prévisible. */
+  const pickCase = q => shuffle(q.vf).slice(0, CASE_N);
+  const caseItems = ex => ex.clinical.flatMap(q => q.ask);
+  const caseCtx = (q, x) => Object.assign({}, q, x, { s: q.scenario + ' Affirmation à juger : ' + x.s });
+  function caseRow(x, i, a, done) {
+    const cls = v => !done ? (a === v ? 'on' : '') : x.a === v ? (a === v ? 'ok' : 'miss') : (a === v ? 'ko' : '');
+    const mark = done ? (a === undefined ? '<span class="small muted">abstention · 0</span>' : a === x.a ? '<span class="small" style="color:var(--ok)">+1</span>' : '<span class="small" style="color:var(--ko)">−1</span>') : '';
+    return `<div class="card vf-row" data-x="${x.id}">
+      <span class="num">${i + 1}</span><div>${x.s}</div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px"><div class="opts"><button data-v="1" class="${cls(true)}">VRAI</button><button data-v="0" class="${cls(false)}">FAUX</button></div>${mark}</div>
+      ${done ? `<details${a !== x.a ? ' open' : ''}><summary>Correction : ${x.a ? 'VRAI' : 'FAUX'}</summary><div class="feedback-body" style="margin-top:8px">${x.exp}</div><div class="gem-host" data-gx="${x.id}"></div></details>` : ''}
+    </div>`;
   }
-
-  /* ------------------------------------- questions ouvertes / cas cliniques */
-  function renderGraded(card, q, ctx) {
-    const isCase = q.kind === 'clinical';
+  const bindCaseRows = (root, ans, onChange) => $$('.vf-row', root).forEach(row => $$('.opts button', row).forEach(b => b.onclick = () => {
+    const id = row.dataset.x, v = b.dataset.v === '1';
+    if (ans[id] === v) delete ans[id]; else ans[id] = v;
+    $$('.opts button', row).forEach(x => x.classList.toggle('on', ans[id] === (x.dataset.v === '1')));
+    if (onChange) onChange();
+  }));
+  function renderCase(card, q, ctx) {
+    const ask = pickCase(q), ans = {};
     card.insertAdjacentHTML('beforeend', `
-      ${isCase ? `<div class="scenario">${q.scenario}</div>` : ''}
-      <div class="q-text">${q.q}</div>
-      <div id="gr-answer"></div>
-      <div id="gr-correction"></div>
-      <div class="runner-nav"><span></span><span id="gr-actions"><button class="btn" id="gr-validate">Valider ma réponse</button></span></div>`);
-    const az = answerZone($('#gr-answer', card), { placeholder: isCase ? 'Structure lésée, raisonnement anatomique…' : 'Listez les éléments demandés…' });
-    $('#gr-validate', card).onclick = () => {
-      az.lock();
-      const gp = gradingPanel($('#gr-correction', card), {
-        question: (isCase ? q.scenario + '\n' : '') + q.q, grid: q.grid, model: q.model, getAnswer: az.get,
-        extra: sourceHtml(q)
-      });
-      $('#gr-actions', card).innerHTML = `<button class="btn" id="gr-save">Enregistrer et continuer <i class="fa-solid fa-arrow-right"></i></button>`;
-      $('#gr-save', card).onclick = () => { ctx.done(gp.ratio()); ctx.next(); };
-      $('#gr-correction', card).scrollIntoView({ behavior: 'smooth', block: 'start' });
+      <div class="scenario">${q.scenario}</div>
+      <p class="small muted" style="margin:14px 0">Jugez chaque affirmation, puis validez. Sans réponse, elle compte comme non réussie.</p>
+      <div class="vf-sheet" id="cs-list">${ask.map((x, i) => caseRow(x, i, undefined, false)).join('')}</div>
+      <div id="cs-src"></div>
+      <div class="runner-nav"><span></span><span id="cs-actions"><button class="btn" id="cs-validate" disabled>Valider mes réponses</button></span></div>`);
+    bindCaseRows(card, ans, () => { $('#cs-validate', card).disabled = !Object.keys(ans).length; });
+    $('#cs-validate', card).onclick = () => {
+      const ok = ask.filter(x => ans[x.id] === x.a).length;
+      ctx.done(ok / ask.length);
+      $('#cs-list', card).innerHTML = ask.map((x, i) => caseRow(x, i, ans[x.id], true)).join('');
+      $('#cs-src', card).innerHTML = `<p style="margin:14px 0 0"><b>${ok} / ${ask.length}</b> affirmations bien jugées.</p>${sourceHtml(q)}`;
+      $$('[data-gx]', card).forEach(h => { const x = ask.find(y => y.id === h.dataset.gx); askGemini(h, () => vfContext(caseCtx(q, x), ans[x.id] === undefined ? null : ans[x.id])); });
+      $('#cs-actions', card).innerHTML = `<button class="btn" id="cs-next">${SES.index + 1 >= SES.items.length ? 'Terminer' : 'Suivante'} <i class="fa-solid fa-arrow-right"></i></button>`;
+      $('#cs-next', card).onclick = () => ctx.next();
     };
   }
 
@@ -577,7 +569,7 @@
         <span class="count-badge">${e.miss}×</span>
         <div class="grow">
           <div class="small muted">${esc(modLabel(q.module))}${chLabel(q) ? ' · ' + esc(chLabel(q)) : ''} · ${KIND_LABEL[q.kind]}${e.streak ? ' · 1 réussite sur 2' : ''}</div>
-          <div>${q.kind === 'vf' ? q.s : q.kind === 'imaging' ? q.prompt : q.q}</div>
+          <div>${q.kind === 'vf' ? q.s : q.kind === 'imaging' ? q.prompt : q.scenario}</div>
         </div>
       </div>`).join('') : `<div class="empty">Aucune erreur enregistrée.</div>`;
     $('#err-start').disabled = !list.length;
@@ -600,7 +592,7 @@
 
   /* ========================================================= COLLECTION */
   function renderCollection() {
-    $('#badges').innerHTML = BADGES.map(b => {
+    $('#badges').innerHTML = BADGES.filter(b => !b.old || S.badges[b.id]).map(b => {
       const t = S.badges[b.id] || 0;
       const next = t < 5 ? b.tiers[t] : null;
       const v = b.val();
@@ -649,11 +641,31 @@
 
   /* ============================================================== EXAMEN */
   const EX = { timerMode: 'up', duration: 120 };
-  const WEIGHTS = { vf: 50, open: 30, imaging: 20, clinical: 4 };
-  const COUNTS = { vf: 50, open: 5, imaging: 4, clinical: 2 };
+  const CASE_N = 3; // affirmations tirées au hasard par cas clinique
+  const WEIGHTS = { vf: 50, imaging: 20, clinical: 12 };
+  const COUNTS = { vf: 50, imaging: 4, clinical: 4 };
+
+  /* Synthèses PDF proposées dans l'onglet Examen : une ligne par module, ajoutée après validation par Sonia
+     (abdomen : docs/Synthese_Anat_Abdo.pdf ; pelvis : docs/Synthese_Anat_Pelvis.pdf). */
+  const EXAM_PDFS = [
+    { pdf: 'docs/Synthese_Thorax.pdf', title: 'Synthèse du thorax', text: "Le cours expliqué (48 pages), centré sur le niveau de l'examen, avec une méthode pas à pas pour lire une radio ou un scanner et reconnaître les organes du lexique 2027, puis les vraies phrases des examens 2015, 2024 et 2025 et des cas cliniques en Vrai/Faux, corrigés." }
+  ];
 
   function renderExamSetup() {
     $('#exam-setup').hidden = false; $('#exam-run').hidden = true;
+    $('#exam-pdfs').innerHTML = EXAM_PDFS.map((c, i) => `
+      <div class="synth-card"${i ? ' style="margin-top:14px"' : ''}>
+        <div class="synth-art"><i class="fa-solid fa-book-medical"></i></div>
+        <div class="grow">
+          <p class="eyebrow" style="margin:0 0 6px">Synthèse pour l'examen · PDF</p>
+          <h3>${esc(c.title)}</h3>
+          <p class="small">${esc(c.text)}</p>
+        </div>
+        <div class="synth-actions">
+          <a class="btn btn-light" href="${c.pdf}" target="_blank" rel="noopener"><i class="fa-solid fa-book-open"></i> Ouvrir</a>
+          <a class="btn btn-ghost-light" href="${c.pdf}" download><i class="fa-solid fa-download"></i> Télécharger</a>
+        </div>
+      </div>`).join('');
     segBind('#ex-timer-mode', v => {
       EX.timerMode = v;
       $('#ex-duration-field').hidden = v !== 'down';
@@ -693,9 +705,8 @@
     const of = k => pool.filter(q => q.kind === k);
     const exam = {
       vf: pickBalanced(of('vf'), C.vf),
-      open: pickBalanced(of('open'), C.open),
       imaging: imgs.slice(0, C.imaging),
-      clinical: pickBalanced(of('clinical'), C.clinical),
+      clinical: pickBalanced(of('clinical'), C.clinical).map(q => Object.assign({}, q, { ask: pickCase(q) })), caseAns: {},
       vfAns: {}, start: Date.now(), submitted: false, tab: 'vf', widgets: {},
       W, C, label: cfg ? cfg.label : 'Examen blanc', history: cfg ? cfg.history : null
     };
@@ -723,7 +734,7 @@
   function renderExamRun() {
     const ex = EXAM;
     const host = $('#exam-run');
-    const tabs = [['vf', 'Vrai / Faux', ex.vf.length], ['open', 'Questions ouvertes', ex.open.length], ['imaging', 'Annotations et reconnaissance', ex.imaging.length], ['clinical', 'Cas cliniques', ex.clinical.length]].filter(x => x[2]);
+    const tabs = [['vf', 'Vrai / Faux', ex.vf.length], ['imaging', 'Annotations et reconnaissance', ex.imaging.length], ['clinical', 'Cas cliniques', ex.clinical.length]].filter(x => x[2]);
     host.innerHTML = `
       <div class="runner-top" style="max-width:none">
         <div><p class="eyebrow" style="margin:0">${ex.submitted ? 'Correction · ' + esc(ex.label) : esc(ex.label) + ' en cours'}</p></div>
@@ -735,12 +746,12 @@
       <p class="small muted ex-intro">L'épreuve compte ${tabs.length} partie${tabs.length > 1 ? 's' : ''}, toutes sur cette page : faites défiler, ou utilisez les boutons ci-dessous pour aller directement à une partie.</p>
       <div class="exam-tabs">${tabs.map(([k, l, n]) => `<button class="exam-tab${ex.tab === k ? ' on' : ''}" data-tab="${k}">${l}<span class="cnt">${n}</span></button>`).join('')}${ex.submitted ? '<button class="exam-tab" data-tab="result">Note finale</button>' : ''}</div>
       <div id="ex-panels">
-        ${tabs.map(([k, l, n], i) => `<section class="ex-sec" data-sec="${k}"><div class="ex-sec-h"><span class="ex-sec-n">${i + 1}</span><div><h3>${l}</h3><p class="small muted">${n} ${k === 'vf' ? 'affirmation' : k === 'imaging' ? 'image' : k === 'open' ? 'question' : 'cas'}${n > 1 ? 's' : ''} · ${fmt(ex.W[k])} points${k === 'vf' ? ' · cotation +1 / −1 / 0' : ''}</p></div></div><div data-panel="${k}"></div></section>`).join('')}
+        ${tabs.map(([k, l, n], i) => `<section class="ex-sec" data-sec="${k}"><div class="ex-sec-h"><span class="ex-sec-n">${i + 1}</span><div><h3>${l}</h3><p class="small muted">${n} ${k === 'vf' ? 'affirmation' : k === 'imaging' ? 'image' : 'cas'}${n > 1 && k !== 'clinical' ? 's' : ''} · ${fmt(ex.W[k])} points${k !== 'imaging' ? ' · cotation +1 / −1 / 0' : ''}</p></div></div><div data-panel="${k}"></div></section>`).join('')}
         <section class="ex-sec" data-sec="result"><div data-panel="result"></div></section>
       </div>`;
     $$('.exam-tab', host).forEach(t => t.onclick = () => { ex.tab = t.dataset.tab; showTab(true); });
     if (!ex.submitted) $('#ex-submit').onclick = async () => {
-      const unanswered = ex.vf.length - Object.keys(ex.vfAns).length;
+      const unanswered = ex.vf.length - Object.keys(ex.vfAns).length + caseItems(ex).length - Object.keys(ex.caseAns).length;
       const ok = await modal('Rendre la copie ?', `${unanswered ? unanswered + ' affirmation(s) sans réponse seront comptées comme abstentions (0). ' : ''}Vous ne pourrez plus modifier vos réponses.`, [{ label: 'Continuer l\'épreuve', cls: 'btn-ghost', value: false }, { label: 'Rendre', value: true }]);
       if (ok) submitExam(false);
     };
@@ -785,23 +796,23 @@
     });
   }
 
+  function buildCasePanel() {
+    const ex = EXAM, p = $('[data-panel="clinical"]');
+    if (!p) return;
+    p.innerHTML = ex.clinical.map((q, i) => `
+      <div class="card q-card" style="margin-bottom:20px" data-q="${q.id}">
+        <div class="q-type">Cas clinique ${i + 1} · ${esc(modLabel(q.module))}</div>
+        <div class="scenario">${q.scenario}</div>
+        <div class="vf-sheet" style="margin-top:16px">${q.ask.map((x, j) => caseRow(x, j, ex.caseAns[x.id], ex.submitted)).join('')}</div>
+        ${ex.submitted ? sourceHtml(q) : ''}
+      </div>`).join('');
+    if (!ex.submitted) return bindCaseRows(p, ex.caseAns);
+    ex.clinical.forEach(q => q.ask.forEach(x => askGemini($(`[data-gx="${x.id}"]`, p), () => vfContext(caseCtx(q, x), ex.caseAns[x.id] === undefined ? null : ex.caseAns[x.id]))));
+  }
+
   function buildPanels() {
     const ex = EXAM;
-    ['open', 'clinical'].forEach(kind => {
-      const p = $(`[data-panel="${kind}"]`);
-      p.innerHTML = ex[kind].map((q, i) => `
-        <div class="card q-card" style="margin-bottom:20px" data-q="${q.id}">
-          <div class="q-type">${KIND_LABEL[kind]} ${i + 1} · ${esc(modLabel(q.module))} · ${fmt(ex.W[kind] / Math.max(1, ex[kind].length))} points</div>
-          ${kind === 'clinical' ? `<div class="scenario">${q.scenario}</div>` : ''}
-          <div class="q-text">${q.q}</div>
-          <div class="ex-answer"></div><div class="ex-corr"></div>
-        </div>`).join('') || '<div class="empty">Aucune question disponible.</div>';
-      ex[kind].forEach(q => {
-        const box = $(`[data-q="${q.id}"]`, p);
-        if (!ex.widgets[q.id]) ex.widgets[q.id] = { az: answerZone($('.ex-answer', box)) };
-        else $('.ex-answer', box).replaceWith(ex.widgets[q.id].azEl || $('.ex-answer', box));
-      });
-    });
+    buildCasePanel();
     const p = $('[data-panel="imaging"]');
     p.innerHTML = ex.imaging.map((q, i) => `
       <div class="card q-card" style="margin-bottom:20px" data-q="${q.id}">
@@ -826,26 +837,15 @@
     if (auto) toast('Temps écoulé', 'La copie a été rendue automatiquement.');
     // verrouiller et basculer en correction : on conserve les widgets de réponse
     ex.tab = 'vf';
-    const keep = {};
-    ['open', 'clinical'].forEach(k => ex[k].forEach(q => { keep[q.id] = ex.widgets[q.id].az.get(); }));
-    ex.answers = keep;
     const host = $('#exam-run');
     host.querySelector('.runner-top p').textContent = 'Correction · ' + ex.label;
     const sb = $('#ex-submit'); if (sb) sb.remove();
     $('.exam-tabs').insertAdjacentHTML('beforeend', '<button class="exam-tab" data-tab="result">Note finale</button>');
     $$('.exam-tab').forEach(t => t.onclick = () => { ex.tab = t.dataset.tab; showTab(true); });
     $('#ex-timer').textContent = 'Durée : ' + hms(Math.floor((ex.end - ex.start) / 1000));
-    buildVfPanel();
+    buildVfPanel(); buildCasePanel();
     ex.ratios = {};
-    ['open', 'clinical'].forEach(kind => ex[kind].forEach(q => {
-      const box = $(`[data-panel="${kind}"] [data-q="${q.id}"]`);
-      ex.widgets[q.id].az.lock();
-      ex.ratios[q.id] = 0;
-      ex.widgets[q.id].gp = gradingPanel($('.ex-corr', box), {
-        question: (q.scenario ? q.scenario + '\n' : '') + q.q, grid: q.grid, model: q.model,
-        getAnswer: () => ex.answers[q.id], extra: sourceHtml(q), onChange: r => { ex.ratios[q.id] = r; if (ex.live) renderExamResult(); }
-      });
-    }));
+    ex.clinical.forEach(q => { ex.ratios[q.id] = q.ask.filter(x => ex.caseAns[x.id] === x.a).length / q.ask.length; });
     ex.imaging.forEach(q => {
       const box = $(`[data-panel="imaging"] [data-q="${q.id}"]`);
       const w = ex.widgets[q.id];
@@ -868,10 +868,11 @@
     ex.vf.forEach(q => { const a = ex.vfAns[q.id]; if (a !== undefined) raw += a === q.a ? 1 : -1; });
     const WT = ex.W; const vfPts = ex.vf.length ? WT.vf * Math.max(0, raw) / ex.vf.length : 0;
     const part = kind => ex[kind].length ? WT[kind] * ex[kind].reduce((a, q) => a + (ex.ratios[q.id] || 0), 0) / ex[kind].length : 0;
-    const maxTotal = (ex.vf.length ? WT.vf : 0) + ['open', 'imaging', 'clinical'].reduce((a, k) => a + (ex[k].length ? WT[k] : 0), 0);
-    const pts = { vf: vfPts, open: part('open'), imaging: part('imaging'), clinical: part('clinical') };
-    const total = pts.vf + pts.open + pts.imaging + pts.clinical;
-    return { raw, pts, total, maxTotal, note: maxTotal ? 20 * total / maxTotal : 0 };
+    const maxTotal = (ex.vf.length ? WT.vf : 0) + ['imaging', 'clinical'].reduce((a, k) => a + (ex[k].length ? WT[k] : 0), 0);
+    const ci = caseItems(ex), craw = ci.reduce((a, x) => a + (ex.caseAns[x.id] === undefined ? 0 : ex.caseAns[x.id] === x.a ? 1 : -1), 0);
+    const pts = { vf: vfPts, imaging: part('imaging'), clinical: ci.length ? WT.clinical * Math.max(0, craw) / ci.length : 0 };
+    const total = pts.vf + pts.imaging + pts.clinical;
+    return { raw, craw, pts, total, maxTotal, note: maxTotal ? 20 * total / maxTotal : 0 };
   }
 
   function renderExamResult() {
@@ -885,11 +886,10 @@
         <p class="muted">${fmt(sc.total)} points sur ${sc.maxTotal} · durée ${hms(Math.floor((ex.end - ex.start) / 1000))}</p>
         <div class="breakdown">
           <div class="card"><div class="stat-label" style="margin:0 0 6px">Vrai / Faux</div><div class="stat-value" style="font-size:1.4rem">${fmt(sc.pts.vf)} / ${ex.W.vf}</div><div class="small muted">${ok} justes · ${ko} fausses · ${ex.vf.length - ok - ko} abstentions · brut ${sc.raw > 0 ? '+' : ''}${sc.raw}</div></div>
-          <div class="card"><div class="stat-label" style="margin:0 0 6px">Questions ouvertes</div><div class="stat-value" style="font-size:1.4rem">${fmt(sc.pts.open)} / ${ex.W.open}</div><div class="small muted">selon vos grilles cochées</div></div>
           <div class="card"><div class="stat-label" style="margin:0 0 6px">Annotations</div><div class="stat-value" style="font-size:1.4rem">${fmt(sc.pts.imaging)} / ${ex.W.imaging}</div><div class="small muted">1 point par structure</div></div>
-          <div class="card"><div class="stat-label" style="margin:0 0 6px">Cas cliniques</div><div class="stat-value" style="font-size:1.4rem">${fmt(sc.pts.clinical)} / ${ex.W.clinical}</div><div class="small muted">selon vos grilles cochées</div></div>
+          <div class="card"><div class="stat-label" style="margin:0 0 6px">Cas cliniques</div><div class="stat-value" style="font-size:1.4rem">${fmt(sc.pts.clinical)} / ${ex.W.clinical}</div><div class="small muted">${caseItems(ex).length} affirmations · brut ${sc.craw > 0 ? '+' : ''}${sc.craw}</div></div>
         </div>
-        <p class="small muted" style="margin-top:24px">Corrigez d'abord les questions ouvertes, l'imagerie et les cas cliniques (onglets ci-dessus) : la note se met à jour. Une partie Vrai/Faux négative est ramenée à 0.</p>
+        <p class="small muted" style="margin-top:24px">Corrigez d'abord les annotations d'images (onglet ci-dessus) : la note se met à jour. Une partie Vrai/Faux négative est ramenée à 0.</p>
         <div style="display:flex;gap:10px;justify-content:center;margin-top:20px;flex-wrap:wrap">
           ${ex.finalized ? '<span class="tag tag-module">Note enregistrée</span>' : '<button class="btn btn-accent" id="ex-final">Enregistrer la note</button>'}
           <button class="btn btn-ghost" id="ex-new">Nouvel examen</button>
@@ -899,7 +899,7 @@
     if (fin) fin.onclick = () => {
       ex.finalized = true;
       ex.vf.forEach(q => { if (ex.vfAns[q.id] !== undefined) record(q, ex.vfAns[q.id] === q.a ? 1 : 0, { silent: true }); else record(q, 0, { silent: true }); });
-      ['open', 'imaging', 'clinical'].forEach(k => ex[k].forEach(q => record(q, ex.ratios[q.id] || 0, { silent: true })));
+      ['imaging', 'clinical'].forEach(k => ex[k].forEach(q => record(q, ex.ratios[q.id] || 0, { silent: true })));
       S.stats.exams++; S.xp += 100;
       pushHistory('exam', ex.history || `Examen blanc (${EX.timerMode === 'down' ? 'durée imposée' : 'chronomètre'})`, `${fmt(sc.note)} / 20`);
       checkBadges();
@@ -1026,22 +1026,22 @@ Réponse de l'étudiante : ${ans && ans.text && ans.text.trim() ? ans.text.trim(
 
   /* ======================================================= PRÉPA INTERRO */
   const INTERRO = {
-    thorax: { label: 'Anat Thorax', icon: 'fa-lungs', counts: { vf: 20, open: 2, imaging: 3, clinical: 1 }, weights: { vf: 20, open: 10, imaging: 15, clinical: 4 }, imgPlan: { schema: 1, radio: 1, cadav: 1 },
-      format: "20 affirmations Vrai/Faux à cotation négative, 3 images à légender, 2 questions ouvertes et 1 cas clinique. Note sur 20." },
+    thorax: { label: 'Anat Thorax', icon: 'fa-lungs', pdf: 'docs/Synthese_Thorax.pdf', counts: { vf: 20, imaging: 3, clinical: 2 }, weights: { vf: 20, imaging: 15, clinical: 6 }, imgPlan: { schema: 1, radio: 1, cadav: 1 },
+      format: "20 affirmations Vrai/Faux à cotation négative, 3 images à légender et 2 cas cliniques en Vrai/Faux. Note sur 20." },
     abdomen: { label: 'Anat Abdo', icon: 'fa-notes-medical', pdf: 'docs/Synthese_Anat_Abdo.pdf',
       chapPdfs: [{ pdf: 'docs/Synthese_Parois_Abdominales.pdf', title: 'Parois abdominales, bassin et diaphragme', text: "Synthèse détaillée du chapitre (35 pages) : schémas et photos du cours légendés, tableaux, moyens mnémotechniques, pièges officiels des annales, radio-anatomie, exercices corrigés. Niveau interro et examen." }],
-      counts: { vf: 20, open: 2, imaging: 4, clinical: 1 }, weights: { vf: 20, open: 15, imaging: 20, clinical: 4 }, imgPlan: { schema: 2, radio: 1, cadav: 1 },
-      format: "Calquée sur l'interro de décembre 2013 : 2 schémas, 1 scanner et 1 coupe à légender, 20 Vrai/Faux à cotation négative, 2 questions ouvertes et 1 cas clinique. Note sur 20." },
-    urogenital: { label: 'Anat Pelvis', icon: 'fa-venus-mars', pdf: 'docs/Synthese_Anat_Pelvis.pdf', counts: { vf: 20, open: 2, imaging: 3, clinical: 1 }, weights: { vf: 20, open: 10, imaging: 15, clinical: 4 }, imgPlan: { schema: 1, radio: 1, cadav: 1 },
-      format: "20 affirmations Vrai/Faux à cotation négative, 3 images à légender, 2 questions ouvertes et 1 cas clinique. Note sur 20." }
+      counts: { vf: 20, imaging: 4, clinical: 2 }, weights: { vf: 20, imaging: 20, clinical: 6 }, imgPlan: { schema: 2, radio: 1, cadav: 1 },
+      format: "Calquée sur l'interro de décembre 2013 : 2 schémas, 1 scanner et 1 coupe à légender, 20 Vrai/Faux à cotation négative et 2 cas cliniques en Vrai/Faux. Note sur 20." },
+    urogenital: { label: 'Anat Pelvis', icon: 'fa-venus-mars', pdf: 'docs/Synthese_Anat_Pelvis.pdf', counts: { vf: 20, imaging: 3, clinical: 2 }, weights: { vf: 20, imaging: 15, clinical: 6 }, imgPlan: { schema: 1, radio: 1, cadav: 1 },
+      format: "20 affirmations Vrai/Faux à cotation négative, 3 images à légender et 2 cas cliniques en Vrai/Faux. Note sur 20." }
   };
-  const IZ = { mod: 'abdomen', chapters: [], types: ['vf', 'open', 'imaging', 'clinical'], amount: 20 };
+  const IZ = { mod: 'abdomen', chapters: [], types: ['vf', 'imaging', 'clinical'], amount: 20 };
 
   function interroPool(mod, forBlank) {
     let pool = ANAT.interro(mod);
     if (forBlank) {
       const cfg = INTERRO[mod];
-      ['open', 'imaging', 'clinical'].forEach(k => {
+      ['imaging', 'clinical'].forEach(k => {
         if (pool.filter(q => q.kind === k).length < cfg.counts[k]) pool = pool.concat(ANAT.exam().filter(q => q.module === mod && q.kind === k && q.scope === 'exam'));
       });
     }
@@ -1106,7 +1106,7 @@ Réponse de l'étudiante : ${ans && ans.text && ans.text.trim() ? ans.text.trim(
         <div class="card card-pad blank-card">
           <p class="eyebrow">Interro blanche</p><h3 style="margin-bottom:10px">Conditions réelles</h3>
           <p class="small muted">${esc(cfg.format)}</p>
-          <div class="mini-stats">${['vf', 'open', 'imaging', 'clinical'].map(k => `<div><b>${pool.filter(q => q.kind === k).length}</b><span>${KIND_LABEL[k]}</span></div>`).join('')}</div>
+          <div class="mini-stats">${['vf', 'imaging', 'clinical'].map(k => `<div><b>${pool.filter(q => q.kind === k).length}</b><span>${KIND_LABEL[k]}</span></div>`).join('')}</div>
           <button class="btn btn-accent btn-block" id="iz-blank" style="margin-top:18px"><i class="fa-solid fa-file-pen"></i> Commencer l'interro blanche</button>
         </div>
       </div>`);

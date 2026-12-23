@@ -67,7 +67,7 @@
       <div class="hero-main">
         <p class="eyebrow">Anatomie humaine · Splanchnologie</p>
         <h1>Thorax, abdomen<br>et appareil urogénital</h1>
-        <p class="lead">Affirmations discriminantes, rapports topographiques, radioanatomie au stylet et cas cliniques, construits sur les supports du cours et les annales UMONS.</p>
+        <p class="lead">Affirmations discriminantes, rapports topographiques, radioanatomie au stylet et cas cliniques en Vrai/Faux, construits sur les supports du cours et les annales UMONS.</p>
         <div class="hero-actions"><button class="btn btn-light" data-go="training">Commencer une session <i class="fa-solid fa-arrow-right"></i></button>
         <button class="btn btn-ghost-light" data-go="interro">Prépa interro</button></div>
         <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
@@ -133,10 +133,11 @@
   <section class="view" id="view-exam">
     <div id="exam-setup">
       <div class="section-head">
-        <p class="eyebrow">Examen blanc · format janvier 2014</p>
+        <p class="eyebrow">Examen blanc · format 2027, sans question ouverte</p>
         <h2>Épreuve complète sur les trois modules</h2>
-        <p class="lead">50 affirmations Vrai/Faux à cotation négative (+1 / −1 / 0 en cas d'abstention), 5 questions ouvertes, 4 exercices d'annotation et de reconnaissance de structures (2 images radiologiques, 2 photos cadavériques ou coupes anatomiques) et 2 cas cliniques. Note finale sur 20.</p>
+        <p class="lead">50 affirmations Vrai/Faux à cotation négative (+1 / −1 / 0 en cas d'abstention), 4 cas cliniques, eux aussi en Vrai/Faux avec la même cotation, et 4 exercices d'annotation et de reconnaissance de structures (2 images radiologiques, 2 photos cadavériques ou coupes anatomiques). Note finale sur 20.</p>
       </div>
+      <div id="exam-pdfs" style="margin-bottom:28px"></div>
       <div class="setup">
         <div class="card card-pad">
           <div class="field">
@@ -155,9 +156,8 @@
           </div>
           <table class="small" style="width:100%;border-collapse:collapse;margin-top:8px">
             <tr><td style="padding:10px 0">Vrai / Faux</td><td style="text-align:right">50 questions · 50 points</td></tr>
-            <tr><td style="padding:10px 0;border-top:1px solid var(--line)">Questions ouvertes</td><td style="text-align:right;border-top:1px solid var(--line)">5 questions · 30 points</td></tr>
             <tr><td style="padding:10px 0;border-top:1px solid var(--line)">Annotations et reconnaissance (radio et cadavre)</td><td style="text-align:right;border-top:1px solid var(--line)">4 exercices · 20 points</td></tr>
-            <tr><td style="padding:10px 0;border-top:1px solid var(--line)">Cas cliniques</td><td style="text-align:right;border-top:1px solid var(--line)">2 cas · 4 points</td></tr>
+            <tr><td style="padding:10px 0;border-top:1px solid var(--line)">Cas cliniques</td><td style="text-align:right;border-top:1px solid var(--line)">4 cas de 3 affirmations · 12 points</td></tr>
           </table>
         </div>
         <aside>
@@ -255,8 +255,8 @@
     </div>
     <div class="grid grid-2">
       <div class="card card-pad">
-        <h3>Correction par Gemini (facultatif)</h3>
-        <p class="muted small">Sans clé, les questions ouvertes et les cas cliniques se corrigent avec la grille à cocher, hors ligne. Avec une clé, un bouton « Corriger avec Gemini » pré-coche la grille et commente la réponse. Vous gardez toujours la main sur la note.</p>
+        <h3>Explications par Gemini (facultatif)</h3>
+        <p class="muted small">Toutes les corrections fonctionnent sans clé, hors ligne. Avec une clé, vous pouvez en plus poser une question à Gemini sous chaque correction, quand une explication n'est pas claire.</p>
         <ol class="small" style="color:var(--ink-2);padding-left:18px">
           <li>Ouvrir <b>aistudio.google.com</b> et se connecter avec son compte Google.</li>
           <li>Aller sur <b>aistudio.google.com/apikey</b> puis cliquer sur <b>Créer une clé API</b> (Create API key).</li>
@@ -339,6 +339,8 @@
 <script src="data/images_v4.js"></script>
 <script src="data/images_v5.js"></script>
 <script src="data/audit_notions.js"></script>
+<script src="data/cas_vf.js"></script>
+<script src="data/annales_2015.js"></script>
 <script src="js/draw.js"></script>
 <script src="js/gemini.js"></script>
 <script src="js/voice.js"></script>

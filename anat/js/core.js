@@ -23,7 +23,8 @@ window.ANAT = {
     if (data.fiches) this.fiches[id] = (this.fiches[id] || []).concat(data.fiches);
   },
 
-  all() { return [...this.vf, ...this.open, ...this.imaging, ...this.clinical]; },
+  // Pas de question ouverte à l'examen 2027 : elles restent dans les données, mais l'app ne les propose plus.
+  all() { return [...this.vf, ...this.imaging, ...this.clinical]; },
   exam() { return this.all().filter(q => q.scope !== 'interro'); },
   interro(mod) { return this.all().filter(q => q.scope !== 'exam' && (!mod || q.module === mod)); },
   byId(id) { return this.all().find(q => q.id === id); }

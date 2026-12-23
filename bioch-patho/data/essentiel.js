@@ -278,19 +278,82 @@ BP.ESS = {
   },
 
   lipides: {
-    1: { p: 2, e: ['Les TG stockent beaucoup plus d\'énergie que le glycogène, sans eau.', 'Lipogenèse : étape limitante = acétyl-CoA carboxylase (malonyl-CoA).', 'Lipolyse : lipase hormonosensible (AMPc-PKA) ; insuline = inhibiteur.', 'Glycéronéogenèse (PEPCK) : fournit le glycérol-3-P pour réestérifier les AG.'],
-      t: [['Pourquoi stocker en lipides plutôt qu\'en glycogène ?', 'Plus d\'énergie par gramme et pas d\'eau associée.'], ['Souris sans PEPCK adipeuse : perte de poids ?', 'Oui : sans glycéronéogenèse, moins de TG réestérifiés.']] },
-    2: { p: 3, e: ['Les AG longs entrent dans la mitochondrie par la carnitine (CPT1, CPT2).', 'Le malonyl-CoA inhibe la CPT1.', 'Déficit en CPT2 : faiblesse à l\'effort, myoglobinurie ; > 90 % : hypoglycémie hypocétosique.', 'MCAD : hypoglycémie hypocétosique après jeûne chez l\'enfant.'],
-      t: [['Inhibiteur physiologique de la CPT1 ?', 'Le malonyl-CoA.'], ['Pourquoi une hypoglycémie hypocétosique ?', 'β-oxydation bloquée : pas de cétogenèse et néoglucogenèse privée d\'ATP et de NADH.']] },
-    3: { p: 2, e: ['HMG-CoA réductase = étape limitante, inhibée par le cholestérol (inhibiteur physiologique).', 'Valeurs : CT 130-190 ; TG < 150 ; HDL 40-75 ; LDL < 115 mg/dL.', 'Friedewald : LDL = CT − (TG/5 + HDL), fausse si TG > 400.'],
-      t: [['Inhibiteur physiologique de l\'HMG-CoA réductase ?', 'Le cholestérol.'], ['Quand la formule de Friedewald est-elle fausse ?', 'Si TG > 400 mg/dL.']] },
-    4: { p: 2, e: ['Apo A = HDL ; apo B = LDL ; apo C = VLDL/IDL ; B-48 = chylomicrons.', 'LPL activée par l\'apo C-II ; LCAT activée par l\'apo A-I.', 'HDL : transport inverse du cholestérol (ABCA1, LCAT, SR-B1).'],
-      t: [['Apo principale des LDL ?', 'Apo B-100.'], ['Quelle enzyme estérifie le cholestérol des HDL ?', 'La LCAT (activée par l\'apo A-I).']] },
-    5: { p: 3, e: ['Hypercholestérolémie familiale : récepteur LDL, apo B ou PCSK9 ; évoquer si LDL > 190 mg/dL.', 'Homozygote : infarctus dans l\'enfance.', 'Secondaires : hypothyroïdie, syndrome néphrotique.', 'Tangier : ABCA1, absence de HDL.'],
-      t: [['Seuil de LDL qui fait évoquer une HF chez l\'adulte ?', '190 mg/dL.'], ['Déficit de la maladie de Tangier ?', 'ABCA1 : absence de HDL.'], ['Deux causes d\'hypercholestérolémie secondaire ?', 'Hypothyroïdie, syndrome néphrotique.']] },
-    6: { p: 3, e: ['Statines : HMG-CoA réductase ; effets secondaires : muscle (jusqu\'à la rhabdomyolyse), transaminases.', 'Ézétimibe : NPC1L1 (absorption intestinale).', 'Anti-PCSK9 : la statine augmente PCSK9, l\'anticorps la neutralise.', 'Fibrates (PPAR-α) : TG ↓, HDL ↑.'],
-      t: [['Deux effets secondaires des statines ?', 'Toxicité musculaire et transaminases ↑.'], ['Pourquoi associer un anti-PCSK9 à une statine ?', 'La statine augmente PCSK9, qui dégrade les récepteurs LDL ; l\'anticorps la bloque.'], ['Pourquoi un fibrate ?', 'Pour baisser les TG (PPAR-α : LPL ↑, apo C-III ↓).']] },
-    C: { p: 2, e: ['HDL : eNOS ↑, iNOS ↓, moins d\'adhésion des monocytes.', 'Paraoxonase : protège de l\'oxydation ; lysophosphatidylcholine protectrice.'], t: [['Une voie de l\'immunomodulation des HDL ?', 'Moins de molécules d\'adhésion (eNOS ↑, iNOS ↓), paraoxonase, lysophosphatidylcholine.']] }
+    fin: true,
+    1: { p: 1, e: [
+      'TG : 2,5 × plus d\'ATP par gramme que le glycogène, sans eau. Lipogenèse : <b>ACC → malonyl-CoA</b> ; 14 NADPH par palmitate (8 citrate, 6 pentoses).',
+      'Lipolyse : <b>lipase hormonosensible</b> activée par AMPc-PKA (adrénaline, glucagon) ; l\'insuline active la <b>phosphodiestérase</b> (AMPc ↓).',
+      'Cycle TG/AG : 65 % des AG réestérifiés ; glycérol-3-P par la <b>glycéronéogenèse</b> (<b>PEPCK</b>) : sans PEPCK adipeuse, la souris maigrit.'
+    ], t: [
+      ['Comment l\'insuline diminue-t-elle la lipolyse ?', 'Elle active la phosphodiestérase : AMPc ↓, PKA inactive, lipase hormonosensible déphosphorylée et inactive.'],
+      ['Trois stimulateurs rapides de la lipolyse ?', 'Adrénaline, glucagon, ACTH (aussi noradrénaline, sécrétine, vasopressine).'],
+      ['Enzyme clé de la glycéronéogenèse ?', 'La PEPCK, induite au jeûne dans le foie et le tissu adipeux.'],
+      ['Souris sans PEPCK adipeuse : perte de poids ?', 'Oui : sans glycéronéogenèse, moins de glycérol-3-P, les AG ne sont pas réestérifiés, le stockage des TG diminue.'],
+      ['Étape limitante de la lipogenèse ?', 'L\'acétyl-CoA carboxylase, qui forme le malonyl-CoA.']
+    ] },
+    2: { p: 3, e: [
+      'AG longs : acyl-CoA → <b>CPT1</b> (carnitine) → translocase → <b>CPT2</b> ; le <b>malonyl-CoA inhibe la CPT1</b>.',
+      'Déficits CPT2, MCAD : <b>hypoglycémie hypocétosique</b> au jeûne (pas de cétogenèse, néoglucogenèse sans ATP/NADH, muscle consomme le glucose). Pas de jeûne, glucides, TG à chaîne moyenne.',
+      'CC : thiolase, <b>HMG-CoA synthase</b>, HMG-CoA lyase (foie) ; consommés hors du foie (<b>thiophorase</b>, absente du foie). Pomme reinette, bandelette, acidose à TA ↑.'
+    ], t: [
+      ['Inhibiteur physiologique de la CPT1 et pourquoi ?', 'Le malonyl-CoA, produit de l\'ACC : quand la cellule synthétise des AG, elle n\'en fait pas entrer pour les oxyder.'],
+      ['Pourquoi une hypoglycémie hypocétosique dans un déficit de la β-oxydation ?', 'Pas d\'acétyl-CoA pour la cétogenèse, néoglucogenèse privée d\'ATP et de NADH, muscle qui consomme davantage de glucose.'],
+      ['Pourquoi les TG à chaîne moyenne aident-ils dans un déficit en CPT ?', 'Leurs AG entrent dans la mitochondrie sans carnitine ni CPT.'],
+      ['Déficit partiel en CPT2 : pourquoi des symptômes à l\'effort prolongé et pas au sprint ?', 'L\'effort prolongé dépend de l\'oxydation des AG longs ; le sprint utilise phosphocréatine et glycogène.'],
+      ['Le foie peut-il consommer les corps cétoniques ?', 'Non : il n\'a pas la thiophorase (succinyl-CoA acétoacétate CoA-transférase).']
+    ] },
+    3: { p: 2, e: [
+      '<b>HMG-CoA réductase</b> = étape limitante, inhibée par le cholestérol (rétrocontrôle) ; le cholestérol de la cellule réduit aussi les <b>récepteurs LDL</b>.',
+      'Normes : CT 130-190, TG &lt; 150, HDL 40-75, LDL &lt; 115 mg/dL. <b>Friedewald</b> : LDL = CT − (TG/5 + HDL), faux si TG &gt; 400.'
+    ], t: [
+      ['Inhibiteur physiologique de l\'HMG-CoA réductase ?', 'Le cholestérol (rétrocontrôle négatif).'],
+      ['Formule de Friedewald et sa limite ?', 'LDL = CT − (TG/5 + HDL) ; inutilisable si TG > 400 mg/dL.'],
+      ['Pourquoi diviser les TG par 5 ?', 'TG/5 estime le cholestérol des VLDL (environ le cinquième de leurs TG en mg/dL).'],
+      ['Combien de cholestérol le foie synthétise-t-il par jour ?', 'Environ 800 mg, pour remplacer ce qui part dans la bile.'],
+      ['Quel organe est le centre de la régulation du cholestérol et pourquoi ?', 'Le foie : il porte la plupart des récepteurs LDL, fait les acides biliaires et a l\'activité réductase la plus forte.']
+    ] },
+    4: { p: 2, e: [
+      'Chylomicrons (B-48) → restes captés par le foie (apo E) ; VLDL → IDL → LDL : <b>une seule apo B-100</b> conservée.',
+      '<b>LPL</b> (apo C-II) ; lipase hépatique ; <b>LCAT</b> (apo A-I) ; ACAT ; CETP. HDL : <b>ABCA1</b> → LCAT → <b>SR-B1</b> = transport inverse.',
+      'LDL athérogènes, surtout petites et denses (TG ↑) ; HDL inversement corrélées au risque.'
+    ], t: [
+      ['Apo commune aux VLDL, IDL et LDL ?', 'L\'apo B-100, une seule par particule, conservée de la VLDL à la LDL.'],
+      ['Activateur de la lipoprotéine lipase ?', 'L\'apo C-II.'],
+      ['Activateur de la LCAT ?', 'L\'apo A-I.'],
+      ['Rôle de SR-B1 ?', 'Récepteur hépatique des HDL qui récupère leurs esters de cholestérol : transport inverse.'],
+      ['Pourquoi des TG élevés rendent-ils un LDL « normal » plus athérogène ?', 'La CETP charge les LDL en TG, la lipase hépatique les hydrolyse : LDL petites et denses, et HDL plus basses.']
+    ] },
+    5: { p: 3, e: [
+      '<b>HF</b> : dominante, 1/400 ; récepteur LDL, apo B ou PCSK9 ; <b>LDL &gt; 190 mg/dL</b> (&gt; 135 chez l\'enfant). Homozygote : 600-1 200, infarctus dans l\'enfance.',
+      'Secondaires : <b>hypothyroïdie</b>, <b>syndrome néphrotique</b> (et grossesse, Cushing, corticoïdes, diabète).',
+      'Type I : LPL ou apo C-II, chylomicrons, pancréatite. Tangier : <b>ABCA1</b>, pas de HDL. Hypolipoprotéinémie : exclure d\'abord les causes secondaires.'
+    ], t: [
+      ['Valeur de LDL qui fait évoquer une HF chez l\'adulte ?', 'Plus de 190 mg/dL (plus de 135 chez l\'enfant).'],
+      ['Enfant de 12 ans avec infarctus et antécédents familiaux : diagnostic ?', 'Hypercholestérolémie familiale homozygote (cholestérol 600-1 200 mg/dL, xanthélasmas, arc cornéen).'],
+      ['Deux causes d\'hypercholestérolémie secondaire ?', 'L\'hypothyroïdie (récepteurs LDL ↓) et le syndrome néphrotique (surproduction de VLDL).'],
+      ['Déficit de la maladie de Tangier ?', 'Le transporteur ABCA1 : pas d\'efflux de cholestérol vers l\'apo A-I, HDL absentes.'],
+      ['Pourquoi le déficit en LPL donne-t-il peu de risque coronarien ?', 'Les chylomicrons, énormes, n\'entrent pas dans la paroi artérielle et les LDL restent basses.']
+    ] },
+    6: { p: 3, e: [
+      '<b>Statines</b> : HMG-CoA réductase, SREBP, récepteurs LDL ↑ ; effets : <b>muscle</b> (myalgies → rhabdomyolyse, CYP3A4) et <b>transaminases</b>.',
+      '<b>Anti-PCSK9</b> : les statines augmentent PCSK9 ; l\'anticorps protège les récepteurs. Ézétimibe (NPC1L1), acide bempédoïque (pas dans le muscle).',
+      '<b>Fibrates</b> (PPAR-α : LPL ↑, apo C-III ↓) : TG ↓, HDL ↑. Niacine : lipolyse ↓. Oméga-3 : TG ↓.'
+    ], t: [
+      ['Deux effets secondaires des statines ?', 'Toxicité musculaire (myalgies, myopathie, rhabdomyolyse) et élévation des transaminases.'],
+      ['Pourquoi associer un anti-PCSK9 à une statine ?', 'La statine active SREBP, qui augmente aussi PCSK9, laquelle dégrade les récepteurs LDL ; l\'anticorps la neutralise.'],
+      ['Pourquoi donner un fibrate ?', 'Pour baisser les TG (PPAR-α : LPL ↑, apo C-III ↓, β-oxydation ↑) et monter un peu les HDL.'],
+      ['Statine + clarithromycine, douleurs et urines brunes : mécanisme ?', 'La clarithromycine inhibe le CYP3A4 qui élimine la statine : concentration musculaire excessive, rhabdomyolyse.'],
+      ['Mode d\'action de l\'ézétimibe ?', 'Il bloque NPC1L1 : moins de cholestérol absorbé, plus de récepteurs LDL.']
+    ] },
+    7: { p: 1, e: [
+      'Athérosclérose : LDL oxydées, macrophages → <b>cellules spumeuses</b>, cytokines : maladie inflammatoire.',
+      'HDL : molécules d\'adhésion ↓, <b>eNOS ↑</b>, <b>paraoxonase</b> (lysophosphatidylcholine) ; perdues dans le sepsis. PCSK9 élevée = moins d\'épuration du LPS.'
+    ], t: [
+      ['Pourquoi l\'athérosclérose est-elle une maladie inflammatoire ?', 'Les LDL oxydées attirent des monocytes devenus macrophages puis cellules spumeuses ; lymphocytes T et mastocytes entretiennent la lésion.'],
+      ['Rôle des HDL dans la modulation de l\'immunité ?', 'Moins de molécules d\'adhésion, eNOS ↑ et iNOS ↓, enzymes protectrices (paraoxonase, PAF-acétylhydrolase).'],
+      ['Que produit la paraoxonase et quel intérêt dans le sepsis ?', 'La lysophosphatidylcholine (Th2 → Th1, meilleure bactéricidie, HMGB1 ↓) ; elle protège aussi les lipoprotéines de l\'oxydation.'],
+      ['Pourquoi une PCSK9 élevée aggrave-t-elle le sepsis ?', 'Elle dégrade les récepteurs LDL du foie, qui épurent aussi le LPS bactérien.'],
+      ['Faut-il débuter une statine dans l\'inflammation ?', 'Pas de preuve d\'un bénéfice sur la mortalité.']
+    ] }
   },
 
   glucides: {
@@ -385,15 +448,69 @@ BP.ESS = {
   },
 
   fer: {
-    1: { p: 1, e: ['~80 % du fer dans l\'hémoglobine.', 'Absorption = seul point de contrôle (pas d\'excrétion régulée).'], t: [['Pourquoi l\'absorption est-elle le seul point de contrôle du fer ?', 'Il n\'existe pas de voie d\'excrétion régulée.']] },
-    2: { p: 3, e: ['DMT1 fait entrer le fer, la ferroportine le fait sortir.', 'Hepcidine (foie) : dégrade la ferroportine ; induite par fer ↑ et IL-6, freinée par carence, hypoxie, EPO.', 'Ferritine : stockage, phase aiguë positive ; transferrine : phase aiguë négative.', 'sTfR : ↑ si la moelle manque de fer, non modifié par l\'inflammation.'],
-      t: [['À quoi sert l\'hepcidine ?', 'Elle dégrade la ferroportine : absorption et sortie macrophagique du fer ↓.'], ['Marqueur du fer non modifié par l\'inflammation ?', 'Le récepteur soluble de la transferrine (sTfR).']] },
-    3: { p: 3, e: ['Agression → cytokines (IL-6) → hepcidine ↑ → ferroportine dégradée → fer séquestré → hypoferrémie → érythropoïèse freinée → anémie inflammatoire.', 'But : priver les bactéries et les tumeurs de fer.', 'Bilan : fer ↓, transferrine ↓, saturation ↓, ferritine ↑, ratio sTfR/log ferritine < 1.'],
-      t: [['Évolution de la ferritine et de la transferrine dans l\'inflammation ?', 'Ferritine ↑, transferrine ↓.'], ['But biologique de l\'hypoferrémie inflammatoire ?', 'Priver les bactéries (et les cellules tumorales) de fer.']] },
-    4: { p: 3, e: ['Carence : ferritine < 30, transferrine ↑, sTfR ↑.', 'Inflammation : ferritine > 100, transferrine ↓, sTfR normal.', 'Ratio sTfR / log ferritine : < 1 inflammation pure ; > 2 carence associée.'],
-      t: [['Transferrine et saturation basses, ferritine normale, ratio > 2 ?', 'Carence martiale (avec inflammation associée).'], ['Causes d\'anémie microcytaire ?', 'Carence martiale, anémie inflammatoire chronique, thalassémie.']] },
-    5: { p: 2, e: ['Hémochromatose (HFE) : fer ↑, saturation très ↑, ferritine ↑.', 'Traitement : saignées, chélateur.'], t: [['Fer, saturation et ferritine augmentés : diagnostic ?', 'Hémochromatose (ou surcharge transfusionnelle).']] },
-    6: { p: 1, e: ['Inhibiteurs des prolyl-hydroxylases : EPO ↑, hepcidine ↓.'], t: [['Effet des inhibiteurs des prolyl-hydroxylases ?', 'Ils stabilisent HIF : EPO ↑, hepcidine ↓, plus de GR.']] }
+    fin: true,
+    1: { p: 1, e: [
+      'Hémoglobine = <b>80 %</b> du fer ; 1-2 mg/j entrent et sortent ; le fer des GR âgés est recyclé par les macrophages.',
+      '<b>Pas d\'excrétion réglée</b> : seule l\'absorption est contrôlée.'
+    ], t: [
+      ['Pourquoi l\'absorption est-elle le seul point de contrôle du fer ?', 'Il n\'existe pas de voie d\'excrétion réglée.'],
+      ['Quelle part du fer est dans l\'hémoglobine ?', 'Environ 80 %.'],
+      ['Sous quelle forme le fer est-il absorbé, et sous quelle forme transporté ?', 'Absorbé en Fe²⁺, transporté par la transferrine en Fe³⁺.'],
+      ['D\'où vient l\'essentiel du fer utilisé chaque jour par la moelle ?', 'Du recyclage des globules rouges âgés par les macrophages.'],
+      ['Quelle enzyme insère le fer dans l\'hème ?', 'La ferrochélatase (hème synthase).']
+    ] },
+    2: { p: 3, e: [
+      'Entrée : <b>DMT1</b> ; sortie : <b>ferroportine</b> (entérocyte, macrophage) ; transport : <b>transferrine</b>.',
+      '<b>Hepcidine</b> (foie) dégrade la ferroportine : absorption ↓, fer séquestré ; ↑ par le fer et l\'IL-6, ↓ par la carence, l\'hypoxie, l\'érythropoïèse.',
+      'Ferritine (H ferroxydase, L minéralisation ; IRP/IRE) ; <b>sTfR</b> insensible à l\'inflammation ; EPO (rein, freinée par l\'IFN-γ).'
+    ], t: [
+      ['Rôle de l\'hepcidine ?', 'Elle se fixe sur la ferroportine et la fait dégrader : absorption intestinale ↓, fer bloqué dans les macrophages, fer sérique ↓.'],
+      ['Quel transporteur fait entrer le fer dans l\'entérocyte ? Lequel le fait sortir ?', 'DMT1 à l\'entrée, ferroportine à la sortie.'],
+      ['Rôle des sous-unités H et L de la ferritine ?', 'H : ferroxydase (Fe²⁺ → hydroxydes ferriques) ; L : nucléation et minéralisation.'],
+      ['Que font les IRP quand le fer cellulaire baisse ?', 'Ils se fixent sur les IRE : traduction de la ferritine bloquée, ARNm du récepteur de la transferrine stabilisé.'],
+      ['Marqueur du fer non modifié par l\'inflammation ?', 'Le récepteur soluble de la transferrine (sTfR).']
+    ] },
+    3: { p: 3, e: [
+      'Cytokines → <b>IL-6 → hepcidine ↑</b> → ferroportine dégradée : absorption ↓, fer gardé dans les macrophages (DMT1 ↑, ferritine ↑).',
+      'Fer ↓, <b>transferrine ↓</b> (APP négative), saturation ↓, <b>ferritine ↑</b> (APP positive), sTfR normal.',
+      'IFN-γ, TNF-α : EPO ↓ et progéniteurs freinés : anémie <b>arégénérative</b>. But : priver les bactéries de fer.'
+    ], t: [
+      ['Évolution de la ferritine et de la transferrine dans l\'inflammation ?', 'Ferritine ↑ (APP positive), transferrine ↓ (APP négative).'],
+      ['But biologique de l\'hypoferrémie inflammatoire ?', 'Priver les bactéries et les cellules tumorales de fer.'],
+      ['Quelle cytokine fait fabriquer l\'hepcidine ?', 'L\'IL-6 (avec le LPS).'],
+      ['Pourquoi l\'anémie inflammatoire est-elle arégénérative ?', 'Fer séquestré, EPO et progéniteurs freinés par l\'IFN-γ et le TNF-α : la moelle ne compense pas.'],
+      ['Fer, ferritine et transferrine 48 h après le début d\'un sepsis ?', 'Fer ↓, ferritine ↑, transferrine ↓.']
+    ] },
+    4: { p: 3, e: [
+      'Carence : transferrine ↑, ferritine ↓ (&lt; 30). Inflammation : transferrine ↓, ferritine ↑ (&gt; 100).',
+      'Ferritine intermédiaire : <b>ratio sTfR / log ferritine</b> : <b>&lt; 1</b> inflammation pure, <b>&gt; 2</b> carence associée.',
+      'Microcytose : carence (saignement), inflammation prolongée, thalassémie. Fer et infection : risque accru.'
+    ], t: [
+      ['Transferrine et saturation basses, ferritine normale, ratio > 2 : diagnostic ?', 'Anémie inflammatoire avec carence martiale : la ferritine « normale » est gonflée par l\'inflammation.'],
+      ['Profil de l\'anémie ferriprive ?', 'Fer ↓, transferrine ↑, saturation ↓, ferritine ↓, sTfR ↑.'],
+      ['Causes d\'anémie microcytaire ?', 'Carence martiale (saignement), anémie inflammatoire chronique, thalassémie.'],
+      ['Pourquoi le fer est-il risqué en cas d\'infection ?', 'Il inhibe la phagocytose, la bactéricidie et l\'explosion oxydative des neutrophiles.'],
+      ['Pourquoi le fer oral marche-t-il mal dans l\'anémie inflammatoire ?', 'L\'hepcidine élevée dégrade la ferroportine de l\'entérocyte : le fer n\'est pas absorbé.']
+    ] },
+    5: { p: 2, e: [
+      'Hémochromatose type 1 : <b>HFE</b>, hepcidine inadaptée, hyperabsorption ; foie, cœur, peau (et pancréas : diabète) ; radicaux libres.',
+      'Fer ↑, <b>saturation très ↑</b>, ferritine ↑ ; mutation HFE, biopsie. Saignées, déferoxamine.'
+    ], t: [
+      ['Fer, saturation et ferritine augmentés : diagnostic ?', 'Hémochromatose (ou surcharge par transfusions répétées).'],
+      ['Traitements de l\'hémochromatose ?', 'Saignées (phlébotomies) et chélateur du fer (déferoxamine).'],
+      ['Pourquoi un diabète dans l\'hémochromatose ?', 'Le fer libre produit des radicaux libres qui détruisent les cellules β du pancréas.'],
+      ['Dans la surcharge, la transferrine augmente-t-elle ?', 'Non : c\'est sa saturation qui augmente.'],
+      ['Organes atteints par l\'hémochromatose ?', 'Foie (cirrhose), cœur (troubles de conduction, insuffisance), peau (pigmentation), pancréas.']
+    ] },
+    6: { p: 1, e: [
+      'Inhibiteurs des <b>prolyl-hydroxylases</b> : HIF stabilisé, EPO ↑, fer absorbé ↑, <b>hepcidine ↓</b> : plus de GR.'
+    ], t: [
+      ['Effet des inhibiteurs des prolyl-hydroxylases ?', 'Ils stabilisent HIF : EPO ↑, absorption et transport du fer ↑, hepcidine ↓, plus de GR.'],
+      ['Pourquoi font-ils mieux que l\'EPO seule chez l\'insuffisant rénal inflammatoire ?', 'Ils lèvent aussi le blocage du fer en baissant l\'hepcidine.'],
+      ['Où est produite l\'EPO et qu\'est-ce qui la stimule ?', 'À 90 % dans le cortex rénal ; hypoxie et anémie.'],
+      ['Quelle cytokine inhibe la transcription de l\'EPO ?', 'L\'interféron-γ.'],
+      ['Quel rôle joue normalement la prolyl-hydroxylase ?', 'En présence d\'oxygène, elle marque HIF pour qu\'il soit dégradé.']
+    ] }
   },
 
   gr: {

@@ -7,24 +7,12 @@
     BP.extend(id, { short });
   };
 
-  add('glucides', `
-<h3>Compléments d'annales : hypoglycémie</h3>
-<ul>
-<li><b>Coma hypoglycémique qui ne se réveille pas malgré le glucose</b> (tuyaux) : le cerveau dépend du glucose et n'a pratiquement pas de réserve. Si l'hypoglycémie a duré trop longtemps avant le traitement, les neurones ont subi des lésions irréversibles : la correction de la glycémie ne restaure plus la conscience.</li>
-<li><b>Cirrhose et hypoglycémie</b> (examen août 2024) : le foie cirrhotique a perdu une grande partie de ses hépatocytes, donc ses réserves de <b>glycogène</b> et sa capacité de <b>néoglucogenèse</b> ; il dégrade aussi moins l'insuline. Au jeûne, il ne maintient plus la glycémie.</li>
-</ul>`, [
+  add('glucides', ``, [
     { lvl: 2, q: 'Un patient est retrouvé dans le coma en hypoglycémie. Pourquoi peut-il ne pas se réveiller malgré une perfusion de glucose ?', a: 'Le cerveau dépend du glucose et n\'a presque pas de réserve. Si l\'hypoglycémie a été prolongée avant le traitement, les neurones ont subi des lésions <b>irréversibles</b> : corriger la glycémie ne suffit plus.' },
     { lvl: 2, q: 'Pourquoi un patient cirrhotique est-il susceptible de faire une hypoglycémie ? (août 2024)', a: 'Perte d\'hépatocytes : moins de <b>glycogène</b> à mobiliser et <b>néoglucogenèse</b> diminuée ; l\'insuline est moins dégradée par le foie. Au jeûne, la glycémie n\'est plus maintenue.' }
   ]);
 
-  add('lipides', `
-<h3>Compléments : rôle immunomodulateur des HDL</h3>
-<ul>
-<li>Les HDL augmentent l'<b>eNOS</b> et diminuent l'<b>iNOS</b> : moins d'adhésion et de migration des monocytes dans les tissus, protection de l'endothélium et de sa vasoréactivité.</li>
-<li><b>Paraoxonase</b> (enzyme des HDL) : protège les lipoprotéines de l'oxydation (hydrolyse des peroxydes lipidiques), limite l'activation endothéliale, et convertit la phosphatidylcholine en <b>lysophosphatidylcholine</b>, protectrice dans les modèles de sepsis.</li>
-<li><b>Lysophosphatidylcholine</b> : bascule transitoire d'une réponse Th2 vers Th1, meilleure bactéricidie des neutrophiles (H<sub>2</sub>O<sub>2</sub>), baisse de <b>HMGB1</b> (cytokine pro-inflammatoire).</li>
-<li>Autre enzyme des HDL : la <b>PAF-acétylhydrolase</b>.</li>
-</ul>`, [
+  add('lipides', ``, [
     { lvl: 2, q: 'Quel est le rôle des HDL dans la modulation de l\'immunité ?', a: 'Hausse de l\'eNOS et baisse de l\'iNOS (moins d\'adhésion et de migration des monocytes, endothélium protégé) ; <b>paraoxonase</b> : anti-oxydante et productrice de <b>lysophosphatidylcholine</b> (bascule Th2 → Th1, meilleure bactéricidie des neutrophiles, baisse de HMGB1) ; PAF-acétylhydrolase.' },
     { lvl: 3, q: 'Que produit la paraoxonase des HDL et quel en est l\'intérêt dans le sepsis ?', a: 'Elle convertit la phosphatidylcholine en <b>lysophosphatidylcholine</b>, protectrice dans les modèles animaux de sepsis (meilleure bactéricidie, baisse de HMGB1). Elle protège aussi les lipoprotéines de l\'oxydation.' }
   ]);

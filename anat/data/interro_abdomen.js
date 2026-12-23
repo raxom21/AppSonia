@@ -206,7 +206,7 @@
       targets: [T(1, 'Vésicule biliaire', .335, .053), T(2, 'Canal cystique', .061, .506), T(3, 'Canal cholédoque', .087, .771), T(4, 'Veine porte', .193, .891), T(5, 'Sillon du ligament veineux (Arantius)', .754, .871)] },
     { id: 'ij1303', ch: 'rein', modality: 'TDM axiale', task: 'identify', scope: 'interro', img: 'img/abdomen/interro2013_tdm.jpg', annale: 'Interrogation abdomen 2013, radioanatomie (5 points)', src: 'Correction officielle',
       prompt: "Coupe TDM axiale au niveau des hiles rénaux. " + NUM,
-      targets: [T(1, 'Artère rénale droite', .197, .386), T(2, 'Veine cave inférieure', .152, .493), T(3, 'Rein droit', .095, .65), T(4, 'Aorte abdominale', .692, .262), T(5, 'Rate', .905, .326)], note: RADIO },
+      targets: [T(1, 'Veine cave inférieure', .197, .386), T(2, 'Artère rénale droite', .152, .493), T(3, 'Rein droit', .095, .65), T(4, 'Aorte abdominale', .692, .262), T(5, 'Rate', .905, .326)], note: RADIO + " Le corrigé de 2013 inversait les réponses 1 et 2. D'après le cours, la veine cave inférieure est juste à droite de l'aorte, et l'artère rénale droite passe derrière elle pour rejoindre le rein." },
     { id: 'ij1304', ch: 'foie', modality: 'Coupe anatomique axiale (photo cadavérique)', task: 'identify', scope: 'interro', img: 'img/abdomen/interro2013_coupe.jpg', annale: 'Interrogation abdomen 2013, coupe (5 points)', src: 'Correction officielle',
       prompt: "Coupe anatomique transversale de l'étage sus-mésocolique, vue d'en bas (le foie est à gauche de l'image). " + NUM,
       targets: [T(1, 'Vésicule biliaire', .209, .389), T(2, 'Veine porte', .216, .482), T(3, 'Veine cave inférieure', .247, .602), T(4, 'Estomac', .824, .459), T(5, 'Rate', .879, .721)] },
@@ -230,10 +230,10 @@
   Object.assign(ANAT.lexMap, {
     ij1301: { 1: 'tronc coeliaque', 2: 'artère gastrique gauche', 3: 'artère splénique', 4: 'artère hépatique commune', 5: 'rate' },
     ij1302: { 1: 'vésicule biliaire', 2: 'canal cystique', 3: 'conduit cholédoque', 4: 'veine porte' },
-    ij1303: { 1: 'artère rénale droite', 2: 'veine cave inférieure', 3: 'rein droit', 4: 'aorte abdominale', 5: 'rate' },
+    ij1303: { 1: 'veine cave inférieure', 2: 'artère rénale droite', 3: 'rein droit', 4: 'aorte abdominale', 5: 'rate' },
     ij1304: { 1: 'vésicule biliaire', 2: 'veine porte', 3: 'veine cave inférieure', 4: 'estomac', 5: 'rate' },
-    ij1401: { 1: 'veine porte', 3: 'duodénum 2' },
-    ij1402: { 1: 'veine cave inférieure', 2: 'uretère droit', 3: 'artère mésentérique supérieure', 5: 'vessie' },
+    ij1401: { 1: 'veine porte', 2: 'veine splénique', 3: 'duodénum 2', 4: 'veine mésentérique supérieure', 5: 'veine mésentérique inférieure' },
+    ij1402: { 1: 'veine cave inférieure', 2: 'uretère droit', 3: 'artère mésentérique supérieure', 4: 'veine iliaque externe gauche', 5: 'vessie' },
     ij1403: { 1: 'vésicule biliaire', 2: 'veine cave inférieure', 3: 'estomac', 4: 'aorte abdominale', 5: 'rate' },
     ij1404: { 1: 'vésicule biliaire', 2: 'lobe droit du foie', 3: 'rein droit', 4: 'artère rénale gauche', 5: 'aorte abdominale' }
   });

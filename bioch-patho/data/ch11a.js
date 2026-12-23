@@ -3,17 +3,17 @@ id: 'fer', num: '11.1', order: 14, prio: 1, freq: 11,
 title: 'Sang (1) : métabolisme du fer, anémie inflammatoire, hémochromatose',
 src: 'Chap 11.1 Fer (74 diapositives)',
 synth: `
-<p class="lead">Court chapitre mais <b>grande question récurrente</b> : « décrivez et schématisez de façon chronologique le métabolisme du fer dans le cancer / l'anémie inflammatoire » (2011, 2025), plus des petites questions sur l'<b>hepcidine</b> (2014, 2015) et le diagnostic différentiel des anémies (ratio récepteur soluble / log ferritine). Il faut savoir raconter la séquence <b>cytokines &rarr; hepcidine &rarr; ferroportine &rarr; fer séquestré</b> et prévoir l'évolution de chaque marqueur.</p>
+<p class="lead">Un chapitre court mais très rentable. La grande question revient : « décrivez et schématisez de façon chronologique le métabolisme du fer dans le cancer ou l'anémie inflammatoire » (2011, 2025, 5 points). S'y ajoutent des questions courtes sur l'hepcidine (2014, 2015) et sur le diagnostic d'une anémie par manque de fer (ratio récepteur soluble / log ferritine). Il faut savoir raconter la séquence cytokines, hepcidine, ferroportine, fer séquestré, et prévoir l'évolution de chaque marqueur.</p>
 
-<h3>1. Rôle et répartition du fer</h3>
-<ul>
-<li>Indispensable au transport de l'O<sub>2</sub> (hémoglobine, myoglobine) et aux cytochromes. Selon le cours, l'<b>hémoglobine contient ~80 %</b> du fer de l'organisme ; il sert surtout à la synthèse de l'hème dans les cellules érythroïdes (dernière étape : <b>ferrochélatase</b> + Fe<sup>2+</sup>), qui captent le fer de la <b>transferrine</b> via son récepteur.</li>
-<li>Seule une petite fraction du fer alimentaire est absorbée (de l'ordre de 1-2 mg/j) : l'absorption est le seul point de contrôle, car il n'existe pas de voie d'excrétion régulée.</li>
-</ul>
+<h3>1. Le rôle et le trajet du fer</h3>
+<div class="atexam"><b>À l'examen.</b> Rarement une question à elle seule, mais c'est la base des parties 2 à 4.</div>
+<div class="tip"><b>Conventions.</b> Le fer existe sous deux formes : <b>Fe<sup>2+</sup></b> (fer ferreux, réduit, la forme absorbée) et <b>Fe<sup>3+</sup></b> (fer ferrique, oxydé, la forme transportée et stockée). <b>Hème</b> : noyau qui porte le fer dans l'hémoglobine, la myoglobine et les cytochromes. <b>Bilan martial</b> : dosages qui explorent le fer (fer sérique, transferrine et sa saturation, ferritine, récepteur soluble). <b>Protéine de la phase aiguë</b> (APP) : protéine dont la concentration change dans l'inflammation ; <b>positive</b> si elle monte, <b>négative</b> si elle baisse (chapitre 6.2).</div>
+<p>Le fer est indispensable au transport de l'oxygène par l'hémoglobine et la myoglobine, et aux cytochromes (diapositives 4 à 7). En conditions normales, l'<b>hémoglobine contient 80 % du fer</b> de l'organisme ; 10 à 15 % est dans les muscles (myoglobine) et les enzymes. Le fer sert surtout à fabriquer l'hème dans les cellules de la lignée rouge ; la dernière étape, l'insertion du Fe<sup>2+</sup>, est catalysée par la ferrochélatase (ou hème synthase), et peut se faire sans enzyme mais plus lentement. Ces cellules captent le fer de la transferrine grâce à son récepteur.</p>
+<p>Chaque jour, environ <b>1 à 2 mg</b> de fer entrent et sortent du corps : c'est très peu, car la quasi-totalité du fer est recyclée. Les macrophages du foie et de la rate détruisent les globules rouges âgés, récupèrent leur fer et le rendent à la transferrine. Le fer est stocké dans les hépatocytes et dans ces macrophages. Il n'existe <b>aucune voie d'excrétion réglée</b> : l'organisme ne contrôle son fer qu'en réglant l'<b>absorption</b> intestinale.</p>
 
-<h3>2. Les acteurs</h3>
-<figure class="fig">
-<svg viewBox="0 0 680 300" role="img" aria-label="Absorption et recyclage du fer, rôle de l'hepcidine">
+<h3>2. Les acteurs du métabolisme du fer</h3>
+<div class="atexam"><b>À l'examen.</b> « Rôle de l'hepcidine ? » (2014, 2015) ; DMT1 et ferroportine ; sous-unités de la ferritine ; régulation par les IRP.</div>
+<figure class="fig"><svg viewBox="0 0 680 300" role="img" aria-label="Absorption et recyclage du fer, rôle de l'hepcidine">
 <rect class="bx" x="10" y="10" width="120" height="170" rx="10" fill-opacity=".4"/><text class="tb" x="20" y="28">DUODÉNUM</text>
 <rect class="bC" x="140" y="10" width="200" height="170" rx="14"/><text class="tb" x="240" y="28" text-anchor="middle">ENTÉROCYTE</text>
 <rect class="bA" x="350" y="10" width="320" height="170" rx="10" fill-opacity=".5"/><text class="tb" x="510" y="28" text-anchor="middle">PLASMA</text>
@@ -37,20 +37,20 @@ synth: `
 <text class="ts tw" x="600" y="210">blocage = fer piégé</text><text class="ts tw" x="600" y="222">dans entérocytes</text><text class="ts tw" x="600" y="234">et macrophages</text><text class="ts tw" x="600" y="246">&#8594; fer sérique &#8595;</text>
 </g>
 </svg>
-<figcaption>Diapositives 10-23 : DMT1 (transporteur des métaux divalents) fait entrer le fer dans l'entérocyte, la ferroportine le fait sortir vers la transferrine. L'hepcidine, hormone hépatique, est le régulateur de l'absorption : en bloquant la ferroportine, elle ferme l'entrée intestinale et la sortie macrophagique.</figcaption>
-</figure>
-<table class="tbl"><tr><th>Protéine</th><th>Ce qu'il faut retenir</th></tr>
-<tr><td><b>Hepcidine</b></td><td>« Régulateur de l'absorption intestinale du fer ». Synthèse hépatique. Elle dégrade la ferroportine : absorption &darr; et rétention macrophagique : <b>fer sérique &darr;</b>. <b>Protéine de la phase aiguë positive</b> (IL-6). Rôle : priver les bactéries de fer.</td></tr>
-<tr><td><b>Ferritine</b></td><td>Protéine de <b>stockage</b> : sous-unité <b>H</b> (activité ferroxydase : Fe<sup>2+</sup> soluble &rarr; hydroxydes ferriques inertes) et <b>L</b> (nucléation et minéralisation). Synthèse régulée par les <b>IRP1/IRP2</b> : fer bas, les IRP se fixent sur les IRE de l'ARNm et bloquent sa traduction ; fer haut, IRP1 devient aconitase cytosolique et IRP2 est dégradée : ferritine &uarr;. <b>APP positive</b> : augmente aussi dans l'inflammation.</td></tr>
-<tr><td><b>Transferrine</b></td><td>Glycoprotéine de <b>transport</b> (80 kDa), hépatique ; plusieurs formes de sialylation (tétrasialo majoritaire ; demi-vie 16 j ; désialylation accrue dans le sepsis). <b>APP négative</b> : diminue dans l'inflammation, augmente dans la carence martiale.</td></tr>
-<tr><td><b>Récepteur de la transferrine</b></td><td>Sur presque toutes les cellules, 80 % dans la moelle érythroïde. Très affin pour la transferrine diferrique à pH neutre ; endocytose, l'acidification de l'endosome libère le fer (3 à 16 min).</td></tr>
-<tr><td><b>Récepteur soluble (sTfR)</b></td><td>Forme tronquée circulante (5000 &plusmn; 1100 ng/mL). Augmente quand la moelle manque de fer ; <b>non modifié par l'inflammation</b> : marqueur précieux.</td></tr>
-<tr><td><b>EPO</b></td><td>90 % cortex rénal (aussi foie, cerveau, utérus), stimulée par l'hypoxie et l'anémie. Déficit : insuffisance rénale chronique, inflammation, maladies chroniques (cancer, insuffisance cardiaque).</td></tr></table>
+<figcaption>Figure 1. Absorption et recyclage du fer, et rôle de l'hepcidine (diapositives 10 à 23). L'hepcidine ferme les deux sorties du fer vers le sang : celle de l'entérocyte et celle du macrophage.</figcaption></figure>
+<p>Lecture de la figure 1. Dans le <b>duodénum</b>, le fer non héminique, réduit en Fe<sup>2+</sup>, entre dans l'entérocyte par le <b>DMT1</b> (transporteur des métaux divalents 1), situé sur la bordure en brosse ; le fer héminique a son propre transporteur (HCP1). Une partie du fer reste dans la cellule, stockée dans la ferritine ; le reste passe dans le sang par la <b>ferroportine</b>, le seul exportateur du fer, au pôle basolatéral. Le fer sorti doit être oxydé en Fe<sup>3+</sup> pour se fixer sur la <b>transferrine</b>, qui le distribue aux cellules, surtout à la moelle. Le <b>macrophage</b>, qui recycle le fer des globules rouges âgés, le rend lui aussi au sang par la ferroportine (diapositive 14).</p>
+<h4>L'hepcidine, la régulatrice</h4>
+<p>L'<b>hepcidine</b> est une hormone peptidique fabriquée par le foie : c'est « la régulatrice de l'absorption intestinale du fer » (diapositives 15 et 16). Elle se fixe sur la <b>ferroportine</b> et provoque son internalisation et sa dégradation. Résultat : l'entérocyte n'exporte plus le fer (l'absorption baisse) et le macrophage le garde (le fer est séquestré). Le fer sérique baisse : l'hepcidine est <b>hyposidérémiante</b>. Elle est augmentée par la surcharge en fer et par l'<b>inflammation</b> (IL-6) ; c'est une protéine de la phase aiguë positive. Elle est freinée par le manque de fer, l'hypoxie et une érythropoïèse active (régulation détaillée par les corrigés). Un excès d'hepcidine donne l'hypoferrémie de l'anémie inflammatoire ; un défaut donne l'hyperabsorption de l'hémochromatose (partie 5).</p>
+<h4>Les protéines du transport et du stockage</h4>
+<p>La <b>ferritine</b> est la protéine de stockage du fer, une coque faite de deux types de sous-unités (diapositives 17 à 19). La sous-unité <b>H</b> a une activité <b>ferroxydase</b> : elle oxyde le Fe<sup>2+</sup> soluble, qui est toxique, en hydroxydes ferriques inertes. La sous-unité <b>L</b> amorce la nucléation et la minéralisation du fer dans la coque. Sa synthèse est réglée par le fer, au niveau de la traduction, par les <b>IRP</b> (protéines régulatrices du fer 1 et 2). Quand le fer manque, les IRP se fixent sur les <b>IRE</b> (éléments de réponse au fer) de l'ARN messager de la ferritine et bloquent sa traduction : la cellule ne stocke pas un fer qui manque. Elles stabilisent au contraire l'ARN messager du récepteur de la transferrine : la cellule capte plus de fer (corrigés). Quand le fer abonde, l'IRP1 devient une aconitase cytosolique et l'IRP2 est dégradée : la ferritine est fabriquée. La ferritine est aussi une protéine de la phase aiguë <b>positive</b> : elle monte dans l'inflammation, même sans excès de fer.</p>
+<p>La <b>transferrine</b> est une glycoprotéine de 80 kDa fabriquée par le foie, qui transporte le fer dans le plasma (diapositives 20 à 22). Elle porte plus ou moins d'acide sialique (formes tétra-, tri-, disialylées) ; sa demi-vie est de 16 jours. Elle <b>augmente dans la carence en fer</b> (le foie en fabrique plus pour capter plus de fer) et <b>baisse dans l'inflammation</b> (protéine de la phase aiguë négative). La <b>saturation</b> de la transferrine est la part de ses sites occupés par du fer. Son <b>récepteur</b> est présent sur presque toutes les cellules, à 80 % dans la moelle érythroïde. À pH neutre, il fixe très fortement la transferrine chargée de deux atomes de fer ; le complexe entre dans la cellule dans un endosome, dont l'acidification libère le fer, en 3 à 16 minutes.</p>
+<p>Le <b>récepteur soluble de la transferrine</b> (sTfR) est une forme tronquée du récepteur, qui circule dans le plasma (environ 5 000 ± 1 100 ng/mL) (diapositive 23). Il augmente quand la moelle manque de fer et, surtout, <b>il n'est pas modifié par l'inflammation</b> : c'est le marqueur qui permet de reconnaître une carence cachée par une inflammation (partie 4).</p>
+<p>L'<b>érythropoïétine</b> (EPO) est l'hormone qui stimule la production des globules rouges (diapositives 60 à 68). Elle est fabriquée à 90 % par le cortex rénal (aussi le foie, le cerveau, l'utérus), en réponse à l'hypoxie et à l'anémie. Elle manque dans l'insuffisance rénale chronique, l'inflammation et les maladies chroniques inflammatoires comme le cancer ou l'insuffisance cardiaque ; l'<b>interféron-γ</b> inhibe la transcription de l'EPO et de ses récepteurs sur les progéniteurs érythroïdes.</p>
 
-<h3>3. Fer et inflammation : la séquence chronologique</h3>
-<p>But de l'organisme : <b>priver les bactéries (et les cellules tumorales) de fer circulant</b>. C'est la base de l'<b>anémie inflammatoire</b> (anémie des maladies chroniques), y compris dans le cancer.</p>
-<figure class="fig">
-<svg viewBox="0 0 680 320" role="img" aria-label="Chronologie du métabolisme du fer dans l'inflammation et le cancer">
+<h3>3. Le fer dans l'inflammation et le cancer : la séquence chronologique</h3>
+<div class="atexam"><b>À l'examen.</b> La grande question du chapitre (2011, 2025, 5 points) : la séquence dans l'ordre, avec un schéma, et l'évolution de chaque marqueur.</div>
+<p>Dans l'infection, le cancer ou les maladies auto-immunes, l'organisme fait baisser le fer circulant : son but est de <b>priver les bactéries et les cellules tumorales du fer</b> dont elles ont besoin pour se multiplier (diapositives 24 et 25). Le prix à payer est l'<b>anémie inflammatoire</b>, dite aussi anémie des maladies chroniques.</p>
+<figure class="fig"><svg viewBox="0 0 680 320" role="img" aria-label="Chronologie du métabolisme du fer dans l'inflammation et le cancer">
 <g text-anchor="middle">
 <rect class="bA" x="10" y="10" width="200" height="58" rx="8"/><text class="tb" x="110" y="30">1. Agression</text><text class="ts" x="110" y="46">infection, cancer, sepsis</text><text class="ts" x="110" y="60">LPS, nécrose</text>
 <line class="ar" x1="210" y1="39" x2="238" y2="39"/>
@@ -70,43 +70,42 @@ synth: `
 <text class="ts" x="340" y="282">Dans le cancer : même séquence (cytokines tumorales et inflammatoires), aggravée par les saignements</text><text class="ts" x="340" y="296">(carence martiale associée : ratio &gt; 2) et par la chimiothérapie.</text>
 </g>
 </svg>
-<figcaption>Schéma de réponse à la grande question « métabolisme du fer dans le cancer / dans l'anémie inflammatoire » (examens 2011 et 2025), construit à partir des diapositives 24-38 et 60-71 : à reproduire dans cet ordre.</figcaption>
-</figure>
-<ul>
-<li>LPS et INF-&gamma; augmentent la DMT1 et diminuent la ferroportine des macrophages : moins de fer relargué. TNF-&alpha;, IL-1&beta;, IL-6 induisent la transcription et la traduction de la ferritine, modulent la fixation des IRP aux IRE et diminuent l'ARNm du récepteur de la transferrine : <b>fer sérique &darr;</b>.</li>
-<li>Bilan biologique typique : <b>hypoferrémie + hyperferritinémie</b>, transferrine basse, saturation basse.</li>
-</ul>
+<figcaption>Figure 2. La chronologie du métabolisme du fer dans l'inflammation et le cancer (diapositives 24 à 38 et 60 à 71, d'après Weiss, NEJM 2005) : c'est le schéma à reproduire, dans cet ordre.</figcaption></figure>
+<p>Lecture de la figure 2 : ses huit cases se regroupent en cinq temps (diapositives 28 à 34).</p>
+<ol>
+<li><b>Les cytokines.</b> Les micro-organismes, les cellules tumorales ou un dérèglement auto-immun activent les lymphocytes T et les monocytes, qui libèrent l'interféron-γ, le TNF-α, l'IL-1, l'IL-6 et l'IL-10.</li>
+<li><b>L'hepcidine monte.</b> L'IL-6 et le lipopolysaccharide bactérien (LPS) font fabriquer l'hepcidine par le foie ; elle dégrade la ferroportine du duodénum : l'<b>absorption du fer baisse</b>.</li>
+<li><b>Le fer est séquestré dans les macrophages.</b> L'interféron-γ et le LPS augmentent le DMT1 du macrophage, qui capte plus de fer, et diminuent sa ferroportine, qui en relâche moins ; l'hepcidine renforce ce blocage. Le TNF-α abîme la membrane des globules rouges et accélère leur destruction par les macrophages, qui gardent leur fer. L'IL-10 augmente les récepteurs de la transferrine des monocytes. Le TNF-α, l'IL-1, l'IL-6 et l'IL-10 induisent la <b>ferritine</b> et le stockage du fer dans le système réticulo-endothélial (diapositives 30 et 31).</li>
+<li><b>Le fer sérique baisse.</b> Les cytokines diminuent aussi l'ARN messager du récepteur de la transferrine et modifient la fixation des IRP sur les IRE. Le fer disponible pour la moelle diminue : <b>hypoferrémie avec hyperferritinémie</b>.</li>
+<li><b>La moelle est freinée.</b> Le TNF-α et l'interféron-γ inhibent la production d'EPO par le rein ; le TNF-α, l'interféron-γ et l'IL-1 inhibent directement la multiplication et la maturation des progéniteurs érythroïdes. L'anémie qui en résulte est <b>arégénérative</b> (la moelle ne compense pas), d'abord normocytaire, puis microcytaire si elle dure.</li>
+</ol>
+<p>Le bilan est typique : <b>fer sérique bas, transferrine basse</b> (protéine de phase aiguë négative), <b>saturation basse, ferritine haute</b> (positive), <b>récepteur soluble normal</b>. Le professeur a montré que, dans le sepsis, la transferrine baisse nettement et perd ses acides sialiques (désialylation par les sialidases du sérum) (diapositives 35 à 38). Ainsi, 48 heures après le début d'un sepsis, on attend un fer sérique bas, une ferritine haute et une transferrine basse.</p>
 
-<h3>4. Diagnostic différentiel des anémies par carence en fer</h3>
-<p><b>Anémie</b> (OMS) : Hb &lt; 11 g/dL avant 5 ans ; &lt; 12 g/dL chez l'enfant de 6 à 14 ans et chez la femme ; &lt; 13 g/dL chez l'homme.</p>
-<table class="tbl"><tr><th>Marqueur</th><th>Carence martiale (ferriprive)</th><th>Anémie inflammatoire</th><th>Inflammatoire + carence</th></tr>
-<tr><td>Fer sérique</td><td>&darr;</td><td>&darr;</td><td>&darr;</td></tr>
-<tr><td>Transferrine</td><td><b>&uarr;</b></td><td>&darr; à normale</td><td>&darr;</td></tr>
-<tr><td>Saturation de la transferrine</td><td>&darr;</td><td>&darr;</td><td>&darr;</td></tr>
-<tr><td>Ferritine</td><td><b>&darr;</b> (&lt; 30 ng/mL)</td><td>Normale à <b>&uarr;</b> (&gt; 100)</td><td>Abaissée à normale</td></tr>
-<tr><td>Récepteur soluble (sTfR)</td><td>&uarr;</td><td>Normal</td><td>&uarr;</td></tr>
-<tr><td><b>sTfR / log ferritine</b></td><td>Élevé (&gt; 2)</td><td><b>&lt; 1</b></td><td><b>&gt; 2</b></td></tr>
-<tr><td>Cytokines</td><td>Normales</td><td>&uarr;</td><td>&uarr;</td></tr></table>
-<div class="tip"><b>Algorithme</b> (Weiss, NEJM 2005) : ferritine basse &rarr; carence martiale ; ferritine élevée &rarr; anémie inflammatoire ; ferritine intermédiaire &rarr; calculer le ratio sTfR / log ferritine : &lt; 1 = anémie inflammatoire pure ; &gt; 2 = anémie inflammatoire <b>avec</b> carence martiale.</div>
-<div class="trap"><b>Examen 2012 :</b> transferrine et saturation basses, ferritine normale, ratio sTfR / log ferritine &gt; 2 : <b>anémie inflammatoire associée à une carence martiale</b>. <b>Examen 2014 :</b> anémie microcytaire : carence martiale (saignement), anémie inflammatoire chronique, thalassémie.</div>
-<ul>
-<li><b>Fer IV et infection</b> : le fer inhibe la phagocytose, la bactéricidie intracellulaire et le burst oxydatif des neutrophiles (corrélé à la ferritine) : <b>risque infectieux</b> accru. Donner du fer pendant un sepsis va à l'encontre de la défense de l'hôte.</li>
-</ul>
+<h3>4. Diagnostiquer une anémie par manque de fer</h3>
+<div class="atexam"><b>À l'examen.</b> Bilan martial à interpréter (2012 : transferrine et saturation basses, ferritine normale, ratio supérieur à 2) ; causes d'anémie microcytaire (2014) ; traitement de l'anémie inflammatoire.</div>
+<p>On parle d'<b>anémie</b> (OMS) quand l'hémoglobine est inférieure à 11 g/dL avant 5 ans, à 12 g/dL chez l'enfant de 6 à 14 ans et chez la femme, et à 13 g/dL chez l'homme (diapositive 40). Trois situations se ressemblent, car le fer sérique y est toujours bas : la <b>carence martiale</b> (le corps manque de fer), l'<b>anémie inflammatoire</b> (le fer existe mais il est séquestré) et l'association des deux (diapositives 43 à 46).</p>
+<div class="tbl-wrap"><table class="tbl">
+<tr><th>Marqueur</th><th>Carence martiale</th><th>Anémie inflammatoire</th><th>Inflammatoire + carence</th></tr>
+<tr><td>Fer sérique</td><td>↓</td><td>↓</td><td>↓</td></tr>
+<tr><td>Transferrine</td><td><b>↑</b></td><td><b>↓</b> ou normale</td><td>↓</td></tr>
+<tr><td>Saturation de la transferrine</td><td>↓</td><td>↓</td><td>↓</td></tr>
+<tr><td>Ferritine</td><td><b>↓</b> (moins de 30 ng/mL)</td><td>normale ou <b>↑</b> (plus de 100)</td><td>basse ou normale</td></tr>
+<tr><td>Récepteur soluble (sTfR)</td><td>↑</td><td><b>normal</b></td><td>↑</td></tr>
+<tr><td>Ratio sTfR / log ferritine</td><td>élevé (plus de 2)</td><td><b>moins de 1</b></td><td><b>plus de 2</b></td></tr>
+<tr><td>Cytokines</td><td>normales</td><td>↑</td><td>↑</td></tr>
+</table></div>
+<p>Lecture du tableau. Deux marqueurs séparent la carence de l'inflammation : la <b>transferrine</b>, qui monte dans la carence et baisse dans l'inflammation, et la <b>ferritine</b>, effondrée dans la carence et haute dans l'inflammation. Le piège est l'association des deux : l'inflammation fait monter la ferritine, qui paraît « normale » alors que les réserves sont vides. Le <b>récepteur soluble</b>, insensible à l'inflammation, lève le doute. D'où l'algorithme (Weiss, NEJM 2005, diapositive 46) : une ferritine basse signe la carence martiale ; une ferritine élevée, l'anémie inflammatoire ; une ferritine intermédiaire impose de calculer le <b>ratio sTfR / log ferritine</b>. Inférieur à 1, c'est une anémie inflammatoire pure ; supérieur à 2, une anémie inflammatoire avec carence martiale.</p>
+<p>Une <b>anémie microcytaire</b> (globules rouges trop petits) fait chercher d'abord une carence martiale, par apports insuffisants, malabsorption ou surtout saignement (chez l'adulte, un saignement digestif), puis une anémie inflammatoire prolongée, et une thalassémie, où le fer est normal (diapositives 47 à 49).</p>
+<p><b>Faut-il donner du fer ?</b> Le fer a des effets secondaires sur l'immunité : il inhibe la phagocytose, la destruction des bactéries dans la cellule et l'explosion oxydative des neutrophiles, d'autant plus que la ferritine est haute ; il augmente le risque d'infection (diapositives 50 à 52). Donner du fer pendant un sepsis va à l'encontre de la défense de l'organisme. Dans l'anémie inflammatoire, on traite d'abord la cause ; le fer par la bouche marche mal, puisque l'hepcidine bloque l'absorption, et le fer intraveineux, parfois avec de l'EPO, se discute au cas par cas, hors infection active (corrigés).</p>
 
-<h3>5. Surcharge en fer</h3>
-<ul>
-<li>Causes : <b>hémochromatose</b> et transfusions itératives.</li>
-<li><b>Hémochromatose de type 1 (génétique, gène HFE)</b>, la plus fréquente : <b>hyperabsorption intestinale</b> du fer (hepcidine inadaptée), accumulation dans le <b>foie</b>, le <b>cœur</b> et la <b>peau</b> (le fer catalyse la production de radicaux libres : lésions, inflammation).</li>
-<li>Diagnostic : <b>fer sérique &uarr;, saturation de la transferrine très &uarr;, ferritine &uarr;</b>, biopsie hépatique, recherche de la mutation HFE.</li>
-<li>Traitement : <b>phlébotomies</b> (saignées), chélateur du fer (<b>déferoxamine</b>).</li>
-<li>Les surcharges sévères avec atteinte cardiaque ou hépatique compliquent l'accès à la transplantation (le fer se redéposerait).</li>
-</ul>
+<h3>5. La surcharge en fer : l'hémochromatose</h3>
+<div class="atexam"><b>À l'examen.</b> Cas d'hémochromatose (lésions cutanées, cardiopathie, frère appareillé pour un trouble de conduction) ; bilan et traitement.</div>
+<p>La surcharge en fer a deux causes : l'<b>hémochromatose</b> et les <b>transfusions répétées</b> (diapositives 53 à 59). L'hémochromatose la plus fréquente est la <b>génétique, de type 1</b>, due à une mutation du gène <b>HFE</b>. L'hepcidine est inadaptée (trop basse pour la quantité de fer), la ferroportine reste active en permanence et l'intestin absorbe trop de fer. Le fer s'accumule surtout dans le <b>foie</b> (jusqu'à la cirrhose), le <b>cœur</b> (troubles de conduction, insuffisance cardiaque) et la <b>peau</b> (pigmentation bronzée ou grise). Le fer libre est toxique parce qu'il catalyse la production de radicaux libres (réaction de Fenton : le Fe<sup>2+</sup> transforme l'eau oxygénée en radical hydroxyle), qui lèsent et enflamment les tissus. Les corrigés ajoutent le <b>pancréas</b> : l'atteinte des cellules &beta; explique le diabète (le « diabète bronzé »).</p>
+<p>Le <b>bilan</b> montre un fer sérique élevé, une <b>saturation de la transferrine très élevée</b> et une <b>ferritine élevée</b> ; c'est la saturation qui monte, pas la concentration de transferrine. On confirme par la recherche de la mutation HFE et, si besoin, par la biopsie du foie. Le <b>traitement</b> retire le fer : <b>saignées</b> (phlébotomies) répétées et, si elles ne suffisent pas, un <b>chélateur</b> du fer, la déferoxamine. Les patients atteints sont plus vulnérables aux germes qui aiment le fer : l'organisme ne peut plus les en priver (corrigés).</p>
 
-<h3>6. Perspectives thérapeutiques</h3>
-<ul>
-<li><b>Inhibiteurs de la dégradation de HIF</b> (inhibiteurs des prolyl-hydroxylases) : EPO &uarr; dans les limites physiologiques, absorption et transport du fer vers la moelle &uarr;, <b>hepcidine &darr;</b> : production de GR &uarr;.</li>
-<li><b>Inhibiteurs de l'hepcidine</b> (en développement). EPO : effets pléiotropes étudiés (infarctus, traumatisme crânien, post-arrêt cardiaque).</li>
-</ul>
+<h3>6. Les traitements de demain</h3>
+<div class="atexam"><b>À l'examen.</b> Effet des inhibiteurs de la dégradation de HIF (questions courtes).</div>
+<p>Le <b>HIF</b> (facteur induit par l'hypoxie) est un facteur de transcription qui adapte la cellule à l'hypoxie ; en présence d'oxygène, des enzymes, les <b>prolyl-hydroxylases</b>, le marquent pour qu'il soit dégradé (diapositives 69 à 73). Les <b>inhibiteurs des prolyl-hydroxylases</b> stabilisent HIF, comme si la cellule manquait d'oxygène. Ils augmentent l'EPO dans les limites physiologiques, l'absorption du fer et son transport vers la moelle, et diminuent l'hepcidine : la production de globules rouges augmente. Chez l'insuffisant rénal inflammatoire, ils font mieux que l'EPO seule, parce qu'ils lèvent aussi le blocage du fer. Des <b>inhibiteurs de l'hepcidine</b> sont en développement (diapositive 74). L'EPO a par ailleurs des effets protecteurs étudiés après un infarctus, un traumatisme crânien ou un arrêt cardiaque (diapositives 63 à 65).</p>
 `,
 exercises: [
 { t: 'Interpréter un bilan martial (examen 2012)', q: 'Anémie chez un patient atteint d\'une polyarthrite : fer sérique bas, transferrine basse, saturation basse, ferritine dans les normes du laboratoire, ratio sTfR / log ferritine = 2,4. Diagnostic ?', a: 'La transferrine basse et la ferritine non effondrée orientent vers une <b>anémie inflammatoire</b> ; mais le ratio &gt; 2 traduit un <b>déficit martial associé</b> (la ferritine « normale » est faussement rassurante car augmentée par l\'inflammation). Diagnostic : <b>anémie inflammatoire avec carence martiale</b>.' },
