@@ -33,6 +33,19 @@ window.HISTO = {
     });
   },
 
+  // Mise à niveau des QCM existants (data/niveau_chNN.js) : propositions ajoutées (plus), explication, correction d'après le cours.
+  amend(map) {
+    this.qcm.forEach(x => {
+      const p = map[x.id]; if (!p) return;
+      if (p.opts) x.opts = p.opts.slice();
+      if (p.plus) x.opts = x.opts.concat(p.plus);
+      ['q', 'a', 'exp', 'note', 'ansSrc'].forEach(k => { if (p[k] !== undefined) x[k] = p[k]; });
+      if (p.src) x.src = x.src + ' ; ' + p.src;
+      x.niveau = true; delete map[x.id];
+    });
+    (this.amendMissing = this.amendMissing || []).push(...Object.keys(map));
+  },
+
   chapter(id) { return this.chapters.find(c => c.id === id); },
   rows() { return this.tables.flatMap(t => t.rows); },
   table(id) { return this.tables.find(t => t.id === id); },
