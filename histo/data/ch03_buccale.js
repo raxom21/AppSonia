@@ -85,7 +85,7 @@
       { id: 'dg3_4', ch, cat: 'structure', origin: 'gen', src: C(16), w: 'Cercle de Waldeyer', alt: ['anneau de Waldeyer', 'cercle amygdalien'], d: "Ensemble des amygdales associées aux cavités buccale et pharyngée." },
       { id: 'dg3_5', ch, cat: 'structure', origin: 'gen', src: C(19), w: 'Croissants de Gianuzzi', alt: ['croissants séreux', 'Gianuzzi'], d: "Coiffes de cellules séreuses à la périphérie des acini muqueux dans les acini mixtes des glandes salivaires." },
       { id: 'dg3_6', ch, cat: 'structure', origin: 'gen', src: C(7), w: 'Bourgeons gustatifs', alt: ['bourgeon gustatif'], d: "Structures en tonneau de 50 à 150 cellules (sensorielles, de soutien, basales) s'ouvrant par un pore, associées aux papilles linguales sauf filiformes." },
-      { id: 'dg3_7', ch, cat: 'notion', origin: 'gen', src: C(10), w: 'Dentine secondaire', alt: [], d: "Dentine produite lentement par les odontoblastes durant toute la vie, qui comble progressivement la chambre pulpaire." },
+      { id: 'dg3_7', ch, cat: 'notion', origin: 'gen', src: C(10), w: 'Dentine secondaire', alt: [], d: "Tissu dentaire produit à un rythme très lent par les odontoblastes durant toute la vie, après la formation de la dent, qui comble progressivement la chambre pulpaire." },
       { id: 'dg3_8', ch, cat: 'cellule', origin: 'gen', src: C(12), w: 'Odontoclastes', alt: ['odontoclaste'], d: "Cellules semblables aux ostéoclastes qui résorbent le cément et la dentine de la racine lors de la chute des dents de lait." }
     ]
   });

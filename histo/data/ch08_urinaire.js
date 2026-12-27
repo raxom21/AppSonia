@@ -130,7 +130,7 @@
       { id: 'dg8_7', ch, cat: 'structure', origin: 'gen', src: C(20), w: 'Lamina densa', alt: [], d: "Couche centrale de la membrane de filtration glomérulaire, formée de collagène IV en mailles losangiques." },
       { id: 'dg8_8', ch, cat: 'cellule', origin: 'gen', src: C(41), w: 'Cellules en raquette', alt: ['cellules parapluie', 'cellules ombrelles'], d: "Cellules superficielles de l'épithélium de transition (urothélium), à membrane apicale crénelée et vésicules discoïdes." },
       { id: 'dg8_9', ch, cat: 'notion', origin: 'gen', src: C(22), w: 'Protéinurie', alt: [], d: "Présence de protéines dans les urines, notamment lors de mutations des protéines du diaphragme de la fente de filtration." },
-      { id: 'dg8_10', ch, cat: 'structure', origin: 'gen', src: C(25), w: 'Appareil juxtaglomérulaire', alt: ['appareil juxta-glomérulaire'], d: "Ensemble du pôle vasculaire formé des cellules juxtaglomérulaires, des cellules mésangiales externes et de la macula densa." }
+      { id: 'dg8_10', ch, cat: 'structure', origin: 'gen', src: C(25), w: 'Appareil juxtaglomérulaire', alt: ['appareil juxta-glomérulaire'], d: "Ensemble associé au pôle vasculaire du glomérule, formé des cellules myoépithélioïdes à rénine de l'artériole afférente, des cellules mésangiales externes et de la macula densa." }
     ]
   });
 })();

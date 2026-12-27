@@ -64,7 +64,7 @@
     d(59, 'peau', 'pathologie', 'Psoriasis', [], "Taux de mitoses anormalement élevé au niveau de la strate germinative de l'épiderme.", S_B),
     d(60, 'foie', 'pathologie', 'Cirrhose hépatique', ['cirrhose'], 'Surproduction de collagène par les cellules de Ito.', S_B),
     d(61, 'endocrine', 'pathologie', 'Stress', [], 'Surproduction de catécholamines par la médullosurrénale.', S_B),
-    d(62, 'endocrine', 'pathologie', 'Maladie de Graves', ['Graves', 'maladie de Basedow', 'hyperthyroïdie'], 'Hyperthyroïdie liée, selon le cours, à une surproduction de TSH par les cellules thyréotropes.', S_B),
+    d(62, 'endocrine', 'pathologie', 'Maladie de Graves', ['Graves', 'maladie de Basedow'], 'Excès de T3 et T4 lié, selon le cours, à une surproduction de TSH par les cellules thyréotropes.', S_B),
     d(63, 'endocrine', 'pathologie', 'Hypogonadisme', [], "Déficit de production d'hormones gonadotropes.", S_B),
     d(64, 'respiratoire', 'pathologie', 'Silicose', [], 'Destruction des macrophages alvéolaires par perforation de leurs lysosomes (particules de silice).', S_B),
     d(65, 'foie', 'pathologie', 'Jaunisse', ['ictère'], 'Dysfonctionnement des mécanismes de détoxification de la bilirubine par les hépatocytes.', S_B),
@@ -91,7 +91,7 @@
     d(99, 'male', 'structure', 'ABP (androgen binding protein)', ['ABP', 'androgen binding protein'], 'Protéine qui permet de maintenir un taux élevé de testostérone dans la lumière des tubes séminifères.', 'Goat p. 63-64'),
     d(100, 'digestif', 'structure', 'Chylifère central', ['chylifère'], "Vaisseau lymphatique central de la villosité intestinale, qui collecte la plus grande partie des lipides absorbés dans l'intestin grêle.", S_60),
     d(101, 'digestif', 'structure', 'Espace de Grünhagen', ['Grünhagen'], "Espace intercellulaire large à la base des entérocytes, sous les complexes de jonction.", S_60),
-    d(102, 'urinaire', 'structure', 'Barrière de filtration glomérulaire', ['membrane de filtration glomérulaire', 'barrière de filtration'], "Ensemble des structures entre la lumière des capillaires glomérulaires et l'espace urinaire (pores des capillaires, membrane basale, fentes de filtration) qui permet le passage sélectif, selon la taille et la charge, des éléments du plasma.", S_60),
+    d(102, 'urinaire', 'structure', 'Barrière de filtration glomérulaire', ['membrane de filtration glomérulaire', 'barrière de filtration'], "Ensemble des structures entre la lumière des capillaires du peloton vasculaire et l'espace urinaire (pores de l'endothélium, membrane basale, fentes entre les pédicelles des podocytes) qui permet le passage sélectif, selon la taille et la charge, des éléments du plasma.", S_60),
     // ---------- Notions et substances
     d(110, 'foie', 'notion', 'Sels biliaires', ['acides biliaires'], "Dérivés du cholestérol conjugués au glycocolle et à la taurine (acides glycocholique et taurocholique), agents émulsifiants qui permettent la digestion et l'absorption des lipides et sont en partie recyclés.", S_60),
     d(111, 'male', 'notion', 'Spermiogenèse', [], "Ensemble des étapes qui transforment la spermatide, haploïde, immobile et indifférenciée, en spermatozoïde ; elle a lieu dans la partie apicale des cellules de Sertoli (phases golgienne, de la coiffe, acrosomienne, de cytodifférenciation).", S_60),

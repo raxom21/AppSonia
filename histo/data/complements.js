@@ -19,7 +19,7 @@ HISTO.register({
       ]
     },
     {
-      id: 'tgB', origin: 'gen', cat: 'structures', title: 'Complément · Cavité buccale', left: 'Structures', right: 'Caractéristiques',
+      id: 'tgB', origin: 'gen', cat: 'structures', avoid: ['Lymphoblastes B et cellules dendritiques folliculaires', 'Lymphocytes B à mémoire'], title: 'Complément · Cavité buccale', left: 'Structures', right: 'Caractéristiques',
       src: 'Cours 3 (cavité buccale), p. 3-22',
       rows: [
         { l: 'Palais dur', r: 'Épithélium kératinisé fixé au périoste', ch: 'buccale' },
@@ -51,7 +51,7 @@ HISTO.register({
       ]
     },
     {
-      id: 'tgL', origin: 'gen', cat: 'structures', title: 'Complément · Organes lymphoïdes', left: 'Structures', right: 'Caractéristiques',
+      id: 'tgL', origin: 'gen', cat: 'structures', avoid: ['Endothélium continu à jonctions serrées', 'Cryptes profondes et croissants lymphocytaires tournés vers la lumière'], title: 'Complément · Organes lymphoïdes', left: 'Structures', right: 'Caractéristiques',
       src: 'Cours 11 (organes lymphoïdes), p. 10-41',
       rows: [
         { l: 'Cortex thymique', r: 'Sélection positive au contact des cellules nurses', ch: 'lymphoide' },

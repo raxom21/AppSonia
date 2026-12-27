@@ -646,9 +646,10 @@
   const COUNTS = { vf: 50, imaging: 4, clinical: 4 };
 
   /* Synthèses PDF proposées dans l'onglet Examen : une ligne par module, ajoutée après validation par Sonia
-     (abdomen : docs/Synthese_Anat_Abdo.pdf ; pelvis : docs/Synthese_Anat_Pelvis.pdf). */
+     (pelvis : docs/Synthese_Anat_Pelvis.pdf). */
   const EXAM_PDFS = [
-    { pdf: 'docs/Synthese_Thorax.pdf', title: 'Synthèse du thorax', text: "Le cours expliqué (63 pages), qui suit tout le syllabus au niveau de l'examen, avec une méthode pas à pas pour lire une radio ou un scanner et reconnaître les organes du lexique 2027, puis les vraies phrases des examens 2015, 2024 et 2025 et des cas cliniques en Vrai/Faux, corrigés." }
+    { pdf: 'docs/Synthese_Thorax.pdf', title: 'Synthèse du thorax', text: "Le cours expliqué (63 pages), qui suit tout le syllabus au niveau de l'examen, avec une méthode pas à pas pour lire une radio ou un scanner et reconnaître les organes du lexique 2027, puis les vraies phrases des examens 2015, 2024 et 2025 et des cas cliniques en Vrai/Faux, corrigés." },
+    { pdf: 'docs/Synthese_Abdomen.pdf', title: "Synthèse de l'abdomen", text: "Le cours expliqué (79 pages), qui suit tout le syllabus au niveau de l'examen : organes, vaisseaux, nerfs, parois et péritoine, avec une méthode pas à pas pour lire une radio ou un scanner et le lexique 2027, puis les vraies phrases des examens 2014, 2015, 2024 et 2025 et des cas cliniques en Vrai/Faux, corrigés." }
   ];
 
   function renderExamSetup() {

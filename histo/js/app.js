@@ -528,6 +528,18 @@
     });
   }
 
+  /* Choix proposés pour un tableau : comme à l'examen, toutes les réponses de la série, même si seules les lignes d'un chapitre
+     sont posées. Une série courte (compléments de 10 lignes) est complétée, jusqu'à 20 choix, par les réponses des séries de même
+     catégorie et de même origine qui ne portent que sur d'autres chapitres ; t.avoid écarte celles qui pourraient aussi convenir. */
+  function tableChoices(t, rows) {
+    const own = [...new Set(t.rows.map(r => r.r))];
+    if (own.length >= 20) return shuffle(own);
+    const chs = new Set(rows.map(r => r.ch)), avoid = new Set(t.avoid || []);
+    const extra = HISTO.tables.filter(o => o !== t && o.cat === t.cat && o.origin === t.origin && o.rows.every(r => !chs.has(r.ch)))
+      .flatMap(o => o.rows.map(r => r.r)).filter(r => !own.includes(r) && !avoid.has(r));
+    return shuffle([...own, ...shuffle([...new Set(extra)]).slice(0, 20 - own.length)]);
+  }
+
   /* Construit un tableau à relier. mode 'training' : vérification immédiate ; 'exam' : réponses conservées dans store. */
   function matchTable(host, t, rows, opts) {
     const order = opts.order || shuffle(rows.map((_, i) => i));
@@ -569,19 +581,19 @@
 
   function startTableExercise(t, rows) {
     go('runner');
-    const host = $('#runner');
+    const host = $('#runner'), choices = tableChoices(t, rows);
     host.innerHTML = `
       <div class="runner-top"><button class="btn-link" data-go="training"><i class="fa-solid fa-arrow-left"></i> Retour</button><span class="runner-count">${plural(rows.length, 'ligne')}</span></div>
       <div class="card q-card${TR.ch !== 'all' ? ' chband' : ''}"${TR.ch !== 'all' ? chStyle(TR.ch) : ''}>
         <div class="q-tags"><span class="tag">${esc(CAT[t.cat].label)}</span>${TR.ch !== 'all' ? `<span class="tag tag-module"${chStyle(TR.ch)}>${esc(chLabel(TR.ch))}</span>` : ''}</div>
         <div class="q-type">${esc(t.title)}</div>
         <div class="q-text">Reliez chaque élément de la colonne « ${esc(t.left)} » à l'élément correspondant de la colonne « ${esc(t.right)} ».</div>
-        <p class="small muted" style="margin:8px 0 0">Un point précède les choix déjà utilisés ailleurs dans le tableau.</p>
+        <p class="small muted" style="margin:8px 0 0">Un point précède les choix déjà utilisés ailleurs dans le tableau.${choices.length > rows.length ? ` Comme à l'examen, les menus proposent plus de réponses que de lignes : ${rows.length} lignes posées, ${choices.length} réponses possibles.` : ''}</p>
         <div id="mt"></div>
         <div id="mt-result"></div>
         <div class="runner-nav"><span class="small muted">Source : ${esc(t.src)}</span><span id="mt-actions"><button class="btn" id="mt-check">Vérifier</button></span></div>
       </div>`;
-    const mt = matchTable($('#mt'), t, rows, { mode: 'training' });
+    const mt = matchTable($('#mt'), t, rows, { mode: 'training', choices });
     $('#mt-check').onclick = async () => {
       const filled = Object.values(mt.store).filter(Boolean).length;
       if (filled < rows.length && !(await modal('Vérifier maintenant ?', `${rows.length - filled} ligne(s) sans réponse seront comptées comme fausses.`, [{ label: 'Continuer', cls: 'btn-ghost', value: false }, { label: 'Vérifier', value: true }]))) return;
@@ -742,7 +754,7 @@
   /* ----------------------------------------- ligne de tableau (en QCM) */
   function renderRow(card, r, ctx) {
     const t = HISTO.table(r.table);
-    const others = shuffle([...new Set(t.rows.map(x => x.r).filter(x => x !== r.r))]).slice(0, 3);
+    const others = shuffle([...new Set(t.rows.map(x => x.r).filter(x => x !== r.r))]).slice(0, 4);
     const opts = shuffle([r.r, ...others]);
     card.innerHTML = `${tags(r, `<span class="tag">${esc(t.title)}</span>`)}<div class="q-type">Ligne de tableau · ${esc(t.left)} → ${esc(t.right)}</div>
       <div class="q-text">${esc(r.l)}</div>
