@@ -1025,7 +1025,8 @@
   // Composition de l'examen : QCM, tableaux à relier et définitions (pas de Vrai / Faux à l'examen).
   const COUNTS = { qcm: 60, words: 20, define: 5 };
   const WEIGHTS = { qcm: 8, tables: 6, words: 4, define: 2 };
-  const SECTIONS = [['qcm', 'QCM de synthèse'], ['tables', 'Tableaux à relier'], ['words', 'Mots mystères'], ['define', 'Définitions à rédiger']];
+  // Pas de définition à rédiger à l'examen (seulement retrouver le mot) : la partie « define » reste vide dans la simulation.
+  const SECTIONS = [['qcm', 'QCM de synthèse'], ['tables', 'Tableaux à relier'], ['words', 'Mots mystères']];
   // Termes à définir (format « Définir en une à deux phrases », Goat p. 60) : définitions assez riches, mots absents des mots mystères.
   function pickDefine(n, exclude) {
     const ex = new Set(exclude.map(d => norm(d.w)));
@@ -1086,7 +1087,7 @@
       qcmAns: {}, vfAns: {}, wordAns: {}, wordOk: {}, wordAi: {}, defAns: {}, defScore: {}, defAi: {},
       start: Date.now(), submitted: false, tab: 'qcm'
     };
-    EXAM.define = pickDefine(COUNTS.define, EXAM.words);
+    EXAM.define = [];
     $('#exam-setup').hidden = true; $('#exam-run').hidden = false;
     renderExamRun();
     const ex = EXAM;
