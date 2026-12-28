@@ -684,5 +684,178 @@ HISTO.register({ fiches: [
 <p><b>Olfaction.</b> Chez l'homme, l'épithélium sensoriel couvre 5 cm² (2 × 10<sup>7</sup> cellules). On compte environ 10 millions de neurones récepteurs, soit environ 10 000 cellules par type de récepteur. Les cellules réceptrices sont réparties au hasard, en mosaïque. Un même récepteur lie toute une série de molécules de forme voisine, avec des affinités différentes : le nombre de potentiels d'action varie avec l'affinité. Une même cellule mitrale peut répondre différemment à des molécules différentes perçues par le même récepteur.</p>
 <p><b>Bronches et bronchioles.</b> L'adventice des bronches contient des artères et des veines qui suivent l'arbre bronchique et diminuent de calibre avec lui. Chaque petite bronche qui entre dans un lobule donne 5 à 7 bronchioles terminales.</p>
 <p><b>Alvéoles et échanges.</b> La capacité des poumons est de 6 litres chez l'homme et de 4,2 litres chez la femme. Chaque minute, 250 ml d'oxygène passent dans le sang et 200 ml de CO<sub>2</sub> sont expirés.</p>
-<p><b>Pathologies.</b> La <b>BPCO</b> (bronchopneumopathie chronique obstructive) est une réduction irréversible du passage de l'air dans les bronchioles respiratoires ; l'emphysème en est une forme. La mucoviscidose touche environ 1 enfant sur 2500 à 3000 naissances en Europe, et 1 personne sur 25 est porteuse saine (hétérozygote). La <b>pleurésie</b> est une inflammation aiguë de la plèvre ; l'<b>hydrothorax</b> est la présence d'eau dans la cavité pleurale.</p>` }
+<p><b>Pathologies.</b> La <b>BPCO</b> (bronchopneumopathie chronique obstructive) est une réduction irréversible du passage de l'air dans les bronchioles respiratoires ; l'emphysème en est une forme. La mucoviscidose touche environ 1 enfant sur 2500 à 3000 naissances en Europe, et 1 personne sur 25 est porteuse saine (hétérozygote). La <b>pleurésie</b> est une inflammation aiguë de la plèvre ; l'<b>hydrothorax</b> est la présence d'eau dans la cavité pleurale.</p>` },
+  // ================================================================ 8. Appareil urinaire
+  { ch: 'urinaire', complete: true, title: 'Fiche complète · Appareil urinaire', src: 'Cours 8, p. 1-44 ; questions de la banque, des annales et des tableaux du chapitre',
+    html: `
+<p class="fiche-intro">Lis cette fiche d'un bout à l'autre (30 à 35 minutes), puis fais les QCM, les tableaux et les définitions du chapitre 8 : tout ce qu'ils demandent est expliqué ici. Tout vient du cours, sauf les passages marqués « <b><i>Hors cours</i></b> » : ils donnent la réponse attendue par une question de la banque ou d'une annale que le cours ne traite pas.</p>
+<p class="fiche-exam"><b>À l'examen</b> : les annales de 2017 et 2018 posent presque les mêmes questions d'une année à l'autre. Quelle structure se trouve dans quelle zone du rein (cortex, OSOM, ISOM, médullaire profonde) ? Où passent les artères et veines arquées ? Qui forme le feuillet viscéral (les podocytes) ? Qui produit l'EPO (les cellules du lacis) ? Quelles cellules n'ont pas de labyrinthe basal (macula densa, cellules claires des tubes de Bellini) ? Et que contiennent les colonnes de Bertin et les pyramides de Malpighi ? Dans les tableaux, retiens : cellules juxtaglomérulaires → rénine ; mésangiales internes → nettoyage de la membrane de filtration ; lamina densa → collagène IV.</p>
+
+<h4>1. Rôles du rein et néphron</h4>
+<p>L'appareil urinaire comprend les <b>reins</b>, qui filtrent le sang, et les voies urinaires (uretères, vessie, urètre), qui transportent et stockent l'urine. Le rein maintient l'homéostasie (eau, ions, osmolarité) et élimine les déchets azotés : urée, acide urique, créatinine. Il produit aussi des hormones (<b>rénine, érythropoïétine (EPO), vitamine D, prostaglandines</b>) et des facteurs de croissance (EGF, TGF, IGF).</p>
+<p>L'unité fonctionnelle est le <b>néphron</b>, formé d'un <b>glomérule</b> et d'un <b>tube rénal</b>. On en compte environ 1,3 million par rein chez l'homme. Le néphron filtre les petites molécules du plasma (ultrafiltrat), réabsorbe de façon sélective l'eau et certaines molécules, sécrète certaines substances dans l'urine et maintient l'équilibre acido-basique (sécrétion de H<sup>+</sup>). Le <b>débit de filtration glomérulaire</b> (GFR) est de <b>125 ml/min, soit 180 l/jour</b>, dont <b>99 %</b> est réabsorbé dans les tubules.</p>
+
+<h4>2. Types de reins et zones du rein</h4>
+<p>Le cours décrit quatre organisations :</p>
+<table>
+<tr><th>Type</th><th>Exemples</th></tr>
+<tr><td><b>Unilobé</b> : une seule pyramide de Malpighi</td><td>Rongeurs, lagomorphes</td></tr>
+<tr><td><b>Plurilobé, lobulation invisible</b> (surface lisse)</td><td><b>Homme adulte</b>, porc</td></tr>
+<tr><td>Plurilobé, lobulation visible extérieurement</td><td>Enfant, ruminants</td></tr>
+<tr><td>Plurilobé, lobes anatomiquement séparés</td><td>Cétacés</td></tr>
+</table>
+<p>De la surface vers la profondeur, le rein comprend <b>quatre zones</b>. Chacune contient des segments précis du néphron, et les annales demandent souvent dans quelle zone se trouve tel segment.</p>
+<table>
+<tr><th>Zone</th><th>Contenu</th></tr>
+<tr><td><b>Cortex</b></td><td>Glomérules ; tube contourné proximal (<b>S1, S2</b>) ; tube contourné distal et <b>tube de transition</b> ; tube collecteur cortical ; macula densa (au pôle vasculaire)</td></tr>
+<tr><td><b>OSOM</b> (zone externe de la médullaire externe)</td><td><b>Tube proximal droit (S3)</b> ; tube distal droit (branche épaisse ascendante de l'anse de Henlé) ; tube collecteur</td></tr>
+<tr><td><b>ISOM</b> (zone interne de la médullaire externe)</td><td>Tube distal droit ; <b>anse grêle de Henlé</b> ; tube collecteur ; vasa recta</td></tr>
+<tr><td><b>Médullaire profonde</b> (IM)</td><td><b>Tubes collecteurs de Bellini</b> ; anses grêles (des néphrons juxtamédullaires) ; vasa recta</td></tr>
+</table>
+<p>Conséquences tirées des annales :</p>
+<ul>
+<li>Le <b>tube proximal droit (S3)</b> est la seule structure de la liste présente <b>uniquement dans l'OSOM</b>.</li>
+<li>La <b>branche ascendante épaisse</b> (tube distal droit) est présente <b>à la fois dans l'OSOM et dans l'ISOM</b>. Le tube collecteur aussi, mais il se poursuit dans le cortex et la médullaire profonde.</li>
+<li>Le segment S3 n'est <b>pas</b> dans le cortex, contrairement à S1 et S2.</li>
+<li>La macula densa est corticale.</li>
+</ul>
+
+<h4>3. Hile, papilles, pyramides et colonnes</h4>
+<p>Le <b>hile</b> est la dépression latérale par où sortent l'uretère et la veine rénale et par où entre l'artère rénale. Une <b>pyramide de Malpighi</b> est une structure conique qui forme la médullaire externe (OSOM et ISOM) et la médullaire profonde des reins plurilobés. L'homme en a <b>10 à 18</b> par rein. Son sommet est la <b>papille</b>, dont l'extrémité, l'<b>area cribrosa</b> (aire criblée), est percée des pores où les <b>tubes de Bellini</b> s'abouchent dans les voies urinaires. Les canaux de Bellini se terminent donc au niveau de la <b>papille</b>. Chaque papille est entourée d'un <b>calice</b> (calice mineur), ramification du <b>bassinet</b>, qui est le début de l'uretère. L'ensemble calices + bassinet forme le système pyélocaliciel.</p>
+<p>Deux structures se ressemblent par le nom mais sont opposées :</p>
+<ul>
+<li>Les <b>colonnes de Bertin</b> sont du <b>tissu cortical</b> qui s'enfonce profondément entre les pyramides de Malpighi des reins plurilobés. Elles <b>séparent les pyramides</b> et, étant du cortex, elles <b>renferment des glomérules</b>. Elles ne contiennent ni tubes de Bellini, ni vasa recta, ni tubes distaux droits, qui sont médullaires, et elles n'existent pas dans un rein unilobé. Les artères interlobaires y passent.</li>
+<li>Les <b>pyramides de Ferrein</b>, ou <b>rayons médullaires</b>, sont des <b>avancées de la médullaire externe dans le cortex</b>, formées surtout de canaux collecteurs. C'est la structure issue de la médullaire qui pénètre partiellement dans le cortex ; on les localise donc dans le <b>cortex rénal</b>. Elles ne séparent pas les pyramides de Malpighi.</li>
+</ul>
+<p>Une pyramide de Malpighi humaine renferme donc des vasa recta, des tubes de Bellini et de nombreux tubes distaux droits, et elle débouche dans un calice mineur.</p>
+
+<h4>4. Néphrons corticaux et juxtamédullaires</h4>
+<table>
+<tr><th></th><th>Néphrons corticaux</th><th>Néphrons juxtamédullaires</th></tr>
+<tr><td>Glomérule</td><td><b>Petit</b>, dans la partie superficielle du cortex</td><td><b>Plus gros</b>, dans la partie profonde du cortex</td></tr>
+<tr><td>Anse grêle</td><td><b>Courte</b></td><td><b>Longue</b>, descend dans la médullaire profonde</td></tr>
+<tr><td>Proportion chez l'homme</td><td><b>75 %</b> (majoritaires)</td><td><b>25 %</b> (60 % chez le rat, 100 % chez la gerboise)</td></tr>
+<tr><td>Rôle</td><td></td><td>Importants pour la <b>réabsorption de l'eau</b></td></tr>
+</table>
+<p>Pour l'anse courte des néphrons corticaux, le cours se contredit. La page 11 écrit « limitée à l'OSOM ». Mais le tableau des zones (page 5) place l'anse grêle dans l'ISOM et la médullaire profonde, jamais dans l'OSOM. Les annales de 2017 et 2018 suivent ce tableau : l'anse grêle des néphrons corticaux est <b>uniquement dans l'ISOM</b>. Tout néphron, cortical ou non, possède une <b>macula densa</b> et est sensible à l'aldostérone.</p>
+
+<h4>5. Le glomérule</h4>
+<p>Le glomérule (180 à 200 µm) est le siège de la filtration du sang et de la formation de l'urine primaire. Il comprend :</p>
+<ul>
+<li>un <b>pôle vasculaire</b> : artérioles afférente et efférente, cellules mésangiales externes, macula densa ;</li>
+<li>un <b>peloton vasculaire</b> de boucles capillaires ;</li>
+<li>la <b>capsule de Bowman</b> : un <b>feuillet pariétal</b>, épithélium <b>monostratifié pavimenteux</b> sur une membrane basale, et un <b>feuillet viscéral</b> formé de <b>podocytes</b> ;</li>
+<li>les cellules mésangiales internes ;</li>
+<li>l'espace urinaire et le <b>pôle urinaire</b>, où le feuillet pariétal se prolonge par le <b>début du tube contourné proximal</b>. Le tube contourné proximal est donc la structure qui communique directement avec l'espace urinaire.</li>
+</ul>
+<p>L'<b>artériole afférente</b> a une média musculaire bien développée, <b>sans limitante élastique</b>. Elle contient les <b>cellules juxtaglomérulaires</b>, qui synthétisent la rénine. Le sympathique innerve sa média et ces cellules, et elle règle la pression dans le glomérule. L'<b>artériole efférente</b>, plus fine, a une média peu développée et très peu de cellules juxtaglomérulaires.</p>
+<p>Le <b>peloton vasculaire</b> naît de ramifications de l'artériole afférente : des boucles groupées par 3 ou 4 autour d'un axe de cellules mésangiales internes. Son <b>endothélium est fenestré</b>, avec des pores de <b>50 à 100 nm sans diaphragme</b>. Sa basale fusionne avec celle des podocytes pour former la membrane de filtration. La surface d'échange est de 0,4 mm² par glomérule, soit 0,8 m² pour les deux reins.</p>
+<p>Les <b>podocytes</b> sont spécialisés dans la filtration. Leur corps cellulaire (10 à 15 µm) fait saillie dans l'espace urinaire ; son cytoplasme contient des microtubules et des filaments intermédiaires (vimentine, desmine). Ils émettent <b>2 à 3 prolongements primaires</b> qui s'étendent sur les capillaires. Ces prolongements portent de nombreux <b>pédicelles</b> (prolongements secondaires), <b>perpendiculaires</b> à leur axe, riches en <b>actine</b>. Les pédicelles forment un manchon autour des capillaires et laissent entre eux un espace, la <b>fente de filtration</b>.</p>
+
+<h4>6. La barrière de filtration glomérulaire</h4>
+<p>La barrière de filtration est l'ensemble des structures à la jonction entre les capillaires et les pédicelles. Elle comprend trois éléments, de la lumière du capillaire vers l'espace urinaire :</p>
+<ol>
+<li>les <b>pores capillaires</b> (50 à 100 nm, sans diaphragme) ;</li>
+<li>la <b>membrane de filtration</b> (250 à 350 nm d'épaisseur), née de la fusion des basales de l'endothélium et des podocytes. Elle a trois couches :
+  <ul>
+  <li>la <b>lamina rara interna</b> (20 à 30 nm), peu dense, au contact de l'endothélium, avec les protéines chargées négativement du cell coat endothélial ;</li>
+  <li>la <b>lamina densa</b>, épaisse et dense, faite surtout de <b>collagène IV</b> en couches superposées qui forment des <b>mailles losangiques</b>. Chez l'humain, ce collagène est fait surtout des chaînes <b>α3, α4 et α5</b> ;</li>
+  <li>la <b>lamina rara externa</b>, peu dense, au contact des pédicelles, avec les glycoprotéines chargées négativement de leur cell coat ;</li>
+  </ul></li>
+<li>la <b>fente de filtration</b> (30 à 40 nm de large) et son <b>diaphragme</b>.</li>
+</ol>
+<p>La membrane basale contient de la <b>laminine</b> (la laminine 11 est propre à la basale glomérulaire), du <b>collagène IV</b> en treillis, de l'<b>entactine</b> (le lien entre laminine et collagène IV) et des <b>protéoglycanes</b> (perlecan, bamacan, agrine), qui lui donnent sa charge négative. La taille des mailles de la lamina densa et ces charges négatives trient les molécules. Le cours fait de la lamina densa l'élément majeur de la membrane de filtration ; d'où la réponse des tableaux : lamina densa du glomérule = <b>collagène de type IV</b>.</p>
+<p>Le <b>diaphragme de la fente de filtration</b> est l'élément central de la barrière. Il relie les pédicelles entre eux, ressemble à une zonula adherens (cadhérines) et contient des protéines propres : <b>Neph 1, 2, 3, néphrine, podocine, canal TRPC6, P-cadhérine</b>. Ses pores ont la taille de la molécule d'albumine (45 à 50 Å) et il joue le <b>rôle majeur dans la rétention des protéines</b> dans le sang. La mutation ou l'absence de l'une de ces protéines provoque une <b>protéinurie</b> (protéines dans les urines). La fente est aussi bordée de sialoglycoprotéines négatives (podocalyxine, podoendine).</p>
+<p><b>Pression de filtration.</b> La pression des capillaires glomérulaires (55 mm Hg) pousse le plasma vers l'espace urinaire. Deux pressions s'y opposent : la pression capsulaire de l'espace urinaire (15 mm Hg) et la pression oncotique des protéines du sang (30 mm Hg). La <b>pression nette de filtration</b> vaut donc <b>55 − 15 − 30 = 10 mm Hg</b>. Si la pression capsulaire monte à 25 mm Hg, par exemple derrière une obstruction, elle tombe à 0 et la filtration s'arrête.</p>
+<p>Le tri se fait sur la <b>taille et la charge</b> des molécules. Passent librement : l'eau, les acides aminés, l'urée, l'acide urique, le <b>glucose</b>, les vitamines, les polypeptides et les petites protéines. Ne passent pas : les protéines de plus de <b>65 000 Da</b> ou de plus de 40 Å, chargées négativement, comme l'<b>albumine (68 000 Da)</b> et les IgG (150 000 Da).</p>
+
+<h4>7. Cellules mésangiales internes</h4>
+<p>Les <b>cellules mésangiales internes</b> (le cours et les questions écrivent souvent « mésengiales ») sont des cellules conjonctives, <b>des péricytes à l'origine</b> : c'est la cellule du glomérule dont la structure est proche de celle du péricyte. Elles forment l'axe de soutien d'un bouquet d'anses capillaires et glissent des prolongements entre l'endothélium et la membrane de filtration. Leur cytoplasme contient de nombreux <b>lysosomes</b> et de la <b>pseudomyosine</b>. Leurs fonctions :</p>
+<ul>
+<li>soutien mécanique des capillaires ;</li>
+<li><b>phagocytose des éléments dégradés de la membrane de filtration</b>, dont les protéoglycanes, recyclés <b>tous les 7 jours</b>. C'est le sens de la réponse des tableaux : ce sont les cellules qui <b>nettoient la membrane de filtration</b> ;</li>
+<li>phagocytose de ce qui colmate la membrane : agrégats de plaquettes, complexes immuns ;</li>
+<li>synthèse de prostaglandines ;</li>
+<li>contrôle de la pression : leur pseudomyosine est stimulée par l'<b>angiotensine II</b>.</li>
+</ul>
+<p>Piège : ce ne sont pas elles, mais les mésangiales <b>externes</b>, qui sont reliées à l'artériole afférente par des jonctions GAP.</p>
+
+<h4>8. L'appareil juxtaglomérulaire et la rénine</h4>
+<p>L'<b>appareil juxtaglomérulaire</b>, au pôle vasculaire, comprend trois éléments.</p>
+<p>1) Les <b>cellules juxtaglomérulaires</b> sont des <b>cellules musculaires lisses transformées</b> (cellules myoépithélioïdes) de la média de l'<b>artériole afférente</b>, plus grandes et plus pauvres en myofibrilles que les cellules musculaires normales. Leur REG et leur Golgi produisent des grains riches en <b>rénine et prorénine</b> : ce sont des cellules endocrines, les cellules qui sécrètent la rénine. Elles ont des récepteurs à l'angiotensine II, à l'ADH, aux prostaglandines et aux catécholamines. Elles ont aussi des <b>barorécepteurs</b> qui mesurent la pression de l'artériole afférente, et elles sont sensibles au flux de Na<sup>+</sup> et Cl<sup>−</sup> au niveau de la macula densa.</p>
+<p>2) La <b>macula densa</b> est une portion transformée du <b>tube contourné distal</b>, au contact des cellules juxtaglomérulaires et mésangiales externes. Ses cellules sont plus étroites et plus hautes que les autres cellules distales, en <b>palissade</b> (noyaux serrés), et <b>dépourvues de labyrinthe basal</b>. Elles enregistrent les variations des concentrations ioniques, <b>contrôlent la sécrétion de rénine par paracrinie</b> et synthétisent des prostaglandines. Elle n'est ni dans le tube proximal, ni dans l'artériole afférente.</p>
+<p>3) Les <b>cellules mésangiales externes</b>, ou <b>cellules du lacis</b>, forment un amas de petites cellules entre les artérioles, la macula densa et le glomérule. Elles sont reliées entre elles et aux cellules musculaires de l'artériole afférente par des <b>jonctions GAP</b>, ce qui leur permettrait de régler le flux sanguin. Elles synthétiseraient l'<b>érythropoïétine (EPO)</b>, avec un point d'interrogation dans le cours, et des prostaglandines. Pour les annales et les tableaux, l'EPO vient des <b>cellules du lacis</b>.</p>
+<p><b>Le système rénine-angiotensine-aldostérone.</b> L'<b>angiotensinogène</b> est d'origine <b>hépatique</b>. La <b>rénine</b> est l'enzyme qui le convertit en <b>angiotensine I</b>, inactive. L'angiotensine-convertase des cellules endothéliales pulmonaires et rénales la transforme ensuite en <b>angiotensine II</b>, active. L'angiotensine II :</p>
+<ul>
+<li>est le <b>vasoconstricteur le plus puissant</b> ;</li>
+<li>stimule la libération d'<b>aldostérone</b> par la zone glomérulée de la corticosurrénale ;</li>
+<li>stimule la libération d'<b>ADH</b> par la neurohypophyse.</li>
+</ul>
+<p>Le volume et la pression sanguine augmentent alors.</p>
+<table>
+<tr><th>Stimulent la libération de rénine</th><th>L'inhibent</th></tr>
+<tr><td>Noradrénaline (sympathique)<br>Prostaglandines de la macula densa<br><b>Baisse de pression</b> dans l'artériole afférente<br><b>Baisse du Na<sup>+</sup></b> à la macula densa</td><td>Taux élevé d'<b>angiotensine II</b> (rétrocontrôle)<br>Concentration élevée d'<b>ADH</b><br>Augmentation de la réabsorption de Na<sup>+</sup> et Cl<sup>−</sup></td></tr>
+</table>
+
+<h4>9. Le tube proximal</h4>
+<p>Ses cellules sont reliées par des <b>desmosomes et des jonctions tight</b>. Il a trois segments :</p>
+<table>
+<tr><th>Segment</th><th>Localisation</th><th>Bordure en brosse</th><th>Labyrinthe basal</th></tr>
+<tr><td>S1</td><td>Cortex (tube contourné)</td><td>Haute</td><td><b>Très développé</b></td></tr>
+<tr><td>S2</td><td>Cortex (tube contourné)</td><td>Moyenne</td><td>Moyen</td></tr>
+<tr><td><b>S3</b></td><td><b>OSOM</b> (tube proximal droit)</td><td><b>Très haute</b></td><td><b>Peu développé</b></td></tr>
+</table>
+<p>La <b>bordure en brosse bien développée</b> est la marque du tube proximal : le tube distal et le tube collecteur n'en ont pas. Le tube proximal <b>réabsorbe</b> l'eau, les ions, le <b>glucose</b>, les acides aminés, les vitamines et les <b>protéines</b> (peptides, petites protéines). C'est là que sont réabsorbées la majorité des protéines qui ont franchi le filtre. Il sécrète des sels biliaires et de la créatinine, et il règle le pH urinaire. Le tableau le résume en « épithélium absorbant ».</p>
+<p><b>Glucose dans les urines (glycosurie).</b> Le glucose passe librement le filtre et doit être repris par le tube proximal. Une <b>nécrose des tubes proximaux</b> laisse donc passer du glucose dans l'urine, même avec une glycémie normale. Ni l'aldostérone, ni l'ADH, ni la rénine, ni le glomérule n'interviennent.</p>
+
+<h4>10. L'anse de Henlé et le tube distal</h4>
+<p>Les <b>branches grêles</b> de l'anse de Henlé, descendante et ascendante, sont bordées d'un <b>épithélium pavimenteux</b>. Elles n'ont <b>pas de jonctions serrées</b> et sont donc très perméables à l'eau et aux ions. Associées à des boucles capillaires parallèles, les <b>vasa recta</b>, avec qui se font des échanges à contre-courant, elles ont l'aspect de capillaires : c'est l'élément du néphron dont la structure ressemble à celle des capillaires. L'anse est très longue dans les néphrons juxtamédullaires.</p>
+<p>Le <b>tube distal droit</b>, ou <b>branche ascendante épaisse</b> de l'anse de Henlé, a des cellules cubiques à <b>labyrinthe basal développé</b>. Il est <b>imperméable à l'eau</b> (jonctions serrées, absence d'aquaporine) mais ses pompes réabsorbent activement le <b>Na<sup>+</sup> et le Cl<sup>−</sup></b>. Ce sel s'accumule dans l'interstitium de la médullaire, dont l'osmolarité atteint <b>1200 mosm</b> à la papille : c'est le gradient osmotique médullaire, qui permettra au collecteur de concentrer l'urine.</p>
+<p>Le <b>tube contourné distal</b> n'a <b>pas de bordure en brosse</b>, mais un <b>labyrinthe basal très développé</b>, avec de grandes mitochondries et des noyaux apicaux. Ses cellules cubiques à cylindriques portent des <b>récepteurs à l'aldostérone</b>. C'est le segment le plus sensible à cette hormone, minéralocorticoïde de la corticosurrénale contrôlé par l'angiotensine II. L'<b>aldostérone augmente</b> :</p>
+<ul>
+<li>l'absorption de Na<sup>+</sup> et Cl<sup>−</sup> (rétention de sodium par le tube distal), avec de l'eau ;</li>
+<li>la <b>sécrétion de H<sup>+</sup> et de K<sup>+</sup></b> : elle ne retient donc pas le potassium ;</li>
+<li>la concentration plasmatique de Na<sup>+</sup> et Cl<sup>−</sup> ;</li>
+<li>le volume plasmatique, donc la pression sanguine.</li>
+</ul>
+<p>Le tube contourné distal se poursuit par le <b>tube de transition</b>, dans le cortex, dont la structure est intermédiaire entre le distal et le collecteur.</p>
+
+<h4>11. Les tubes collecteurs</h4>
+<p>Le <b>tube collecteur cortical</b> a un épithélium cubique sans bordure en brosse, avec une lumière large et des limites cellulaires bien visibles. Il contient deux types de cellules :</p>
+<table>
+<tr><th>Cellules claires</th><th>Cellules sombres (intercalaires)</th></tr>
+<tr><td>Plus grandes, contiennent du glycogène, <b>pauvres en mitochondries</b>, <b>sans labyrinthe basal</b>, portent les <b>récepteurs à l'ADH</b></td><td><b>Riches en mitochondries</b>, avec un <b>labyrinthe basal</b>, sensibles à l'<b>aldostérone</b></td></tr>
+</table>
+<p>Le collecteur de la médullaire externe contient aussi les deux types. Les <b>tubes de Bellini</b>, collecteurs de la médullaire profonde, sont faits <b>presque exclusivement de cellules claires</b>. Ils n'ont donc <b>pas de labyrinthe basal</b> : c'est la réponse quand une annale demande quelle structure en est dépourvue parmi S1, S2, la branche épaisse et le tube distal. Leur épithélium est cubique à cylindrique, prismatique près de la papille (« monostratifié cylindrique » dans les tableaux).</p>
+<p>Le tube collecteur est le segment <b>sensible à l'ADH</b> (vasopressine), libérée par la neurohypophyse. L'ADH augmente sa perméabilité à l'eau, qui sort vers l'interstitium hypertonique : l'urine se concentre jusqu'à 1200 mosm. Avec trop peu d'ADH, l'eau n'est pas reprise et l'urine est <b>pâle et très diluée</b>. <b><i>Hors cours</i></b> : les tableaux et les définitions disent que l'ADH « active l'incorporation d'<b>aquaporines</b> dans les tubes de Bellini » et que les cellules de Bellini « produisent des <b>aquaporines-2</b> ». Le cours dit seulement que l'ADH rend le collecteur perméable à l'eau et que le tube distal droit est imperméable par absence d'aquaporine.</p>
+
+<h4>12. Vascularisation</h4>
+<p>Les reins reçoivent <b>un quart du débit cardiaque</b>. Le trajet artériel est le suivant :</p>
+<ol>
+<li>l'<b>artère rénale</b> ;</li>
+<li>les <b>artères interlobaires</b>, qui passent dans les <b>colonnes de Bertin</b> ;</li>
+<li>les <b>artères arciformes</b> (arquées), à la <b>jonction cortex-OSOM</b> ;</li>
+<li>les <b>artères radiales corticales</b>, qui donnent les <b>artérioles afférentes</b>. <b><i>Hors cours</i></b> : la banque appelle ce vaisseau « artère interlobulaire », un autre nom de l'artère radiale corticale du cours ; ne la confonds pas avec l'artère interlobaire ;</li>
+<li>les artérioles afférentes forment un réseau capillaire autour des tubes contournés proximaux et distaux (néphrons corticaux) ou se prolongent dans la médullaire par les <b>vasa recta</b> (néphrons juxtamédullaires).</li>
+</ol>
+<p>Le réseau veineux est parallèle aux artères : veines stellaires, veines corticales, <b>veines arciformes à la jonction cortex-OSOM</b> (zone juxtamédullaire), veines interlobaires, puis veine rénale, qui sort au hile.</p>
+
+<h4>13. Voies urinaires</h4>
+<p>Les <b>calices, le bassinet, les uretères et la vessie</b> ont un <b>épithélium de transition</b> (urothélium, épithélium de type urinaire), reconnaissable à ses <b>cellules en raquette</b>. Ces cellules superficielles ont des complexes jonctionnels, une membrane apicale crénelée au repos et de nombreuses vésicules discoïdes. Le chorion contient des fibres élastiques et du tissu lymphoïde diffus. La musculeuse est lisse : dans l'<b>uretère</b>, une couche longitudinale interne et une couche circulaire externe, plus une <b>troisième couche longitudinale externe dans l'uretère terminal</b> ; dans la <b>vessie</b>, trois couches mal définies.</p>
+<table>
+<tr><th>Urètre masculin</th><th>Épithélium et particularités</th></tr>
+<tr><td>Pré-prostatique (intramural)</td><td>Au col vésical, entouré du sphincter vésical lisse</td></tr>
+<tr><td><b>Prostatique</b> (3-4 cm)</td><td><b>Épithélium de transition</b> ; reçoit les canaux de la prostate et les <b>canaux déférents</b></td></tr>
+<tr><td><b>Membraneux</b> (1 cm)</td><td><b>Pseudostratifié cylindrique</b> ; reçoit les <b>glandes bulbo-urétrales (de Cowper)</b> ; entouré du <b>sphincter externe strié</b></td></tr>
+<tr><td><b>Pénien</b> (5-15 cm)</td><td><b>Pseudostratifié cubique</b>, puis <b>pluristratifié pavimenteux non kératinisé</b> au bout ; glandes muqueuses intraépithéliales et <b>glandes de Littré</b></td></tr>
+</table>
+<p>L'<b>urètre féminin</b> est très court (1 à 5 cm). Il est d'abord pseudostratifié cylindrique, puis pluristratifié pavimenteux non kératinisé, avec un sphincter strié.</p>
+
+<h4>14. Autres détails du cours</h4>
+<p class="fiche-intro">Aucune question de l'app ne porte sur ces détails, mais ils sont dans le cours : lis-les une fois pour ne pas être surprise à l'examen.</p>
+<p><b>Reins et eau de mer.</b> Un homme qui boit de l'eau de mer doit excréter 1,35 l d'eau par litre bu pour éliminer le sel : il perd 350 ml d'eau douce. Les cétacés, aux reins plurilobés multiples, n'excrètent que 0,65 l et gagnent 350 ml.</p>
+<p><b>Pouvoir de concentration.</b> L'urine atteint au maximum 1230 mosm/l chez l'homme (400 mmol/l de Cl<sup>−</sup>), 2900 mosm/l chez le rat et 6340 mosm/l chez la gerboise. Plus la proportion de néphrons juxtamédullaires est grande, plus la papille est longue et l'urine concentrée.</p>
+<p><b>Membrane de filtration.</b> Les fibres de collagène IV de la lamina densa mesurent 32 Å d'épaisseur et 400 Å de longueur. On décrit 12 laminines (hétérotrimères α, β, γ en forme de croix). Les sialoglycoprotéines de la fente forment un feutrage aux mailles de 50 à 70 Å. Chaque segment du néphron a une membrane basale de composition particulière.</p>
+<p><b>Aldostérone et ADH.</b> L'aldostérone fait réabsorber l'eau au tube contourné distal, l'ADH au tube collecteur. La macula densa enregistre, selon le cours, les variations ioniques « dans l'artériole efférente ».</p>
+<p><b>Vasa recta et interstitium.</b> Chez les néphrons corticaux, l'irrigation est surtout développée autour des tubes contournés ; chez les juxtamédullaires, autour des anses grêles (vasa recta). L'interstitium est très ténu dans le cortex (quelques fibroblastes, fibres de réticuline). Il est plus abondant dans la médullaire, où les cellules interstitielles (« octopus cells ») synthétisent des prostaglandines.</p>` }
 ] });
