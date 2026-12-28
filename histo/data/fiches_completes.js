@@ -1145,5 +1145,305 @@ HISTO.register({ fiches: [
 <p><b>Glandes et pénis au microscope.</b> Les glandes prostatiques sont entourées d'un réseau lâche de muscle lisse, et une sympexion se colore en vert dans leur lumière. La glande de Cowper montre des lobules, des canaux intralobulaires et interlobulaires et des acini muqueux. Dans le corps caverneux, la cloison pectiniforme se colore en orange et les sinusoïdes veineux forment le tissu érectile.</p>
 <p><b>Épididyme.</b> La hauteur des cellules diminue de la tête vers la queue. En coupe, les points foncés de la lumière sont les noyaux des spermatozoïdes.</p>
 `
+  },
+  // ================================================================ 10. Appareil génital féminin
+  { ch: 'femelle', complete: true, title: 'Fiche complète · Appareil génital féminin', src: 'Cours 10, p. 1-63 ; questions de la banque, des annales et des tableaux du chapitre',
+    html: `
+<p class="fiche-intro">Lis cette fiche d'un bout à l'autre (40 à 45 minutes : c'est le plus long cours de l'année), puis fais les QCM, les tableaux et les définitions du chapitre 10 : tout ce qu'ils demandent est expliqué ici. Tout vient du cours, sauf les passages marqués « <b><i>Hors cours</i></b> » : ils donnent la réponse attendue par une question de la banque ou d'une annale que le cours ne traite pas.</p>
+<p class="fiche-exam"><b>À l'examen</b> : les annales de 2017 et 2018 reviennent chaque année sur les mêmes points. À quel stade de la méiose est l'ovocyte dans chaque follicule (diplotène jusqu'au pic de LH, métaphase II à l'ovulation, fin de la méiose seulement à la fécondation) ? Que font ou ne font pas les cellules folliculaires, les cellules de la thèque interne, les cellules lutéiniques et paralutéiniques (qui a l'aromatase, qui fait la progestérone) ? Que sait-on des follicules quaternaires immatures et des cellules déciduales ? De quel type sont les glandes utérines (tubuleuses <b>droites</b>) et que devient la glaire du col au cours du cycle ? Retiens surtout le tableau de la section 9 (le cycle jour par jour) et celui de la section 13 (l'endomètre jour par jour).</p>
+
+<h4>1. Organisation de l'appareil génital féminin</h4>
+<p>Le tractus génital féminin comprend :</p>
+<ul>
+<li>les <b>ovaires</b>, où se déroulent l'<b>ovogenèse</b> et la sécrétion des <b>stéroïdes</b> ;</li>
+<li>les <b>trompes</b> (oviductes), qui transportent l'ovocyte et sont le <b>site de la fécondation</b>. Elles ont quatre zones : le <b>pavillon</b>, l'<b>ampoule</b> (zone ampullaire), l'<b>isthme</b> et la <b>partie intramurale</b> ;</li>
+<li>l'<b>utérus</b>, site du développement de l'embryon, et son <b>col</b> (cervix) ;</li>
+<li>le <b>vagin</b>.</li>
+</ul>
+<p>Le cours ajoute les glandes de Bartholin (à l'entrée du vagin) et les glandes mammaires (section 16).</p>
+
+<h4>2. L'ovogenèse en trois phases</h4>
+<p>Comme la spermatogenèse, l'ovogenèse passe par trois phases, mais leur calendrier est très différent.</p>
+<p><b>1. La phase de multiplication</b> est très précoce et limitée dans le temps : elle se déroule entièrement pendant la vie embryonnaire, <b>entre le 1er et le 5e mois de gestation</b>. Au <b>5e mois</b>, le stock de cellules souches de la lignée germinale (les <b>ovogonies</b>) est définitivement formé : toutes les ovogonies entrent alors en prophase de la méiose et deviennent des <b>ovocytes I</b>. Après ce moment, il ne se forme plus aucune nouvelle cellule germinale.</p>
+<p><b>2. La phase d'accroissement</b> concerne les ovocytes I et dure très longtemps : elle débute au 5e mois de gestation et dure au minimum une dizaine d'années (premières ovulations à la puberté) et au maximum 45 à 50 ans (dernières ovulations avant la ménopause). Les ovocytes I franchissent rapidement les premières étapes de la prophase I puis restent <b>bloqués au stade diplotène</b>. À ce stade, l'ADN se décondense et la cellule synthétise des <b>ARNm</b>, stockés dans son cytoplasme : ils serviront à fabriquer les protéines des premiers stades du développement embryonnaire.</p>
+<p>Pendant cette phase, l'ovocyte grandit en accumulant des réserves (le vitellus), mais chez les mammifères placentaires cette croissance est limitée : en fin d'accroissement, l'ovocyte I atteint <b>120 à 150 µm</b>, à peine 10 fois la taille de l'ovogonie de départ. Son cytoplasme contient <b>moins de 5 %</b> de réserves : ces ovocytes très pauvres en vitellus sont dits <b>alécithiques</b>, car c'est le sang maternel qui nourrit l'embryon par le placenta. À l'inverse, chez les oiseaux et les reptiles, l'embryon se développe à partir des réserves de l'œuf : le vitellus (le jaune d'œuf) dépasse 95 % du volume de l'ovocyte, qui est dit <b>polylécithique</b> (un ovocyte d'autruche dépasse 10 cm).</p>
+<p><b>3. La phase de maturation</b> correspond aux deux divisions de la méiose, dont la <b>cytodiérèse est inégale</b> : à chaque division, une seule cellule hérite de <b>99 % du cytoplasme</b> et des réserves, l'autre (le globule polaire) n'en reçoit qu'une infime partie qui ne lui permet pas de survivre longtemps :</p>
+<ul>
+<li>la <b>1re division (réductionnelle)</b> transforme l'ovocyte I en un <b>ovocyte II</b> et un <b>1er globule polaire</b> ;</li>
+<li>la <b>2e division (équationnelle)</b> transforme l'ovocyte II en un <b>ovule</b> et un <b>2e globule polaire</b>.</li>
+</ul>
+<p>Contrairement à la spermatogenèse, il n'y a <b>pas de phase finale de cytodifférenciation</b> (rien d'équivalent à la spermiogenèse).</p>
+<p>Point capital pour l'examen : ces deux divisions ne se font pas d'un seul tenant. La première division a lieu dans le follicule de De Graaf, après le pic de LH ; l'ovocyte II qui en résulte se <b>bloque en métaphase II</b> et c'est sous cette forme qu'il est expulsé à l'ovulation. La 2e division n'est achevée <b>qu'en cas de fécondation</b> : c'est donc à la fécondation qu'apparaît le 2e globule polaire, et l'ovule n'existe qu'à ce moment. Sans fécondation, l'ovocyte II est éliminé avec <b>23 chromosomes à 2 chromatides</b> (46 chromatides) : il a fait la division réductionnelle, pas l'équationnelle. Le tout premier ovocyte II apparaît au premier cycle, à la <b>puberté</b>.</p>
+
+<h4>3. Structure de l'ovaire</h4>
+<p>Les ovaires sont des organes pairs situés dans la cavité pelvienne, à l'arrière du ligament large (3-5 × 2-4 × 1-2 cm). Ils sont surmontés par les pavillons des trompes et maintenus par divers ligaments. De la surface vers la profondeur :</p>
+<ul>
+<li>l'<b>épithélium germinatif</b> (ou épithélium germinal) : un épithélium <b>cubique simple</b> raccordé à l'épithélium péritonéal, qui entoure et limite l'ovaire. Malgré son nom, il ne produit pas les cellules germinales ;</li>
+<li>l'<b>albuginée</b> : une couche peu vascularisée de conjonctif dense non orienté, qui donne sa couleur blanche à la surface de l'ovaire ;</li>
+<li>la <b>zone corticale</b>, qui contient les <b>follicules</b> à divers stades, des <b>follicules atrétiques</b>, des <b>corps blancs</b> et un <b>corps jaune</b>, présent uniquement dans la deuxième partie du cycle (de la puberté à la ménopause) ou au début de la grossesse ;</li>
+<li>la <b>zone médullaire</b>, qui contient le stroma riche en vaisseaux sanguins et lymphatiques, quelques follicules atrétiques et corps blancs, et le <b>rete ovarii</b> : des structures tubulaires irrégulières (épithélium cubique simple), vestiges embryonnaires du <b>canal de Wolff</b>.</li>
+</ul>
+<p><b>Le stroma ovarien</b> est un conjonctif lâche riche en vaisseaux, caractérisé par de nombreux <b>fibroblastes disposés en structures spiralées</b> entre les follicules. Ces cellules soutiennent mécaniquement les follicules et participent à la synthèse de stéroïdes et à l'ovulation. Elles peuvent synthétiser des collagènes I et III, synthétiser des stéroïdes et des lipides (lutéinisation du stroma) et se transformer en <b>myofibroblastes</b> contractiles. Pendant la croissance des follicules, elles forment les deux thèques : la <b>thèque interne</b>, lieu de synthèse de stéroïdes, et la <b>thèque externe</b>, qui forme la matrice conjonctive et assure l'activité contractile du follicule.</p>
+
+<h4>4. L'ovocyte I et la zone pellucide</h4>
+<p>Les ovocytes I sont de grandes cellules à <b>noyau clair</b>, bloquées au <b>stade diplotène</b> de la prophase I. Ils restent dans ce stade dans <b>tous les follicules</b>, du primordial au quaternaire immature, et leur taille augmente au cours de l'évolution folliculaire (synthèse d'ARN et de protéines) : environ 40 µm dans le follicule primordial, <b>125 µm</b> dans le follicule quaternaire.</p>
+<p>L'ovocyte I présente :</p>
+<ul>
+<li>des <b>vésicules corticales</b> d'origine golgienne, sous la membrane ;</li>
+<li>une <b>zone pellucide</b> (ou membrane pellucide), au contact des cellules folliculaires : elle est faite de glycoprotéines <b>ZP1, ZP2 et ZP3</b>, qui jouent un rôle dans la <b>reconnaissance des spermatozoïdes</b>. C'est la structure où se localisent les protéines ZP3 ;</li>
+<li>des <b>digitations membranaires</b> (courtes microvillosités) qui s'enfoncent dans la zone pellucide.</li>
+</ul>
+<p>Les échanges entre l'ovocyte et les cellules folliculaires se font au travers de la zone pellucide. Attention, le cours n'est pas cohérent sur le moment où elle apparaît : il la décrit dès le follicule primordial (p. 7 et 9), mais la légende de l'image du follicule primordial au microscope électronique précise « <b>absence à ce stade de zone pellucide</b> » (p. 8). L'annale d'août 2018 suit cette légende : « présentent une zone pellucide » y est faux pour les follicules primordiaux.</p>
+
+<h4>5. Les cellules folliculaires (cellules de la granulosa)</h4>
+<p>Les cellules folliculaires, aussi appelées <b>cellules granuleuses</b> ou cellules de la granulosa, entourent l'ovocyte. Elles sont <b>pavimenteuses</b> dans le follicule primordial puis <b>cubiques</b> (20 µm) à partir du follicule primaire. Ce sont des cellules très actives, riches en organites (mitochondries à crêtes tubulaires, Golgi, inclusions lipidiques de cholestérol). Elles sont :</p>
+<ul>
+<li>reliées entre elles par des <b>jonctions GAP</b> ;</li>
+<li>reliées à l'ovocyte par des <b>prolongements qui traversent la zone pellucide</b> et s'y ancrent par des jonctions GAP et des desmosomes ;</li>
+<li>le siège d'une grande <b>activité mitotique</b> sous contrôle hormonal (<b>FSH</b>, EGF) ; elles portent des <b>récepteurs à la FSH</b> ;</li>
+<li>séparées du stroma par une membrane basale, la <b>membrane de Slavjanski</b> (orthographiée aussi Slavianski).</li>
+</ul>
+<p>Leurs fonctions :</p>
+<ul>
+<li>un <b>rôle trophique</b> vis-à-vis de l'ovocyte, par la zone pellucide ;</li>
+<li>la formation du <b>liquide folliculaire</b> (<b>liquor folliculi</b> : acide hyaluronique et prostaglandines) ;</li>
+<li>la synthèse d'<b>œstrogènes</b> (principalement le <b>17β-œstradiol</b>), grâce à leur <b>aromatase</b> et sous le contrôle de la FSH, ainsi que d'<b>inhibine</b> et de <b>prostaglandines</b> ;</li>
+<li>la synthèse de l'<b>OMI</b> (Oocyte Maturation Inhibitor), un facteur qui <b>inhibe la maturation de l'ovocyte</b> et le maintient bloqué ;</li>
+<li>la synthèse d'<b>AMH</b> (hormone anti-müllérienne, section 7).</li>
+</ul>
+<p>Les cellules folliculaires forment aussi la <b>corona radiata</b> (la couronne de cellules autour de l'ovocyte) et le cumulus oophorus. Retiens bien ce qu'elles <b>ne font pas</b> avant l'ovulation : elles ne produisent <b>pas de progestérone</b>. Elles n'en fabriqueront qu'après l'ovulation, une fois transformées en cellules lutéiniques (section 10).</p>
+
+<h4>6. Les stades folliculaires, du primordial au follicule de De Graaf</h4>
+<p>Un follicule est l'ovocyte entouré de ses cellules folliculaires. Il passe par une série de stades, que les QCM et le tableau « Structure où… » demandent de reconnaître :</p>
+<table>
+<tr><th>Stade</th><th>Cellules folliculaires</th><th>Ce qui apparaît</th><th>Taille</th></tr>
+<tr><td><b>Primordial</b></td><td>Une seule assise de cellules <b>pavimenteuses</b></td><td>Formé à partir du 5e mois de gestation, dans le cortex superficiel sous l'albuginée</td><td>Environ 40-50 µm</td></tr>
+<tr><td><b>Primaire</b></td><td>Une assise de cellules <b>cubiques</b>, plus nombreuses : la corona radiata</td><td>Les cellules folliculaires synthétisent des œstrogènes (17β-œstradiol)</td><td></td></tr>
+<tr><td><b>Secondaire</b></td><td><b>2 ou 3 assises</b></td><td>La membrane de Slavjanski, la <b>thèque interne</b> et la <b>thèque externe</b></td><td></td></tr>
+<tr><td><b>Tertiaire</b></td><td>Nombreuses couches</td><td>Des <b>cavités antrales</b> (antra) remplies de liquor folliculi, <b>encore séparées</b></td><td></td></tr>
+<tr><td><b>Quaternaire immature</b></td><td>Rejetées en périphérie de l'antrum</td><td>Un <b>antrum unique</b> et le <b>cumulus oophorus</b></td><td><b>2 à 7 mm</b> (2 à 4 mm en moyenne)</td></tr>
+<tr><td><b>De Graaf</b> (mûr, préovulatoire)</td><td>Comme le quaternaire</td><td>La <b>reprise de la méiose</b> après le pic de LH</td><td><b>1,5 à 2 cm</b></td></tr>
+</table>
+<p><b>Le follicule primordial.</b> À partir du 5e mois de gestation, chaque ovocyte I s'entoure d'une première assise de cellules folliculaires pavimenteuses, séparée du stroma par une basale. L'ovocyte y est bloqué en diplotène.</p>
+<p><b>Le follicule primaire</b> (de la naissance à la puberté, certains follicules primordiaux évoluent à ce stade) a la même structure que le primordial, si ce n'est que ses cellules folliculaires sont plus nombreuses et <b>cubiques</b> : elles forment une couronne autour de l'ovocyte I, la <b>corona radiata</b>. Elles synthétisent déjà des œstrogènes.</p>
+<p>À partir de la puberté commence la phase de croissance folliculaire, jusqu'au follicule mûr de De Graaf.</p>
+<p><b>Le follicule secondaire</b> est plus gros, avec <b>2 ou 3 assises</b> de cellules folliculaires. Autour d'elles, la <b>membrane de Slavjanski</b> (une membrane basale), puis deux couches issues des fibroblastes du stroma :</p>
+<ul>
+<li>la <b>thèque interne</b>, riche en cellules et en capillaires. Ses cellules ont les caractères des cellules productrices de stéroïdes (inclusions lipidiques de cholestérol) et participent à la synthèse des œstrogènes, mais <b>elles n'ont pas d'aromatase</b> : elles produisent de l'<b>androstènedione</b>, qu'elles transfèrent aux cellules folliculaires, qui la convertissent en <b>17β-œstradiol</b> grâce à leur aromatase ;</li>
+<li>la <b>thèque externe</b>, fibreuse, pauvre en cellules et riche en fibres de collagène, sans fonction particulière selon le cours (et contractile selon la page sur le stroma).</li>
+</ul>
+<p>Le piège classique : la membrane de Slavjanski sépare les <b>cellules folliculaires (granulosa) de la thèque interne</b>, et non la thèque interne de la thèque externe.</p>
+<p><b>Le follicule tertiaire</b> a de nombreuses couches de cellules folliculaires, qui sécrètent la liquor folliculi. Ce liquide s'accumule dans des cavités, les <b>antra</b>, encore <b>séparées</b> les unes des autres. Les thèques se sont épaissies.</p>
+<p><b>Le follicule quaternaire immature</b> (2 à 7 mm, 2 à 4 mm en moyenne) se distingue du tertiaire par la fusion des cavités en un <b>antrum unique</b> rempli de liquor folliculi. Les cellules folliculaires sont rejetées en périphérie ; l'ovocyte I, toujours <b>bloqué en diplotène</b> et entouré de la zone pellucide et de la corona radiata, fait saillie dans l'antrum. La corona radiata est reliée aux cellules folliculaires périphériques par un court pédoncule, le <b>cumulus oophorus</b>. Les thèques se sont encore épaissies. Ces follicules croissent sous l'action de la <b>FSH</b> (et non de la LH).</p>
+<p><b>Le follicule mûr de De Graaf</b>, ou follicule préovulatoire, atteint <b>1,5 à 2 cm</b> : il forme une protubérance importante à la surface de l'ovaire, dont il occupe environ le tiers du volume, et il est visible à l'échographie. Sa structure est quasi identique à celle du quaternaire immature (antrum, cumulus oophorus, corona radiata). La différence fondamentale concerne l'ovocyte : sous l'effet du <b>pic de LH</b> du 14e jour, l'ovocyte I reprend brusquement la méiose et va jusqu'à la <b>métaphase II</b>, où il se bloque à nouveau.</p>
+<p>Les chiffres du cours sur les quaternaires immatures ne concordent pas tout à fait : il en compte <b>4 à 5</b> par ovaire en début de cycle (p. 21) puis dit que <b>3 à 4</b>, d'un diamètre de <b>2 mm</b> au plus, sont recrutés dans un ovaire au début de la phase folliculaire (p. 23). Les annales de 2017 et 2018 retiennent « <b>3 à 4 par ovaire</b> en début de cycle » et « diamètre <b>inférieur à 2 mm</b> » comme vrais.</p>
+
+<h4>7. Le stock folliculaire, le recrutement et l'AMH</h4>
+<p><b>Le stock de follicules primordiaux</b> diminue sans cesse :</p>
+<ul>
+<li><b>6 à 7 millions</b> chez l'embryon de 6 mois ;</li>
+<li><b>700 000 à 2 millions</b> à la naissance ;</li>
+<li><b>40 000</b> à la puberté ;</li>
+<li>seuls <b>400</b> follicules primordiaux subiront l'évolution complète jusqu'à l'ovulation pendant la période de fécondité : c'est le nombre d'ovocytes libérés par les ovulations au cours de la vie. Tous les autres dégénèrent par atrésie.</li>
+</ul>
+<p><b>Le recrutement.</b> Chaque jour, des follicules primaires sont recrutés pour évoluer vers le stade secondaire : environ <b>15 par jour</b> entre 15 et 25 ans (la tranche d'âge la plus fertile), un nombre qui tombe à <b>1 par jour</b> après 40 ans. Les follicules primordiaux qui formeront les quaternaires entrent en croissance environ trois mois plus tôt : il s'écoule <b>71 à 85 jours</b> entre le stade secondaire et le stade quaternaire immature, la formation de la cavité antrale démarre <b>65 jours</b> avant l'ovulation et la croissance dure en tout environ <b>120 jours</b>. Le recrutement de quelques follicules antraux se fait à la fin de la phase lutéale précédente ; la sélection et la maturation, au début de la phase folliculaire.</p>
+<p><b>L'AMH</b> (hormone anti-müllérienne) fait partie de la <b>superfamille du TGF-β</b>. Elle est indispensable à la différenciation sexuelle mâle chez l'embryon (chapitre 9). Elle n'est pas produite chez le fœtus féminin, ce qui permet au canal de Müller de devenir l'oviducte, l'utérus et le vagin. Chez la femme, elle est produite par les <b>cellules folliculaires</b>. Sa production <b>culmine à la puberté</b> puis décroît progressivement jusqu'à être quasi nulle à la ménopause. Elle a deux effets :</p>
+<ul>
+<li>elle <b>inhibe le recrutement des follicules primordiaux</b>, ce qui évite que trop d'entre eux n'évoluent et maintient une réserve ;</li>
+<li>elle diminue la sensibilité à la FSH des follicules quaternaires trop petits (1 à 2 mm) lors du recrutement.</li>
+</ul>
+<p>Son taux plasmatique sert de <b>marqueur de la réserve ovarienne</b>.</p>
+
+<h4>8. L'atrésie folliculaire</h4>
+<p>Au cours de la croissance, un très grand nombre de follicules dégénèrent : c'est l'<b>atrésie folliculaire</b>. Elle peut survenir à <b>n'importe quel stade</b>, y compris celui de follicule primordial. Elle est si massive que seul un petit nombre de follicules atteignent le stade quaternaire immature, et elle épuise le stock de follicules jeunes, qui arrive à épuisement complet à la <b>ménopause</b> (en moyenne entre 45 et 50 ans). Au microscope, on voit des follicules en début d'atrésie et des traces cicatricielles de follicules atrétiques.</p>
+
+<h4>9. Le cycle menstruel jour par jour</h4>
+<p>Le cycle dure 28 jours et commence au <b>1er jour des règles</b>. L'ovogenèse est contrôlée par deux hormones hypophysaires, la <b>FSH</b> et la <b>LH</b>, et deux stéroïdes ovariens, le <b>17β-œstradiol</b> et la <b>progestérone</b>.</p>
+<table>
+<tr><th>Jours</th><th>Hormones</th><th>Ce qui se passe dans l'ovaire</th></tr>
+<tr><td><b>1 à 8</b></td><td>La <b>FSH</b> augmente</td><td>Développement de <b>3 à 4 follicules quaternaires</b>, multiplication des cellules folliculaires et de la thèque interne, synthèse de 17β-œstradiol</td></tr>
+<tr><td><b>8 à 12</b></td><td>Le <b>17β-œstradiol</b> augmente jusqu'à un <b>pic</b></td><td>Le pic d'œstradiol déclenche la libération de la LH ; il provoque aussi la sécrétion du mucus cervical et des contractions utérines</td></tr>
+<tr><td><b>13-14</b></td><td><b>Pic de LH</b> (et de FSH), <b>24 heures après</b> le pic d'œstradiol</td><td>Reprise de la méiose de l'ovocyte du follicule de De Graaf, synthèse accrue de liquor folliculi et hausse de pression dans le follicule</td></tr>
+<tr><td><b>15-16</b></td><td></td><td><b>Ovulation, 37 à 38 heures après le pic de LH</b>, puis formation immédiate du corps jaune</td></tr>
+<tr><td><b>17 à 26</b></td><td>La <b>progestérone</b> du corps jaune domine ; FSH et LH très basses</td><td>Le corps jaune se maintient ; pas de croissance folliculaire ni d'ovulation</td></tr>
+<tr><td><b>26 à 28</b></td><td>Chute de la progestérone</td><td>Sans fécondation, le corps jaune dégénère en corps blanc ; les règles commencent</td></tr>
+</table>
+<p><b>1. La phase folliculaire</b> va du 1er au 14e jour (14 à 16 jours en moyenne, avec une grande variabilité individuelle). En début de phase, 3 à 4 follicules quaternaires immatures sont recrutés dans un ovaire et croissent très vite. Tous dégénèrent par atrésie, sauf <b>un seul</b> qui devient le follicule de De Graaf. Dans <b>1 %</b> des cas, deux follicules atteignent ce stade : la double ovulation peut donner des <b>jumeaux dizygotes</b> (faux jumeaux, deux ovules fécondés par deux spermatozoïdes différents). Plus de deux follicules mûrs (0,01 % des cas) donnent une ovulation multiple (triplés, quadruplés…), que certains traitements hormonaux de la stérilité favorisent.</p>
+<p><b>2. La phase ovulatoire</b> (14e-16e jour). Le pic de LH du 14e jour fait reprendre la méiose à l'ovocyte du follicule de De Graaf, selon un horaire précis :</p>
+<ul>
+<li><b>15 heures</b> après le pic de LH, l'ovocyte I termine la prophase I (diacinèse) : son enveloppe nucléaire, appelée ici <b>vésicule germinale</b>, se rompt et les tétrades s'alignent progressivement ;</li>
+<li><b>20 heures</b> après le pic, toutes les tétrades sont alignées sur la plaque équatoriale (<b>métaphase I</b>), immédiatement suivie de la <b>1re division méiotique</b> (anaphase I, télophase I) : l'ovocyte II garde 99 % du cytoplasme, le 1er globule polaire dégénère rapidement ;</li>
+<li><b>35 heures</b> après le pic, l'ovocyte II a fait la prophase II et atteint la <b>métaphase II</b>, où la méiose s'arrête jusqu'à la fécondation ;</li>
+<li><b>37 à 38 heures</b> après le pic, c'est l'<b>ovulation</b> (15e-16e jour).</li>
+</ul>
+<p>Avant l'ovulation, la zone pellucide se modifie pour fixer les spermatozoïdes et les <b>granules corticaux</b> se placent dans l'espace périvitellin : ils participeront à la <b>réaction corticale</b> qui empêchera la polyspermie. L'ovulation est précédée par une <b>augmentation de la pression intrafolliculaire</b>, l'action de <b>prostaglandines</b> qui activent les lysosomes de l'épithélium (qui desquame), la <b>dissociation des cellules du cumulus</b>, qui libère l'ovocyte II dans l'antrum, et des <b>contractions de l'ovaire</b>. L'ovulation libère dans la trompe un <b>ovocyte II bloqué en métaphase II</b>, entouré de la <b>zone pellucide</b> et de la <b>corona radiata</b>. Elle s'accompagne d'une augmentation de la température.</p>
+<p><b>3. La phase lutéinique</b> (15e-28e jour) : le corps jaune se forme (section 10) et sécrète la progestérone. Celle-ci agit surtout sur l'<b>endomètre</b>, qu'elle prépare à la <b>nidation</b> (l'implantation du blastocyste) : épaississement de la paroi, développement et sécrétion des glandes utérines, hypervascularisation. Elle exerce un <b>rétrocontrôle négatif</b> sur la FSH et la LH, dont les taux restent très bas pendant toute la phase lutéinique, ce qui empêche la croissance folliculaire et l'ovulation. Elle agit enfin sur le métabolisme de tout l'organisme et élève la <b>température</b> : <b>36,5-36,8 °C</b> en phase folliculaire, <b>37,2-37,4 °C</b> en phase lutéinique.</p>
+<p><b>Du 26e au 28e jour, sans fécondation</b>, le corps jaune dégénère en corps blanc. La progestérone chute et revient à sa valeur de base au 28e jour, ce qui entraîne :</p>
+<ul>
+<li>la <b>desquamation</b> de la partie superficielle de l'endomètre : les pertes de sang des jours 1 à 4 sont les <b>règles</b> (menstruations) ;</li>
+<li>la chute de la température sous 37 °C dès le 28e jour ;</li>
+<li>la levée de l'inhibition de la FSH et de la LH : la FSH remonte dès le 1er jour du cycle suivant, qui commence une nouvelle croissance folliculaire. La FSH agit donc surtout dans la première partie du cycle, qui correspond à la phase proliférative de l'endomètre.</li>
+</ul>
+
+<h4>10. Le corps jaune et le corps blanc</h4>
+<p>Après l'ovulation, le sang pénètre dans le follicule. La <b>membrane de Slavjanski se fragmente</b>, ce qui laisse entrer les cellules de la thèque interne et des capillaires, qui forment un réseau très dense. Le follicule devient le <b>corps jaune</b>, qui sécrète la <b>progestérone</b> et des <b>œstrogènes</b> ; cette synthèse est initiée par le pic de LH et de FSH. Il comprend deux types de cellules, à bien distinguer :</p>
+<table>
+<tr><th></th><th>Cellules lutéiniques</th><th>Cellules paralutéiniques (lutéiniques thécales)</th></tr>
+<tr><td>Origine</td><td>Les <b>cellules folliculaires</b> (granulosa), qui s'hypertrophient sous l'action de la LH</td><td>Les cellules de la <b>thèque interne</b>, qui s'hypertrophient sous l'action de la LH et accumulent des lipides</td></tr>
+<tr><td>Aspect</td><td><b>Grandes</b> (15-20 µm), noyau <b>euchromatique sphérique</b></td><td><b>Fusiformes</b>, noyau <b>hétérochromatique allongé</b>, en cordons entre les cellules lutéiniques</td></tr>
+<tr><td>Organites</td><td colspan="2">Ceux des cellules à stéroïdes : nombreuses inclusions lipidiques (cholestérol), <b>mitochondries à crêtes tubulaires</b>, REL développé</td></tr>
+<tr><td>Récepteurs</td><td>À la <b>FSH</b> et à la <b>LH</b></td><td>À la <b>LH</b></td></tr>
+<tr><td>Produits</td><td><b>Progestérone</b> et <b>œstrogènes</b> (17β-œstradiol), grâce à l'<b>aromatase</b></td><td><b>Progestérone</b> et <b>androstènedione</b>, transférée aux cellules lutéiniques qui la convertissent en œstradiol</td></tr>
+</table>
+<p>On retrouve dans le corps jaune la même collaboration que dans le follicule : la cellule issue de la thèque fournit l'androstènedione, la cellule issue de la granulosa possède l'aromatase. Ni les unes ni les autres ne synthétisent la LH (hormone hypophysaire) ni la liquor folliculi (produite par les cellules folliculaires avant l'ovulation).</p>
+<p>Sans fécondation, le corps jaune se maintient du 16e au 26e jour, puis il régresse : c'est la <b>lutéolyse</b>, une <b>apoptose massive et rapide</b> des cellules lutéiniques et paralutéiniques, due à la conjonction de trois phénomènes :</p>
+<ol>
+<li>une réduction de la circulation sanguine dans le corps jaune, qui provoque une <b>ischémie</b> ;</li>
+<li>l'arrivée de <b>lymphocytes T</b> qui produisent de l'<b>interféron γ</b> ; celui-ci agit sur l'endothélium et attire les macrophages ;</li>
+<li>les <b>macrophages</b>, arrivés en grand nombre, produisent du <b>TNFα</b>, qui déclenche la cascade apoptotique.</li>
+</ol>
+<p>Les débris sont phagocytés par les macrophages et remplacés par un tissu fibreux cicatriciel, <b>non irrigué et très peu cellularisé</b> (quelques fibroblastes) : le <b>corps blanc</b>. L'arrêt de la sécrétion de progestérone correspond au début des règles. <b><i>Hors cours</i></b> : la banque donne comme facteur de la dégénérescence du corps jaune l'<b>inhibition de la production de LH</b>. Le cours explique seulement que la progestérone freine la sécrétion de LH pendant la phase lutéinique et que, en cas de grossesse, c'est l'HCG qui maintient le corps jaune.</p>
+
+<h4>11. La grossesse : les hormones placentaires</h4>
+<p>En cas de fécondation, le blastocyste s'implante dans l'endomètre vers le <b>22e-23e jour</b> du cycle et le placenta se développe rapidement. Le placenta, organe développé par l'embryon, assure les échanges entre le sang maternel et l'embryon et synthétise des hormones : l'<b>HCG</b>, l'<b>HCS</b> (ou HPL), les œstrogènes, la progestérone, la relaxine et la CRH.</p>
+<p><b>L'HCG</b> (hormone chorionique gonadotrope) est synthétisée par le <b>placenta</b> dès les premiers jours qui suivent la nidation (24e-25e jour du cycle). Son pic se situe entre <b>50 et 60 jours</b> de gestation et elle cesse d'être synthétisée à partir du <b>3e mois</b>. Elle stimule le corps jaune et <b>empêche sa dégénérescence</b> : le corps jaune « menstruel » devient un corps jaune de grossesse, qui se maintient au-delà du 26e jour et produit de plus en plus de progestérone et d'œstrogènes pendant les 3 premiers mois. L'HCG n'est synthétisée qu'en cas de grossesse et se détecte très tôt dans le sang et les urines : c'est elle que détectent les <b>tests de grossesse</b>. Elle n'est pas produite par les cellules déciduales.</p>
+<p><b>L'HCS</b> (hormone chorionique somatomammotrope), ou <b>HPL</b> (Human Placental Lactogen), est synthétisée par le placenta <b>à partir de 40 jours</b> de gestation et son taux augmente jusqu'à l'accouchement. Elle stimule le développement de l'embryon et de ses annexes (cordon, placenta), le développement des glandes mammaires (préparation à la lactation) et la production de progestérone et d'œstrogènes par le placenta. <b><i>Hors cours</i></b> : la définition et le tableau de l'app nomment « cellules somato-mammotropes » les cellules placentaires qui la produisent ; le cours dit seulement « le placenta ».</p>
+<p><b>Les œstrogènes et la progestérone</b> augmentent sans cesse pendant toute la grossesse, mais leur source change :</p>
+<ul>
+<li>de <b>0 à 3 mois</b>, le <b>corps jaune</b>, sous le contrôle de l'HCG ;</li>
+<li>de <b>3 à 9 mois</b>, le <b>placenta</b>, sous le contrôle de l'HCS. Après 3 mois, la chute de l'HCG fait dégénérer le corps jaune, mais les taux de progestérone et d'œstrogènes <b>continuent d'augmenter</b> puisque le placenta a pris le relais.</li>
+</ul>
+<p>Ces deux hormones développent les glandes mammaires, maintiennent l'endomètre développé et hypervascularisé (d'où l'absence de règles), favorisent le développement du placenta et les échanges mère-fœtus ; leur pic final au 9e mois déclenche les premières contractions de l'accouchement. Les taux élevés de progestérone inhibent la FSH et la LH : aucune ovulation n'est possible pendant la grossesse.</p>
+
+<h4>12. La ménopause</h4>
+<p>La ménopause est une période mal définie, de <b>45 à 55 ans</b>. L'ovaire montre une diminution des follicules évolutifs et des ovulations, une augmentation des follicules atrétiques et des ruptures anormales de follicules de De Graaf, puis une atrésie folliculaire globale (phase postménopausique) : il prend l'aspect d'un conjonctif dense fibreux parsemé de corps blancs.</p>
+<p>Pendant la préménopause, les cycles deviennent très irréguliers, la progestérone n'est plus sécrétée régulièrement et les œstrogènes diminuent malgré la hausse de la FSH. Le type d'œstrogène change : le 17β-œstradiol chute fortement et l'<b>œstrone</b> devient l'œstrogène dominant. Les œstrogènes disparaissent ensuite avec les derniers follicules. La <b>FSH et la LH restent élevées</b>, mais sans réponse ovarienne il n'y a plus de cycle. La baisse des œstrogènes fait régresser l'endomètre, la muqueuse vaginale et les glandes mammaires, et augmente le risque d'ostéoporose.</p>
+
+<h4>13. L'oviducte (la trompe utérine)</h4>
+<p>Les oviductes (trompes utérines, trompes de Fallope) sont des conduits pairs de <b>12 cm</b> de long pour environ 1 cm de diamètre, qui vont de l'utérus aux ovaires et s'ouvrent dans la cavité péritonéale au-dessus des ovaires. Ils ont quatre segments : le <b>pavillon</b> (avec ses villosités), l'<b>ampoule</b>, l'<b>isthme</b> et le segment <b>intramural</b> (zone interstitielle), avec partout une muqueuse, une musculeuse et une séreuse.</p>
+<p><b>La muqueuse</b> est un épithélium posé sur un chorion de conjonctif lâche (vaisseaux, nerfs). L'épithélium comprend deux types de cellules, dont les proportions varient en sens inverse le long de la trompe :</p>
+<table>
+<tr><th>Segment</th><th>Cellules ciliées</th><th>Cellules sécrétoires</th></tr>
+<tr><td>Pavillon et ampoule</td><td><b>90 %</b></td><td>10 à 20 %</td></tr>
+<tr><td>Isthme</td><td>60 à 80 %</td><td>20 à 40 %</td></tr>
+<tr><td>Zone intramurale</td><td>Plus de 50 %</td><td><b>Plus de 50 %</b></td></tr>
+</table>
+<ul>
+<li>Les <b>cellules ciliées</b> portent plusieurs centaines de cils vibratiles de 7-10 µm. Dans la première phase du cycle, leur nombre et leur hauteur (30 µm) augmentent, ainsi que la fréquence des battements, <b>maximale à l'ovulation</b> ; tout revient à la normale en deuxième phase.</li>
+<li>Les <b>cellules sécrétoires</b> ont un noyau basal et des grains de sécrétion apicaux (REG, vacuoles). Leurs sécrétions (lactate, glucose, lipides, protéines) sont faibles en première phase, <b>maximales à l'ovulation</b>, et leur nombre augmente en deuxième phase.</li>
+</ul>
+<p><b><i>Hors cours</i></b> : pour le tableau « couche luminale de la trompe utérine », l'app attend « épithélium <b>monostratifié cylindrique</b> » (ou « cylindrique cilié ») ; le cours décrit les cellules ciliées et sécrétoires sans nommer la forme de l'épithélium.</p>
+<p><b>La musculeuse</b> a deux couches de muscle lisse qui s'épaississent du pavillon vers l'isthme : une <b>circulaire interne</b> et une <b>longitudinale externe</b> (fine), par endroits disposées en hélice. C'est l'inverse d'un piège fréquent (« longitudinale interne et circulaire externe »).</p>
+<p><b>Les rôles de l'oviducte :</b></p>
+<ul>
+<li>les <b>sécrétions</b> ont un rôle trophique pour les spermatozoïdes, l'ovocyte et les premières cellules de l'embryon, et assurent la <b>capacitation</b> et l'hyperactivation des spermatozoïdes ;</li>
+<li>les <b>battements ciliaires</b>, dirigés vers l'utérus et maximaux à l'ovulation, permettent de <b>récupérer l'ovocyte au niveau du pavillon</b> et facilitent la descente de l'ovocyte ou du zygote vers l'utérus ;</li>
+<li>les <b>contractions musculaires</b>, péristaltiques lentes et continues, facilitent la descente de l'ovocyte. Après le coït, des contractions courtes <b>à contre-sens</b>, provoquées par les <b>prostaglandines du liquide séminal</b>, facilitent la <b>remontée des spermatozoïdes</b> ;</li>
+<li>la <b>vascularisation</b> : les vaisseaux de la paroi se dilatent à l'ovulation, ce qui allonge la trompe, qui se rapproche de l'ovaire et le couvre pour récupérer l'ovocyte.</li>
+</ul>
+<p>La <b>fécondation</b> a lieu dans l'<b>ampoule</b> (zone ampullaire) de la trompe. <b><i>Hors cours</i></b> : l'embryon transite ensuite dans l'<b>isthme</b> de la trompe entre le stade de 2 et celui de 16 blastomères, avant d'atteindre l'utérus.</p>
+
+<h4>14. L'utérus et l'endomètre au cours du cycle</h4>
+<p>L'utérus est situé entre la vessie et le rectum, au-dessus du vagin avec lequel il forme un angle droit (7-8 cm de long, 4-6 cm de diamètre au repos). Il comprend le <b>fond</b>, le <b>corps</b>, l'<b>isthme</b> et le <b>col</b> (endocol et exocol). Sa paroi a trois tuniques : une muqueuse, l'<b>endomètre</b> (épithélium, glandes, chorion) ; une musculeuse, le <b>myomètre</b> ; une <b>séreuse</b> (fond et corps) ou une <b>adventice</b> (isthme et col).</p>
+<p><b>L'endomètre</b> a trois régions : l'endomètre corporéal (corps et fond), zone d'implantation, la muqueuse de l'isthme et la muqueuse du col. Son épaisseur varie de <b>0,5 à 5 mm</b> selon le cycle. Il a deux couches :</p>
+<ul>
+<li>une <b>couche basale profonde</b>, qui persiste et régénère l'endomètre ;</li>
+<li>une <b>couche fonctionnelle superficielle</b>, hormono-sensible, <b>éliminée lors des règles</b>. Les glandes utérines et les cellules déciduales qu'elle contient desquament donc avec elle.</li>
+</ul>
+<p>Ses constituants :</p>
+<ul>
+<li>l'<b>épithélium de surface</b> : des cellules cylindriques et sécrétrices, avec quelques cellules ciliées près des trompes ;</li>
+<li>les <b>glandes utérines</b> : des glandes <b>tubuleuses droites</b> (tubuleuses simples), faites de cellules sécrétrices. Elles ne sont <b>ni ramifiées ni tubulo-alvéolaires</b>, un piège tombé deux fois. Avant l'ovulation, leurs cellules ont un noyau basal euchromatique et des microvillosités courtes ; après l'ovulation, le noyau monte (16e-17e jour) puis redescend, et le glycogène, très abondant, est d'abord basal (17e jour) puis apical ;</li>
+<li>le <b>chorion</b> : un conjonctif très cellularisé et vascularisé (<b>artères spiralées</b>, réseau capillaire), avec des fibroblastes, des <b>cellules stromales prédéciduales</b> étoilées riches en glycogène, des macrophages, des mastocytes, des lymphocytes et, en phase prémenstruelle, des polynucléaires.</li>
+</ul>
+<p><b>L'endomètre jour par jour :</b></p>
+<table>
+<tr><th>Jours</th><th>Phase</th><th>Glandes</th><th>Chorion et vaisseaux</th></tr>
+<tr><td><b>1 à 4</b></td><td><b>Règles</b></td><td colspan="2">L'<b>ischémie</b> due au <b>collapsus des artères spiralées</b> entraîne nécrose et apoptose : la couche fonctionnelle desquame, la couche basale persiste</td></tr>
+<tr><td><b>5 à 14</b></td><td><b>Proliférative</b></td><td><b>Droites</b>, lumière étroite, <b>sans sécrétion</b>, nombreuses mitoses</td><td>Stroma homogène et compact, sans œdème ; vascularisation peu développée. L'endomètre se reconstitue à partir de la couche basale</td></tr>
+<tr><td><b>14 à 17</b></td><td><b>Ovulatoire</b></td><td><b>Légèrement sinueuses</b>, lumière élargie, <b>vacuole infranucléaire de glycogène</b> (16e-17e jour)</td><td>Vascularisation superficielle qui se développe, œdème débutant</td></tr>
+<tr><td><b>18 à 25</b></td><td><b>Sécrétoire</b> (progestérone)</td><td><b>Très sinueuses, en dents de scie</b> ; sécrétions au pôle apical (19e-20e jour) puis dans la lumière, <b>marquées à partir du 22e jour</b></td><td>Épaisseur <b>maximale de 5 mm</b> ; vascularisation très développée (les artères spiralées n'atteignent pas la surface) ; <b>œdème</b> ; <b>réaction déciduale</b> ; début d'infiltration inflammatoire</td></tr>
+<tr><td><b>25 à 28</b></td><td><b>Prémenstruelle</b></td><td>Apoptose massive de l'épithélium glandulaire</td><td>Vascularisation très développée, y compris en surface ; le collapsus progressif des vaisseaux entraîne l'ischémie ; œdème très marqué et nombreux polynucléaires</td></tr>
+</table>
+<p>Le premier signe histologique de la phase post-ovulatoire est donc la <b>vacuole infranucléaire de glycogène</b> (16e-17e jour). Les glandes contournées chargées de glycogène caractérisent la <b>deuxième phase</b> du cycle. C'est la progestérone qui le fait épaissir et sécréter en deuxième partie de cycle (section 9). <b><i>Hors cours</i></b> : la banque attend que ce soient les <b>œstrogènes</b> qui régénèrent l'endomètre en première partie de cycle ; le cours décrit la phase proliférative sans nommer l'hormone.</p>
+<p><b>Les cellules déciduales.</b> En phase sécrétoire, les cellules du chorion superficiel se multiplient et grossissent : c'est la <b>réaction déciduale</b>. Les cellules déciduales sont de <b>grande taille</b>, avec un <b>noyau euchromatique</b>, un REG abondant, un Golgi développé, des grains de sécrétion et un cytoplasme riche en <b>glycogène β</b>. Elles portent des <b>récepteurs aux œstrogènes et à la progestérone</b> (elles ne se différencient donc pas sous l'action de la FSH). Elles produisent :</p>
+<ul>
+<li>l'<b>IGF-binding protein</b> (IGF-bp), qui se lie au facteur de croissance IGF et <b>inhibe la prolifération des glandes</b> pendant la phase sécrétoire ;</li>
+<li>la <b>prolactine déciduale</b> et des <b>prostaglandines</b>, qui <b>stimulent le corps jaune</b> ;</li>
+<li>de la <b>relaxine</b>.</li>
+</ul>
+<p>En cas d'implantation, elles limitent l'infiltration des cellules trophoblastiques dans la paroi utérine, apportent des nutriments à l'embryon (surtout aux stades post-implantatoires précoces) et empêchent, avec le trophoblaste, le rejet immunitaire de l'embryon par la mère. Situées dans la couche fonctionnelle, elles desquament lors des menstruations.</p>
+<p><b>Le myomètre</b> est épais (1 à 2 cm hors gestation) et formé de <b>3 à 4 couches</b> de muscle lisse : les couches externes et internes sont <b>longitudinales</b>, les médianes <b>circulaires ou transverses</b>. Pendant la gestation, ses cellules prolifèrent (<b>hyperplasie</b>) et s'hypertrophient, sous le contrôle des œstrogènes et de la progestérone. Le conjonctif y est peu abondant mais la vascularisation importante. Son innervation comprend des fibres sensitives (col) et motrices adrénergiques, qui contractent le corps et le fond mais relâchent l'isthme et le col.</p>
+
+<h4>15. Le col de l'utérus, le vagin et les glandes de Bartholin</h4>
+<p><b>Le col utérin</b> (cervix) a deux zones dont les limites varient avec l'âge :</p>
+<ul>
+<li>l'<b>endocol</b>, bordé d'un épithélium de <b>cellules ciliées</b> et de <b>cellules à mucus</b>. Son chorion contient des <b>glandes tubulo-alvéolaires à sécrétion muqueuse</b>, dont les produits varient avec le cycle ;</li>
+<li>l'<b>exocol</b>, qui fait saillie dans le vagin, recouvert du même épithélium que le vagin : <b>pluristratifié pavimenteux non kératinisé</b>. Les glandes du col sont dans l'endocol, pas dans l'exocol.</li>
+</ul>
+<p>Le chorion est un conjonctif lâche irrégulier riche en élastine. La musculeuse, peu épaisse, forme <b>deux sphincters circulaires</b>, à la jonction <b>isthme-col</b> et à la jonction <b>endocol-exocol</b>, qui s'épaississent pendant la grossesse. Une zone de transition sépare l'épithélium glandulaire de l'endocol de l'épithélium pavimenteux de l'exocol. Seule la couche fonctionnelle de l'endomètre est éliminée aux règles ; les annales en déduisent que l'endocol et ses glandes <b>ne desquament pas</b> lors des menstruations.</p>
+<p><b>La glaire cervicale</b>, sécrétée par les glandes de l'endocol sous le contrôle des œstrogènes, varie au cours du cycle :</p>
+<table>
+<tr><th>Période</th><th>Glaire</th></tr>
+<tr><td>Début de cycle</td><td>Peu abondante mais très <b>dense</b> : un <b>bouchon muqueux</b> ; <b>pH &lt; 7</b>, qui limite l'activité bactérienne</td></tr>
+<tr><td>Pré-ovulatoire et <b>ovulatoire</b></td><td><b>Abondante, claire et fluide</b>, <b>pH &gt; 8</b> : elle nourrit les spermatozoïdes et favorise leur passage, leur <b>capacitation</b> et leur mobilité (passage d'environ 1 spermatozoïde sur 50 000)</td></tr>
+<tr><td>Post-ovulatoire</td><td>Peu abondante et dense : un bouchon muqueux, qui <b>persiste pendant la grossesse</b> ; pH &lt; 7</td></tr>
+</table>
+<p>Les canaux excréteurs des glandes de l'endocol peuvent s'obstruer et former des dilatations kystiques, les <b>œufs de Naboth</b>, <b>abondants après la ménopause</b>. Le col est donc la structure qui peut contenir des œufs de Naboth.</p>
+<p><b>Le vagin</b> est un conduit musculo-membraneux médian de 10-12 cm, du col à la vulve, à paroi très extensible et plissée. Sa paroi comprend :</p>
+<ul>
+<li>une <b>muqueuse</b> variable selon le cycle : un épithélium et un chorion de conjonctif lâche riche en élastine, contenant des polynucléaires neutrophiles et des lymphocytes qui migrent dans la lumière en début et en fin de cycle ;</li>
+<li>une <b>musculeuse</b> de muscle lisse : <b>circulaire interne et longitudinale externe</b> ;</li>
+<li>une <b>adventice</b> de conjonctif lâche riche en fibres élastiques ; à l'extérieur, les muscles striés squelettiques du périnée.</li>
+</ul>
+<p>L'épithélium est <b>pluristratifié pavimenteux non kératinisé</b>, en plusieurs couches :</p>
+<ul>
+<li>une <b>couche basale profonde</b> de petites cellules souches (15 µm) qui se divisent beaucoup, puis les <b>cellules basales externes</b> (20 µm) ;</li>
+<li>une <b>couche moyenne</b> de <b>cellules intermédiaires</b> polygonales (30 µm), à noyau hétérochromatique (pré-pycnotique) et cytoplasme clair, qui accumulent du <b>glycogène</b> en phase folliculaire. Pendant la grossesse, elles s'hyperplasient : ce sont les <b>cellules naviculaires</b> ;</li>
+<li>une <b>couche superficielle</b> de grandes cellules polygonales (30-60 µm) à <b>noyau pycnotique</b> et cytoplasme granulaire, très éosinophile.</li>
+</ul>
+<p>Au cours du cycle, l'épithélium prolifère (phase œstrogénique) puis desquame (phase lutéale). Le glycogène accumulé pendant la première phase est libéré dans la lumière lors de la desquamation ; les <b>bactéries saprophytes</b> du vagin le transforment en <b>acide lactique</b>, responsable du <b>pH bas</b> du vagin, qui empêche l'implantation de germes pathogènes. Le vagin est donc l'organe où des bactéries non pathogènes produisent de l'acide lactique à partir du glycogène.</p>
+<p><b>Les frottis vaginaux</b> suivent le cycle :</p>
+<table>
+<tr><th>Jours</th><th>Cellules</th><th>Glycogène et flore</th><th>pH</th></tr>
+<tr><td>1 à 6</td><td>Cellules intermédiaires et neutrophiles nombreux</td><td>Peu de glycogène, flore peu développée</td><td>6 à 6,5</td></tr>
+<tr><td>7 à 12</td><td>Les intermédiaires et les neutrophiles diminuent, les cellules superficielles apparaissent</td><td>En augmentation</td><td>S'acidifie (5,5 à 4,5)</td></tr>
+<tr><td><b>13 à 17</b></td><td>Cellules superficielles <b>au maximum</b></td><td><b>Au maximum</b></td><td>Remonte transitoirement (5,5 à 6)</td></tr>
+<tr><td>18 à 25</td><td>Les intermédiaires réapparaissent</td><td>En plateau</td><td>4,5 à 5</td></tr>
+<tr><td>26 à 28</td><td>Les superficielles disparaissent, intermédiaires et neutrophiles augmentent</td><td>Chutent</td><td>7 à 7,5</td></tr>
+</table>
+<p><b>Les glandes de Bartholin</b> sont deux massifs glandulaires (1 cm³) situés sur les côtés du <b>vestibule</b>, à la jonction vagin-petites lèvres, c'est-à-dire <b>à l'entrée du vagin</b>. Ce sont des glandes <b>tubulo-acineuses à sécrétion muqueuse</b>, qui s'ouvrent dans le vestibule par un canal bordé d'un épithélium cylindrique simple.</p>
+
+<h4>16. Les glandes mammaires</h4>
+<p>Les glandes mammaires sont des glandes cutanées exocrines apparentées aux glandes sudoripares. Elles sont atrophiées chez l'homme, non développées chez la fillette, développées après la puberté et modifiées au cours du cycle, développées et fonctionnelles pendant la gestation et la lactation, puis involuées après la ménopause.</p>
+<p>Ce sont des glandes <b>tubulo-alvéolaires composées</b>, avec une portion sécrétrice et une portion excrétrice. La portion sécrétrice comprend <b>10 à 20 lobes</b> divisés en lobules, faits d'<b>alvéoles</b> (la partie sécrétrice de la glande) où se trouvent deux types de cellules :</p>
+<ul>
+<li>les <b>cellules sécrétrices (alvéolaires)</b> : <b>cubiques</b>, pauvres en organites, autour d'une lumière étroite <b>au repos</b> ; <b>cylindriques</b>, riches en REG et Golgi, pendant la <b>lactation</b>. Elles sécrètent alors <b>à la fois</b> par <b>mérocrinie</b> (vésicules de sécrétion apicales) et par <b>apocrinie</b> (inclusions lipidiques et lipoprotéiques) ; les lumières sont très dilatées ;</li>
+<li>les <b>cellules myoépithéliales</b> : des cellules aplaties (4 à 6 par alvéole) dont les prolongements entourent l'alvéole. Elles sont reliées aux cellules sécrétrices par des desmosomes, incluses avec elles dans la basale de l'alvéole, et portent des <b>récepteurs à l'ocytocine</b>.</li>
+</ul>
+<p><b><i>Hors cours</i></b> : une annale de janvier 2018 retient aussi comme vrais pour les alvéoles mammaires « sécrètent du <b>lactose</b> » et « possèdent des <b>récepteurs aux œstrogènes et à la progestérone</b> » ; le cours dit seulement que ces hormones agissent sur la glande.</p>
+<p><b>La portion excrétrice :</b></p>
+<table>
+<tr><th>Canal</th><th>Épithélium</th></tr>
+<tr><td>Canaux intralobulaires</td><td>Cubique, avec cellules myoépithéliales</td></tr>
+<tr><td>Canaux galactophores intra- et interlobulaires</td><td>Cylindrique, avec cellules myoépithéliales</td></tr>
+<tr><td>Sinus lactifères (sous l'aréole)</td><td><b>Bistratifié cubique</b></td></tr>
+<tr><td>Canaux galactophores aréolaires</td><td><b>Pluristratifié non kératinisé</b></td></tr>
+</table>
+<p>Le conjonctif de soutien est dense et contient de l'élastine ; du tissu adipeux blanc entoure les lobules.</p>
+<p><b>Régulation hormonale :</b></p>
+<ul>
+<li><b>hors gestation</b>, les <b>œstrogènes</b> développent les glandes <b>à partir de la puberté</b> (et non la LH). La <b>progestérone</b> augmente la vascularisation et provoque un début de sécrétion avec un léger œdème autour des lobules ; l'épithélium montre alors une légère <b>activité mitotique au 22e-24e jour</b>, suivie d'apoptose ;</li>
+<li><b>pendant la gestation</b>, œstrogènes, progestérone et prolactine augmentent la vascularisation et provoquent une hyperplasie glandulaire, avec des sécrétions peu abondantes : le <b>colostrum</b> est stocké dans les lumières. L'HCG, l'HPL, la GH et des glucocorticoïdes semblent aussi intervenir ;</li>
+<li><b>pendant la lactation</b>, la sécrétion de <b>prolactine (PRL)</b> est importante, tandis que les taux d'œstrogènes et de progestérone <b>diminuent</b>. La succion du mamelon libère de l'<b>ocytocine</b>, qui contracte les cellules myoépithéliales et provoque l'<b>éjection du lait</b>.</li>
+</ul>
+
+<h4>17. Autres détails du cours</h4>
+<p class="fiche-intro">Aucune question de l'app ne porte sur ces détails, mais ils sont dans le cours : lis-les une fois pour ne pas être surprise à l'examen.</p>
+<p><b>Tailles de l'ovocyte.</b> Le cours donne pour l'ovocyte I environ 40 µm dans un follicule primordial de 50 µm (présent à partir du 7e mois de développement), puis 125 µm dans les follicules quaternaires et 120 à 150 µm en fin d'accroissement.</p>
+<p><b>Au microscope.</b> Dans le cortex ovarien, on reconnaît de la surface vers la profondeur l'épithélium germinatif, l'albuginée, puis des groupes de follicules primordiaux (environ 40 µm) dans le stroma. Au microscope électronique, la cellule folliculaire montre des mitochondries à crêtes tubulaires, un Golgi et des inclusions lipidiques (cholestérol), et l'ovocyte de courtes microvillosités dans la zone pellucide. Dans le corps jaune, les cellules lutéiniques, très grandes, sont bordées de capillaires (hématies orange) et de cellules thécales à petits noyaux gris fusiformes. Le corps jaune en involution montre de nombreux noyaux apoptotiques et une fibrose périphérique ; le corps blanc est d'aspect fibreux homogène.</p>
+<p><b>Glandes de l'endomètre au microscope.</b> En phase sécrétoire débutante (20e-24e jour), les glandes très sinueuses ont une lumière très large encombrée de sécrétions, un noyau basal, et des cellules déciduales à gros noyau apparaissent dans un chorion œdémateux ; en phase sécrétoire tardive (24e-26e jour), l'œdème est très développé et le chorion est infiltré de nombreux polynucléaires. Au microscope électronique, le glycogène β s'accumule massivement au pôle basal des cellules glandulaires au 16e-17e jour.</p>
+<p><b>Ovaire après la ménopause.</b> Il est réduit à un conjonctif dense fibreux parsemé de corps blancs.</p>
+`
   }
 ] });
