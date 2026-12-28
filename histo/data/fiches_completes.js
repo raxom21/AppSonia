@@ -857,5 +857,293 @@ HISTO.register({ fiches: [
 <p><b>Pouvoir de concentration.</b> L'urine atteint au maximum 1230 mosm/l chez l'homme (400 mmol/l de Cl<sup>−</sup>), 2900 mosm/l chez le rat et 6340 mosm/l chez la gerboise. Plus la proportion de néphrons juxtamédullaires est grande, plus la papille est longue et l'urine concentrée.</p>
 <p><b>Membrane de filtration.</b> Les fibres de collagène IV de la lamina densa mesurent 32 Å d'épaisseur et 400 Å de longueur. On décrit 12 laminines (hétérotrimères α, β, γ en forme de croix). Les sialoglycoprotéines de la fente forment un feutrage aux mailles de 50 à 70 Å. Chaque segment du néphron a une membrane basale de composition particulière.</p>
 <p><b>Aldostérone et ADH.</b> L'aldostérone fait réabsorber l'eau au tube contourné distal, l'ADH au tube collecteur. La macula densa enregistre, selon le cours, les variations ioniques « dans l'artériole efférente ».</p>
-<p><b>Vasa recta et interstitium.</b> Chez les néphrons corticaux, l'irrigation est surtout développée autour des tubes contournés ; chez les juxtamédullaires, autour des anses grêles (vasa recta). L'interstitium est très ténu dans le cortex (quelques fibroblastes, fibres de réticuline). Il est plus abondant dans la médullaire, où les cellules interstitielles (« octopus cells ») synthétisent des prostaglandines.</p>` }
+<p><b>Vasa recta et interstitium.</b> Chez les néphrons corticaux, l'irrigation est surtout développée autour des tubes contournés ; chez les juxtamédullaires, autour des anses grêles (vasa recta). L'interstitium est très ténu dans le cortex (quelques fibroblastes, fibres de réticuline). Il est plus abondant dans la médullaire, où les cellules interstitielles (« octopus cells ») synthétisent des prostaglandines.</p>` },
+  // ================================================================ 9. Appareil génital mâle
+  { ch: 'male', complete: true, title: 'Fiche complète · Appareil génital mâle', src: 'Cours 9, p. 1-46 ; questions de la banque, des annales et des tableaux du chapitre',
+    html: `
+<p class="fiche-intro">Lis cette fiche d'un bout à l'autre (35 à 40 minutes), puis fais les QCM, les tableaux et les définitions du chapitre 9 : tout ce qu'ils demandent est expliqué ici. Tout vient du cours, sauf les passages marqués « <b><i>Hors cours</i></b> » : ils donnent la réponse attendue par une question de la banque ou d'une annale que le cours ne traite pas.</p>
+<p class="fiche-exam"><b>À l'examen</b> : les annales de 2017 et 2018 reviennent chaque année sur les mêmes points. Quelle portion des voies génitales est ciliée (les canaux efférents) ? Quelle cellule fait la division réductionnelle (spermatocyte I) ou équationnelle (spermatocyte II) ? Que fait ou ne fait pas la cellule de Sertoli (pas de récepteur à la LH, pas de facteur de décapacitation) ou la cellule de Leydig (pas de jonctions tight) ? Que sécrètent les vésicules séminales (prostaglandines, 70 % du sperme) et la prostate (25 %, glandes tubulo-<b>alvéolaires</b>) ? Où a lieu la décapacitation (épididyme) ? Le tableau « Structure où… » de l'examen porte presque entièrement sur ce chapitre : retiens le trajet des spermatozoïdes et ce qui débouche où (section 15).</p>
+
+<h4>1. Organisation de l'appareil génital mâle</h4>
+<p>L'appareil génital mâle comprend trois ensembles :</p>
+<ul>
+<li>les <b>testicules</b>, qui ont une fonction <b>gamétogène</b> (ils forment les spermatozoïdes) et des fonctions <b>endocrines</b> : les <b>cellules interstitielles de Leydig</b> produisent la <b>testostérone</b>, les <b>cellules de Sertoli</b> l'<b>inhibine</b> ;</li>
+<li>les <b>voies excrétrices</b> : épididyme, canal déférent, urètre, pénis ;</li>
+<li>les <b>glandes annexes</b> : prostate, vésicules séminales, glandes bulbo-urétrales.</li>
+</ul>
+<p>Le cours résume le rôle de chaque structure dans un tableau. Retiens-le dans l'ordre du trajet des spermatozoïdes :</p>
+<table>
+<tr><th>Structure</th><th>Rôle</th><th>Localisation</th></tr>
+<tr><td><b>Tubes séminifères</b></td><td>Siège de la spermatogenèse</td><td>Testicule</td></tr>
+<tr><td><b>Rete testis</b></td><td>Conduction</td><td>Testicule (corps de Highmore)</td></tr>
+<tr><td><b>Canaux efférents</b></td><td>Conduction</td><td>Entre testicule et épididyme</td></tr>
+<tr><td><b>Épididyme</b></td><td>Conduction et synthèse de certains constituants du liquide séminal</td><td>Bord du testicule (3 zones)</td></tr>
+<tr><td><b>Canal déférent</b></td><td>Conduction</td><td>Cordon spermatique</td></tr>
+<tr><td><b>Ampoule du canal déférent</b></td><td><b>Stockage</b> des spermatozoïdes avant une éjaculation</td><td>Avant la prostate</td></tr>
+<tr><td><b>Canal éjaculateur</b></td><td>Conduction ; reçoit les sécrétions des <b>vésicules séminales</b></td><td>Relie l'ampoule à l'urètre</td></tr>
+<tr><td><b>Urètre prostatique</b></td><td>Conduction ; reçoit les sécrétions <b>prostatiques</b></td><td>Traverse la prostate</td></tr>
+<tr><td><b>Urètre pénien</b></td><td>Conduction ; reçoit les sécrétions des <b>glandes bulbo-urétrales</b></td><td>Corps spongieux du pénis</td></tr>
+</table>
+
+<h4>2. Enveloppes et structure du testicule</h4>
+<p>Chaque testicule mesure 5 × 3 × 2,5 cm et représente 1/1500 du poids du corps. Il est suspendu dans le scrotum au bout du <b>cordon spermatique</b>, qui contient l'artère et les veines testiculaires, des lymphatiques et le <b>canal déférent</b>.</p>
+<p>De dehors en dedans, on trouve :</p>
+<ul>
+<li>la <b>peau du scrotum</b>, avec des follicules pileux (poils frisés), des glandes sébacées et sudoripares ;</li>
+<li>le <b>muscle dartos</b> : des cellules musculaires <b>lisses</b> disposées en désordre, qui plissent la peau du scrotum ;</li>
+<li>le <b>fascia de Colles</b>, fibreux, qui forme la couche pariétale de la tunique vaginale ;</li>
+<li>la <b>tunique vaginale</b>, dérivée du péritoine et limitée par un <b>mésothélium</b>. Entre ses deux feuillets, un liquide lubrifiant permet au testicule de glisser dans le scrotum.</li>
+</ul>
+<p>Le testicule lui-même est entouré d'une épaisse capsule conjonctive blanche, l'<b>albuginée</b>, parcourue par les vaisseaux testiculaires. Elle contient des fibres musculaires lisses qui se contractent <b>toutes les 14 minutes</b> environ et poussent les spermatozoïdes et le liquide testiculaire vers la sortie.</p>
+<p>Au bord supérieur du testicule, l'albuginée s'épaissit et forme le <b>corps de Highmore</b>, creusé d'un réseau de cavités : le <b>rete testis</b>. Des cloisons incomplètes (<b>septa</b> interlobulaires) vont de l'albuginée au corps de Highmore et délimitent <b>200 à 300 lobules</b> par testicule. Chaque lobule contient <b>2 à 3 tubes séminifères</b> flexueux (80 à 100 cm de long, 300 à 400 µm de diamètre). Un testicule compte environ 1000 tubes séminifères, soit 300 à 1000 m au total. Les tubes séminifères <b>ne débouchent pas directement</b> dans les canaux efférents : ils s'abouchent dans le <b>rete testis</b> par les <b>tubes droits</b>.</p>
+<p>Entre les tubes séminifères, le <b>tissu interstitiel</b> est un conjonctif lâche qui contient des vaisseaux et les amas de <b>cellules de Leydig</b>. L'épididyme est posé sur le bord postéro-supérieur du testicule, sur toute sa longueur.</p>
+
+<h4>3. Vascularisation et température</h4>
+<p>Les artères se divisent dans l'albuginée et leurs rameaux terminaux vont vers le corps de Highmore. Les veines se regroupent en un réseau, le <b>plexus pampiniforme</b>, accolé à l'<b>artère testiculaire</b> sur la face interne du testicule. Le sang veineux, plus froid, refroidit le sang artériel qui descend : c'est un <b>échange de chaleur à contre-courant</b>. Il maintient le testicule à <b>35 °C</b>. Une dilatation de ces veines, la <b>varicocèle</b>, soumet le testicule à un <b>stress oxydant</b>.</p>
+<p>La spermatogenèse ne se déroule normalement que si le testicule est hors de l'abdomen, à une température inférieure de <b>2 à 4 °C</b> à celle du corps :</p>
+<ul>
+<li>dans la <b>cryptorchidie</b> (testicule resté dans l'abdomen), la <b>spermatogenèse est abolie</b>, mais les <b>cellules de Leydig ne sont pas altérées</b> ;</li>
+<li>le <b>muscle crémaster</b>, sensible à la température, peut remonter les testicules dans le creux inguinal pour les réchauffer (ce n'est pas le dartos, qui plisse seulement la peau) ;</li>
+<li>des pantalons trop moulants peuvent faire remonter les testicules dans l'abdomen et provoquer une stérilité provisoire (<b>azoospermie</b>).</li>
+</ul>
+
+<h4>4. La spermatogenèse en trois phases</h4>
+<p>La formation des gamètes passe par trois phases :</p>
+<ol>
+<li><b>Multiplication</b> : les cellules souches, les <b>spermatogonies</b>, se divisent par <b>mitoses</b>. Cette phase commence à la <b>puberté</b> et dure jusqu'à la mort (moins active après 70 ans) : le stock de cellules souches est renouvelé en permanence. Elle se déroule dans le <b>compartiment basal</b> du tube séminifère.</li>
+<li><b>Accroissement</b> : elle concerne les <b>spermatocytes I</b> (de 1er ordre), entrés en prophase I de méiose. Ils passent par les 5 stades de la prophase (leptotène, zygotène, pachytène, diplotène, diacinèse). Elle dure <b>23 jours</b>, et la cellule grossit peu (de 12 à 25 µm).</li>
+<li><b>Maturation</b> : les deux divisions de méiose, puis une longue différenciation, la <b>spermiogenèse</b>, qui transforme la spermatide en spermatozoïde.</li>
+</ol>
+<p>Le bilan d'une méiose :</p>
+<table>
+<tr><th>Étape</th><th>Cellule qui la réalise</th><th>Résultat</th></tr>
+<tr><td>1re division méiotique, <b>réductionnelle</b></td><td><b>Spermatocyte I</b></td><td>2 spermatocytes II</td></tr>
+<tr><td>2e division méiotique, <b>équationnelle</b></td><td><b>Spermatocyte II</b></td><td>4 spermatides</td></tr>
+<tr><td>Spermiogenèse (cytodifférenciation)</td><td><b>Spermatide</b></td><td>4 spermatozoïdes</td></tr>
+</table>
+<p>Attention au vocabulaire des QCM : la métaphase de la division réductionnelle a lieu dans le <b>spermatocyte I</b>, celle de la division équationnelle dans le <b>spermatocyte II</b>. La cellule qui <i>résulte</i> de la division réductionnelle est le spermatocyte II, celle qui <i>résulte</i> de la division équationnelle est la spermatide. La phase d'accroissement ne comprend pas les divisions méiotiques et ne se termine pas par la spermiogenèse.</p>
+<p>Lors des deux divisions méiotiques, la séparation du cytoplasme (<b>cytodiérèse</b>) est <b>incomplète</b> : des <b>ponts cytoplasmiques</b> relient les 2 spermatocytes II, puis les 4 spermatides. Ces ponts permettent un <b>développement synchrone</b> des cellules d'une même génération. Une spermatogonie Ap fait aussi encore 2 (ou 3) mitoses à cytodiérèse incomplète avant la méiose, ce qui donne 4 (ou 8) spermatocytes I, donc en théorie 16 (ou 32) spermatozoïdes reliés. <b><i>Hors cours</i></b> : la banque attend que les <b>spermatogonies A</b> soient les seules cellules de la lignée <b>non reliées</b> par des ponts.</p>
+
+<h4>5. Le tube séminifère</h4>
+<p>Le tube séminifère a deux parties.</p>
+<p>La <b>gaine péritubulaire</b>, de l'intérieur vers l'extérieur :</p>
+<ul>
+<li>la lame basale ;</li>
+<li>plusieurs assises de <b>cellules myoïdes</b>, contractiles (actine, myosine) et incluses dans la basale ;</li>
+<li>une couche de fibroblastes et de collagène ;</li>
+<li>l'endothélium de capillaires lymphatiques.</li>
+</ul>
+<p>L'<b>épithélium séminal</b>, qui associe :</p>
+<ul>
+<li>les cellules de la <b>lignée germinale</b> : spermatogonies A et B, spermatocytes I et II, spermatides, spermatozoïdes. Les plus jeunes sont en périphérie, les plus mûres près de la lumière ;</li>
+<li>les <b>cellules de Sertoli</b>.</li>
+</ul>
+<p>Les <b>jonctions serrées</b> (tight) entre cellules de Sertoli voisines séparent l'épithélium en deux compartiments :</p>
+<ul>
+<li>un <b>compartiment basal</b>, qui contient les <b>spermatogonies</b> et les <b>spermatocytes préleptotènes</b> ;</li>
+<li>un <b>compartiment apical</b> (adluminal), qui contient tous les autres stades, dont les spermatides.</li>
+</ul>
+<p>Le tube séminifère n'a <b>pas de vaisseaux</b> : les cellules germinales dépendent des cellules de Sertoli pour leur nutrition.</p>
+
+<h4>6. Les cellules de Sertoli</h4>
+<p><b>Aspect.</b> La cellule de Sertoli est posée sur la lame basale, perpendiculaire à la paroi, et son apex atteint la lumière. Elle envoie des prolongements entre les cellules germinales. Son <b>noyau</b> est <b>pyramidal</b>, <b>euchromatique</b>, avec un <b>nucléole</b> bien visible ; c'est ainsi qu'on la reconnaît. Le cytoplasme contient des inclusions fibrillaires ou cristalloïdes, les <b>formations de Charcot-Böttcher</b> (le cours écrit « Charcot-Böttchner »). Ne les confonds pas avec les <b>cristalloïdes de Reinke</b>, qui sont dans les cellules de Leydig. Les cellules de Sertoli différenciées <b>ne se divisent plus après la puberté</b>.</p>
+<p><b>Pendant l'embryogenèse.</b> Les cellules de Sertoli et de Leydig se différencient dans la gonade indifférenciée sous l'action du <b>FDT</b> (facteur déterminant des testicules), codé par le gène <b>SRY</b> du chromosome Y. Les cellules de Sertoli produisent l'<b>hormone anti-müllérienne (AMH)</b>, qui empêche la formation du tractus génital féminin. La testostérone des cellules de Leydig fait se différencier le <b>canal de Wolff</b> en tractus génital masculin.</p>
+<p><b>À partir de la puberté</b>, elles soutiennent, protègent et nourrissent les cellules germinales. Le cours leur donne 12 fonctions :</p>
+<ol>
+<li>nourrir les cellules germinales par un apport de <b>lactate et de pyruvate</b> ;</li>
+<li>stimuler leur prolifération (mitoses et méioses) par des facteurs de croissance (SGF, IGF-1, EGF…) ;</li>
+<li>empêcher leur apoptose par des facteurs anti-apoptotiques ;</li>
+<li>assurer la cohésion de la lignée germinale ;</li>
+<li><b>phagocyter les corps résiduels</b> et les cellules dégénérées ;</li>
+<li>déplacer les cellules germinales vers la lumière ;</li>
+<li>isoler les cellules sexuelles du système immunitaire ;</li>
+<li>assurer la <b>spermiation</b>, c'est-à-dire libérer les spermatozoïdes dans la lumière ;</li>
+<li>élaborer le <b>liquide testiculaire</b> ;</li>
+<li>sécréter l'<b>activine</b>, l'<b>inhibine</b> et l'<b>ABP</b> (androgen-binding protein). L'ABP a une grande affinité pour la testostérone et maintient une <b>concentration élevée d'androgènes</b> dans l'épithélium séminifère ;</li>
+<li>transformer la testostérone en androstènedione, en <b>dihydrotestostérone</b> et en <b>17β-œstradiol</b> ;</li>
+<li>elles sont contrôlées par la <b>FSH</b> et la <b>testostérone</b> : elles ont des récepteurs à ces deux hormones, mais <b>pas à la LH</b>.</li>
+</ol>
+<p>Ce que la cellule de Sertoli ne fait <b>pas</b> : elle ne synthétise ni la testostérone (Leydig) ni les <b>facteurs de décapacitation</b> (épididyme), ni le fructose ou la L-carnitine.</p>
+
+<h4>7. Les cellules de la lignée germinale</h4>
+<table>
+<tr><th>Cellule</th><th>Taille et place</th><th>Caractères</th><th>Durée</th></tr>
+<tr><td><b>Spermatogonie Ad</b> (dark)</td><td rowspan="3">9 à 15 µm ; contre la basale, entre les cellules de Sertoli, <b>sous les jonctions serrées</b> (compartiment basal)</td><td>Cellule souche <b>de réserve</b> ; <b>noyau fortement coloré</b></td><td></td></tr>
+<tr><td><b>Spermatogonie Ap</b> (pale)</td><td>Cellule souche qui produit les spermatogonies B ; <b>noyau clair</b></td><td>18 jours</td></tr>
+<tr><td><b>Spermatogonie B</b></td><td>Fait une <b>phase S</b> et devient spermatocyte I ; chromatine en amas</td><td>9 jours</td></tr>
+<tr><td><b>Spermatocyte I</b></td><td>25 à 30 µm, la <b>plus grande</b> cellule de l'épithélium ; zone médiane, au-dessus des noyaux de Sertoli</td><td>Noyau rond avec <b>tétrades</b> (pachytène) ; fait la division <b>réductionnelle</b></td><td>23 jours, dont <b>16 de pachytène</b></td></tr>
+<tr><td><b>Spermatocyte II</b></td><td>Juste au-dessus des spermatocytes I</td><td>Fait directement la division <b>équationnelle</b> ; rarement vu car <b>fugace</b></td><td><b>24 heures</b></td></tr>
+<tr><td><b>Spermatide</b></td><td>Environ 10 µm ; apex des cellules de Sertoli, au-dessus des spermatocytes</td><td>Haploïde (n), indifférenciée, immobile ; noyau rond avec nucléole</td><td>23 jours (spermiogenèse)</td></tr>
+<tr><td><b>Spermatozoïde</b></td><td>Lumière du tube</td><td>Haploïde, mobile, spécialisé ; noyau petit, <b>hétérochromatique</b>, lancéolé</td><td></td></tr>
+</table>
+<p>Les spermatogonies font des mitoses <b>asymétriques</b> : certaines renouvellent le stock de cellules souches, d'autres évoluent vers le type B. Les spermatocytes I, juste formés, grandissent et synthétisent leur ADN (<b>stade préleptotène</b>), puis <b>traversent les jonctions serrées</b> pour passer dans le bas du compartiment apical. Le stade <b>zygotène</b>, comme tous les stades de la prophase I, se déroule dans le <b>spermatocyte I</b>. Au stade pachytène, très long chez l'homme, on voit les tétrades et, au microscope électronique, les complexes synaptonémaux.</p>
+<p>Les spermatides sont haploïdes et ont subi la division équationnelle. <b><i>Hors cours</i></b> : la banque attend que la spermatide soit la cellule à <b>23 chromosomes formés d'une seule chromatide</b> ; le spermatocyte II a aussi 23 chromosomes, mais encore à deux chromatides. <b><i>Hors cours</i></b> aussi : les <b>gonocytes</b> (cellules germinales primitives) migrent dans les gonades pendant la <b>période fœtale</b>, tandis que les premiers <b>spermatocytes</b> apparaissent à la <b>puberté</b>, avec le début de la spermatogenèse.</p>
+
+<h4>8. Le spermatozoïde</h4>
+<p>Le spermatozoïde comprend trois parties :</p>
+<ul>
+<li>la <b>tête</b> (4 à 5 µm), avec un noyau petit, fusiforme et hétérochromatique, coiffé par l'<b>acrosome</b>. L'acrosome est une vaste saccule remplie d'enzymes qui servent à traverser la <b>zone pellucide</b> de l'ovocyte lors de la fécondation ;</li>
+<li>la <b>pièce intermédiaire</b> (5 à 7 µm), entre la base du flagelle et l'<b>anneau de Jensen</b>. La base du flagelle est un doublet de centrioles. Le flagelle y est entouré d'un <b>manchon de mitochondries</b> qui fournit l'ATP des battements ;</li>
+<li>le <b>flagelle</b> (50 µm) : <b>9 doublets</b> de microtubules périphériques et <b>2 microtubules centraux</b>. Ses battements sont assurés par la <b>dynéine</b>, une enzyme qui consomme de l'ATP.</li>
+</ul>
+
+<h4>9. La spermiogenèse</h4>
+<p>La spermiogenèse transforme une cellule haploïde, immobile et indifférenciée (la spermatide) en une cellule haploïde, mobile et très spécialisée (le spermatozoïde). Elle se déroule dans la <b>partie apicale des cellules de Sertoli</b>, au bord de la lumière.</p>
+<p>La spermatide de départ a un noyau euchromatique et rond, un appareil de Golgi développé (dont les vésicules s'appellent <b>granules acrosomiques</b>), de nombreuses mitochondries, un <b>corps chromatoïde</b> et un doublet de centrioles. Il y a quatre phases :</p>
+<table>
+<tr><th>Phase</th><th>Ce qui se passe</th></tr>
+<tr><td>1. <b>Golgienne</b></td><td>Les granules acrosomiques fusionnent en une vaste saccule, qui migre vers le futur pôle apical ; les autres organites vont au pôle opposé ; l'ADN commence à se condenser</td></tr>
+<tr><td>2. <b>De la coiffe</b> (de la cape)</td><td>L'<b>acrosome</b> coiffe l'avant du noyau ; un centriole forme l'ébauche du <b>flagelle</b> au pôle opposé ; le noyau rétrécit, devient fusiforme et perd ses pores</td></tr>
+<tr><td>3. <b>Acrosomienne</b> (acrosomiale)</td><td>L'acrosome fait saillie en avant, le flagelle s'allonge en arrière ; l'<b>anneau de Jensen</b> se forme à partir du <b>corps chromatoïde</b>, à 5-7 µm de la base du flagelle ; les mitochondries forment le <b>manchon</b> de la pièce intermédiaire ; le cytoplasme en trop forme une boursouflure latérale, le <b>corps de Regaud</b></td></tr>
+<tr><td>4. <b>Finale</b> de cytodifférenciation</td><td>Le flagelle atteint 50 µm ; le <b>corps de Regaud se détache et est phagocyté par la cellule de Sertoli</b> ; la tête reste enchâssée dans la cellule de Sertoli, le flagelle est déjà dans la lumière</td></tr>
+</table>
+<p>Ne confonds pas : le <b>corps chromatoïde</b> donne l'anneau de Jensen ; le <b>corps de Regaud</b> est le cytoplasme excédentaire que la cellule de Sertoli phagocyte.</p>
+
+<h4>10. Spermiation, cycle et ondes spermatogéniques</h4>
+<p>La <b>spermiation</b> est la libération des spermatozoïdes mûrs dans la <b>lumière du tube séminifère</b> : la partie apicale de la cellule de Sertoli dégrade les protéines qui les retenaient. Elle est contrôlée par la <b>LH</b>, par l'intermédiaire de la testostérone (et non par la FSH).</p>
+<p>Le <b>cycle spermatogénétique</b> est la succession des stades d'une génération de cellules germinales en un point du tube. Chez l'homme, il dure <b>74 jours</b> :</p>
+<table>
+<tr><th>Spermatogonies Ap</th><th>Spermatogonies B</th><th>Spermatocytes I</th><th>Spermatocytes II</th><th>Spermatides</th></tr>
+<tr><td>18 jours</td><td>9 jours</td><td>23 jours</td><td>1 jour</td><td>23 jours</td></tr>
+</table>
+<p>Cette durée est constante pour une espèce. Les spermatogonies entrent en division à intervalles réguliers, <b>tous les 16 jours</b> chez l'homme : c'est la durée du <b>cycle de l'épithélium séminal</b>. Il faut environ 4 cycles successifs pour passer de la spermatogonie au spermatozoïde. Piège : 23 jours est la durée du spermatocyte I et celle de la spermatide, pas celle du cycle. Le cours parle aussi, à la p. 12, de « 79-80 jours » pour l'ensemble du processus ; les questions de l'app retiennent <b>74 jours</b>, la somme du tableau.</p>
+<p>Une coupe de tube montre 4 à 5 générations de cellules superposées, les plus jeunes en périphérie. Ces générations forment des associations constantes, les <b>stades</b> : 6 chez l'homme (I à VI). En un point du tube, ils se succèdent dans le temps ; leur disposition dans l'espace s'appelle l'<b>onde</b> (ou vague) <b>spermatogénétique</b>.</p>
+
+<h4>11. Le tissu interstitiel et les cellules de Leydig</h4>
+<p>Le tissu interstitiel contient du conjonctif lâche (fibroblastes, mastocytes, macrophages), des vaisseaux sanguins et lymphatiques, et les amas de <b>cellules de Leydig</b>.</p>
+<p>La cellule de Leydig est <b>polyédrique</b>, à noyau rond. C'est une cellule qui fabrique des stéroïdes, ce qui se voit à son contenu :</p>
+<ul>
+<li>un <b>REL abondant</b> et des <b>mitochondries à crêtes tubuleuses</b> ;</li>
+<li>des inclusions lipidiques ;</li>
+<li>des enclaves protidiques d'aspect cristallin, les <b>cristalloïdes de Reinke</b>.</li>
+</ul>
+<p>Elle est accolée aux capillaires sanguins et proche des capillaires lymphatiques. Elle a le <b>récepteur à la LH</b> et produit les androgènes testiculaires (testostérone, androstènediol…). Les cellules de Leydig ne sont <b>pas reliées par des jonctions tight</b> : ce sont les cellules de Sertoli qui le sont.</p>
+<p><b>Testostérone et DHT.</b> La testostérone est la principale hormone sexuelle mâle. Elle vient à <b>95 % du testicule</b> et à 5 % de la <b>surrénale</b> (couche réticulée). On appelle <b>androgènes</b> l'ensemble des stéroïdes mâles. La <b>5α-dihydrotestostérone (DHT)</b>, formée à partir de la testostérone (dans le foie et d'autres tissus), est la <b>forme active</b> qui se lie au récepteur des androgènes dans la plupart des tissus ; dans le plasma, elle représente environ 20 % du taux de testostérone.</p>
+<p>Avant la puberté, la testostérone et la DHT font se différencier les gonades embryonnaires en testicules et les ébauches génitales en organes génitaux mâles. À partir de la puberté, la testostérone :</p>
+<ul>
+<li>maintient les lignées germinales et empêche leur apoptose, avec la FSH ;</li>
+<li>stimule la spermatogenèse, la <b>spermiogenèse</b> et la <b>spermiation</b> (en agissant sur les cellules de Sertoli) ;</li>
+<li>maintient la prostate et les vésicules séminales et stimule leurs sécrétions ;</li>
+<li>stimule la synthèse de protéines dans les muscles striés et les os ;</li>
+<li>fait apparaître et maintient les caractères sexuels secondaires (masse musculaire, pilosité, voix) ;</li>
+<li>stimule la libido et le comportement reproducteur ;</li>
+<li>exerce un <b>rétrocontrôle négatif</b> sur la FSH et la LH, qui limite son propre taux.</li>
+</ul>
+<p>Chez l'homme, la synthèse de testostérone est continue (reproduction toute l'année), avec de légères fluctuations au cours de la journée (synthèse pulsatile) et des saisons (printemps), et une baisse plus marquée à partir de la cinquantaine (andropause).</p>
+
+<h4>12. La barrière hémato-testiculaire</h4>
+<p>Elle sépare le compartiment des tubes (spermatogenèse) du compartiment interstitiel. Elle comprend trois éléments :</p>
+<ul>
+<li>l'<b>endothélium</b> et la lame basale des capillaires ;</li>
+<li>les <b>cellules myoïdes</b>, qui contrôlent le passage des petites molécules entre les cellules ;</li>
+<li>les <b>jonctions serrées entre les cellules de Sertoli</b>.</li>
+</ul>
+<p>Elle cache au système immunitaire les protéines de surface propres aux cellules germinales, qui apparaissent <b>à partir du stade pachytène</b> du spermatocyte I ; sans elle, des réactions <b>auto-immunes</b> pourraient se déclencher. Elle s'ouvre au niveau des cellules de Sertoli pour laisser passer les spermatocytes au stade pachytène vers le compartiment apical (un compartiment intermédiaire se forme alors). Elle régule aussi le passage des hormones peptidiques (inhibine, gonadotropines).</p>
+
+<h4>13. Le contrôle hormonal</h4>
+<p>L'hypothalamus sécrète la <b>GnRH</b> (= LH-RH), qui commande la sécrétion de LH et de FSH par l'hypophyse. La sécrétion de GnRH dépend des androgènes circulants, de l'inhibine, du système nerveux extra-hypothalamique et de l'<b>épiphyse</b> (rythmes saisonnier et journalier). La GnRH agit sur l'hypophyse, pas directement sur le testicule.</p>
+<table>
+<tr><th>Hormone</th><th>Cible</th><th>Effets</th></tr>
+<tr><td><b>LH</b> (hormone lutéinisante)</td><td><b>Cellules de Leydig</b> (qui ont son récepteur)</td><td>Production de testostérone : faible pendant l'embryogenèse et avant la puberté, importante à partir de la puberté. Contrôle indirect de la spermiogenèse et de la spermiation, via la testostérone</td></tr>
+<tr><td><b>FSH</b> (folliculo-stimulante)</td><td><b>Cellules de Sertoli</b> (qui ont son récepteur)</td><td>Avant la puberté : développement des testicules. Après : déclenche et stimule la spermatogenèse ; empêche l'apoptose des cellules germinales (facteurs de croissance des Sertoli) ; stimule la synthèse d'<b>inhibine</b>, de <b>liquide spermatique</b> et d'<b>ABP</b>. Associée à la prolactine, elle stimule un peu la production d'androgènes par les Leydig</td></tr>
+<tr><td><b>Inhibine</b> (Sertoli, sous FSH et testostérone)</td><td>Hypothalamus et hypophyse</td><td>Freine la GnRH et <b>déprime la FSH</b></td></tr>
+<tr><td><b>Activine</b> (Sertoli)</td><td>Hypophyse</td><td>Effet inverse de l'inhibine</td></tr>
+<tr><td><b>Androgènes</b> (testostérone, DHT)</td><td>Hypophyse</td><td><b>Freinent la LH</b> hypophysaire (et la FSH)</td></tr>
+</table>
+<p>Deux pièges : la spermiation dépend de la LH (via la testostérone), pas de la FSH ; et l'hormone qui freine la LH vient de la <b>cellule de Leydig</b> (testostérone), alors que l'inhibine de la cellule de Sertoli freine surtout la FSH.</p>
+<p>Exemple de raisonnement : si les cellules de Leydig sont détruites, la première conséquence est une <b>chute de la testostérone</b>, dont dépendent la spermatogenèse et la spermiation. L'ABP et l'AMH, elles, viennent des cellules de Sertoli.</p>
+
+<h4>14. Autres facteurs : saisons, toxiques, âge</h4>
+<p>Chez beaucoup de mammifères, la reproduction est saisonnière, réglée surtout par la durée d'éclairement (<b>photopériode</b>), avec une forte montée de la testostérone. Chez l'homme, la photopériode fait varier un peu le nombre et la motilité des spermatozoïdes, la LH, la testostérone et l'activité sexuelle, mais il reste fertile toute l'année.</p>
+<p>Les <b>radiations ionisantes</b> détruisent les spermatogonies ; les anticancéreux antimitotiques peuvent altérer définitivement la lignée.</p>
+<p><b>Andropause.</b> Chez l'homme âgé, la production d'androgènes baisse progressivement avec la fertilité ; la notion de « ménopause masculine » reste discutée. Dans les tubes séminifères, la basale s'<b>épaissit</b>, une fibrose péritubulaire apparaît et la lumière se rétrécit. La maturation des spermatogonies s'altère, les spermatocytes dégénèrent (apoptose massive) et des <b>cellules de Sertoli plurinucléées</b> apparaissent. Comme les tubes sont abîmés, la <b>FSH peut augmenter</b> alors que les cellules de Leydig et la testostérone restent normales (moins d'inhibine).</p>
+
+<h4>15. Les voies spermatiques : du tube droit au canal déférent</h4>
+<table>
+<tr><th>Portion</th><th>Épithélium et paroi</th></tr>
+<tr><td><b>Tubes droits</b> : relient les tubes séminifères au rete testis</td><td>Épithélium <b>cubique simple</b>, qui proviendrait de <b>cellules de Sertoli modifiées</b> : c'est la seule portion bordée uniquement de cellules de Sertoli</td></tr>
+<tr><td><b>Rete testis</b> : réseau de cavités dans le corps de Highmore</td><td>Épithélium <b>aplati</b> (monostratifié pavimenteux)</td></tr>
+<tr><td><b>Canaux (cônes) efférents</b> : 8 à 15 tubules de 20 cm environ, enroulés en hélice en cônes dont la base touche l'épididyme</td><td><b>Cellules prismatiques ciliées</b>, cellules prismatiques glandulaires et cellules basales ; quelques cellules musculaires lisses autour. Ce sont les seules portions <b>ciliées</b></td></tr>
+<tr><td><b>Épididyme</b> : tube pelotonné de 3 à 6 m (tête, corps, queue)</td><td><b>Pseudostratifié</b> : cellules principales à <b>stéréocils</b> et cellules basales ; une couche de muscle lisse <b>circulaire</b>, plus épaisse vers la queue</td></tr>
+<tr><td><b>Canal déférent</b> : 45 cm, 2-3 mm de diamètre</td><td>Épithélium <b>prismatique pseudostratifié</b> ; chorion riche en élastine ; musculeuse en <b>trois couches</b> : <b>longitudinale interne, circulaire moyenne, longitudinale externe</b></td></tr>
+</table>
+<p>Le cours dit que la base des cônes efférents est au contact de l'épididyme ; <b><i>Hors cours</i></b> : les tableaux et définitions précisent qu'ils débouchent dans la <b>tête de l'épididyme</b>.</p>
+<p>Les <b>stéréocils</b> ne sont pas des cils : ce sont de très hautes et fines <b>microvillosités immobiles</b>. À leur base, on voit des vésicules golgiennes d'exocytose. Les tableaux décrivent l'épididyme par « épithélium cylindrique avec stéréocils » ; c'est le même épithélium, que le cours appelle pseudostratifié. Il n'a ni cils ni cellules caliciformes.</p>
+<p>Le canal déférent fait suite à la <b>queue de l'épididyme</b>. Il se dilate en <b>ampoule</b> avant d'entrer dans la prostate ; l'ampoule sert de <b>réservoir</b> de spermatozoïdes entre deux éjaculations. Il communique avec l'urètre par le <b>canal éjaculateur</b>. <b><i>Hors cours</i></b> : la <b>vasectomie</b> retire un fragment du <b>canal déférent</b>.</p>
+<p><b>Ce qui débouche où</b> (tableau « Structure où… » de l'examen) :</p>
+<ul>
+<li>les tubes séminifères → dans le rete testis, par les tubes droits ;</li>
+<li>les canaux efférents → dans la <b>tête de l'épididyme</b> ;</li>
+<li>les <b>vésicules séminales</b> → dans le <b>canal éjaculateur</b> (pas directement dans l'urètre) ;</li>
+<li>les <b>canaux éjaculateurs</b> → dans l'<b>urètre prostatique</b>, qui reçoit aussi les sécrétions de la prostate ;</li>
+<li>les <b>glandes de Cowper</b> (bulbo-urétrales) → dans l'<b>urètre membraneux</b> ;</li>
+<li>les <b>glandes de Littré</b> → dans l'<b>urètre pénien</b>.</li>
+</ul>
+
+<h4>16. Fonctions de l'épididyme, décapacitation et capacitation</h4>
+<p>L'épididyme transporte et fait mûrir les spermatozoïdes. Le transit y dure <b>12 jours</b> en moyenne, et les spermatozoïdes sont <b>stockés dans la queue</b>. Ses cellules sont reliées par des jonctions qui forment la <b>barrière sang-épididyme</b> : elle permet de créer le liquide nécessaire à la maturation et isole les spermatozoïdes du système immunitaire. L'épididyme :</p>
+<ul>
+<li>synthétise des protéines qui interviennent dans l'acquisition de la mobilité ;</li>
+<li><b>réabsorbe 90 %</b> du fluide testiculaire ;</li>
+<li>concentre la <b>L-carnitine</b> à partir du sang et produit des substances pour les spermatozoïdes (L-carnitine, fructose…). La <b>L-carnitine</b>, l'alpha-glucosidase et le myoinositol sont les <b>marqueurs de la fonction épididymaire</b> ;</li>
+<li>produit les <b>facteurs de décapacitation</b> ;</li>
+<li>sécrète des H<sup>+</sup> par des pompes à protons (pH 6,5 à 6,8).</li>
+</ul>
+<p>La <b>décapacitation</b> a lieu dans l'<b>épididyme</b>. Les facteurs de décapacitation se fixent sur des récepteurs de la tête du spermatozoïde et stabilisent les membranes plasmique et acrosomique. Ils empêchent ainsi une rupture précoce de l'acrosome et l'<b>extravasation</b> (sortie des spermatozoïdes à travers la paroi des voies génitales). Ils diminuent la mobilité (moins d'ATP produit et consommé) et augmentent la survie dans le tractus mâle.</p>
+<p>La <b>capacitation</b> est l'étape inverse, obligatoire pour féconder. Elle a lieu dans le <b>tractus génital féminin</b> : les facteurs de décapacitation se détachent et la membrane de la tête se déstructure.</p>
+<table>
+<tr><th></th><th>Décapacitation</th><th>Capacitation</th></tr>
+<tr><td>Lieu</td><td><b>Épididyme</b></td><td><b>Tractus génital féminin</b>, n'importe où, mais surtout la <b>glaire du col utérin</b> ; possible in vitro</td></tr>
+<tr><td>Membrane acrosomique</td><td>Stabilisée</td><td>Fragilisée : la <b>réaction acrosomiale</b>, qui précède la fécondation, devient plus facile</td></tr>
+<tr><td>Mobilité, ATP</td><td>Diminuées</td><td><b>Augmentées</b> (battements plus rapides et plus amples)</td></tr>
+</table>
+<p>Caractères de la capacitation : elle dure <b>5 à 6 heures</b> chez l'homme ; elle n'est <b>pas spécifique de l'espèce</b> ; elle est <b>réversible</b> (replacés dans le tractus mâle, les spermatozoïdes sont décapacités) ; elle est <b>accélérée en période d'œstrus</b> (17β-œstradiol élevé avant l'ovulation). La capacitation in vitro est une étape clé de la fécondation médicalement assistée.</p>
+
+<h4>17. Les glandes annexes</h4>
+<table>
+<tr><th></th><th>Prostate</th><th>Vésicules séminales</th><th>Glandes de Cowper (bulbo-urétrales)</th></tr>
+<tr><td>Structure</td><td>Glande exocrine de 20 g autour du début de l'urètre ; une cinquantaine de glandes <b>tubulo-alvéolaires ramifiées</b> en 3 anneaux (muqueuses, sous-muqueuses, principales), dans un <b>stroma conjonctivo-musculaire</b></td><td>Organes pairs en sac, faits de tubes glandulaires enroulés (15 cm) ; chorion élastique ; chaque glande est entourée d'une épaisse tunique de <b>muscle lisse hélicoïdale</b></td><td>Glandes <b>tubulo-acineuses</b> à sécrétion <b>mucoïde</b> (acini muqueux), dans un stroma conjonctivo-musculaire</td></tr>
+<tr><td>Épithélium</td><td>Cubique à cylindrique (monostratifié)</td><td>Prismatique simple, avec cellules basales ; aspect très <b>festonné</b></td><td></td></tr>
+<tr><td>Part du sperme</td><td><b>25 %</b></td><td><b>70 %</b></td><td></td></tr>
+<tr><td>Sécrétion</td><td>Laiteuse, <b>légèrement acide</b> (pH 6,5) : fructose, <b>acide citrique</b>, <b>ions Zn</b>, enzymes protéolytiques dont le <b>PSA</b>, prostaglandines</td><td><b>Légèrement alcaline</b> : <b>fructose</b>, <b>séménogéline</b>, <b>prostaglandines</b></td><td>Liquide <b>alcalin</b> qui neutralise l'acidité et <b>lubrifie</b> les voies génitales</td></tr>
+<tr><td>Marqueur</td><td><b>Acide citrique</b> (et PSA, zinc)</td><td><b>Fructose</b></td><td></td></tr>
+<tr><td>Débouche dans</td><td>L'urètre prostatique</td><td>Le canal éjaculateur</td><td>L'urètre membraneux</td></tr>
+</table>
+<p><b>Prostate.</b> La lumière des glandes peut contenir des formations lamellaires, les <b>sympexions</b> (concrétions prostatiques), dont le nombre <b>augmente avec l'âge</b> ; elles peuvent donner des calculs et être à l'origine de pathologies (kystes, néoplasmes). <b><i>Hors cours</i></b> : la banque les appelle aussi « corps amylacés ». Ses sécrétions ont plusieurs rôles :</p>
+<ul>
+<li>le fructose est une source d'énergie pour les spermatozoïdes ; l'acide citrique sert à produire l'ATP, et sa baisse fait monter le pH du sperme ;</li>
+<li>le zinc pourrait protéger la chromatine du spermatozoïde d'une stabilisation excessive par les protamines ;</li>
+<li>les sécrétions et le pH freinent la croissance des bactéries, aident à la coagulation du sperme puis à l'élimination du caillot ;</li>
+<li>les prostaglandines provoquent des microcontractions de l'utérus et des trompes, qui aident les spermatozoïdes à remonter vers l'ampoule de la trompe (site de la fécondation).</li>
+</ul>
+<p>Le <b>PSA</b> sanguin est normalement bas ; s'il augmente, cela peut traduire une hyperplasie bénigne ou une tumeur. L'<b>hyperplasie bénigne de la prostate</b> (BPH) est une multiplication du stroma et de l'épithélium qui grossit beaucoup la prostate ; elle peut commencer dès 20 ans et c'est la <b>cause la plus fréquente d'obstruction de l'urètre</b> chez l'homme. Les cancers de l'épithélium prostatique sont en général <b>hormono-dépendants</b> (testostérone, gonadotropines).</p>
+<p>Deux points demandés par les annales ne sont pas dans le cours 9. <b><i>Hors cours</i></b> : la banque attend que la prostate soit la glande dont les sécrétions contiennent de la <b>phosphatase alcaline</b>, alors que le cours ne cite aucune phosphatase. <b><i>Hors cours</i></b> (cours 6) : l'annale de janvier 2018 considère comme vrai que la prostate <b>se contracte sous l'effet de l'ocytocine</b>. Dans cette annale, la proposition fausse est « glande tubulo-<b>acineuse</b> » : la prostate est <b>tubulo-alvéolaire</b>.</p>
+<p><b>Vésicules séminales.</b> Elles ne <b>stockent pas</b> de spermatozoïdes et n'ont pas de sympexions. Leur sécrétion alcaline neutralise l'acidité des voies génitales femelles et aide à la coagulation du sperme. Le <b>fructose</b> nourrit les spermatozoïdes et leur sert pour l'ATP. Les <b>prostaglandines</b> contribuent à la mobilité du sperme, stimulent les muscles lisses des voies génitales femelles et freinent les réactions immunitaires du tractus féminin contre les spermatozoïdes. La <b>séménogéline</b> est une glycoprotéine qui rend le sperme visqueux à l'éjaculation (« coagulation ») : elle protège les spermatozoïdes et colle l'éjaculat à la paroi vaginale. Pendant <b>20 à 30 minutes</b>, le <b>PSA</b> prostatique la dégrade, ce qui liquéfie le sperme et libère les spermatozoïdes ; environ 1 sur 50 000 franchira le col. <b><i>Hors cours</i></b> : le tableau de 2018 attend « <b>alvéoles glandulaires</b> » pour la partie sécrétrice des vésicules séminales ; le cours parle de tubes glandulaires enroulés.</p>
+
+<h4>18. Urètre, pénis, érection et sperme</h4>
+<p>L'urètre masculin (voir aussi le chapitre 8) comprend l'urètre <b>prostatique</b>, l'urètre <b>membraneux</b> et l'urètre <b>spongieux</b> (pénien), qui entre dans la formation du pénis.</p>
+<p><b>Le pénis</b> est formé d'un <b>corps spongieux</b> et de deux <b>corps caverneux</b>, structures érectiles recouvertes de peau :</p>
+<ul>
+<li>le <b>corps spongieux</b> (12 à 16 cm) est médian et ventral ; il entoure l'<b>urètre pénien</b> et se renfle en avant pour former le <b>gland</b> ;</li>
+<li>les <b>corps caverneux</b> sont deux demi-cylindres accolés, séparés par une cloison médiane incomplète, la <b>cloison pectiniforme</b>, <b>fibro-élastique</b> (« fibres élastiques » dans les tableaux) ;</li>
+<li>le <b>prépuce</b> est un repli de la <b>peau</b> au bout du pénis ; sa face interne a un épithélium de type épidermoïde.</li>
+</ul>
+<p>Les formations érectiles sont entourées par une <b>albuginée fibro-élastique</b>. Celle-ci envoie des cloisons (muscle lisse, vaisseaux) qui délimitent des cavités pleines de sang, les <b>aréoles</b> ou cavernes (sinusoïdes veineux) : aréoles et cloisons forment le <b>tissu érectile</b>. Le sang y arrive par les <b>artères hélicines à coussinet</b> (artères érectiles) ; les veines de retour ont des sphincters, et il existe des anastomoses artério-veineuses. <b><i>Hors cours</i></b> : la banque attend que l'<b>albuginée du corps caverneux</b> soit la structure la <b>moins extensible</b> pendant l'érection.</p>
+<p>L'<b>urètre pénien</b> présente des glandes muqueuses intraépithéliales, les <b>glandes de Littré</b>. Au niveau du gland, l'urètre terminal est <b>pluristratifié pavimenteux non kératinisé</b>.</p>
+<p><b>L'érection</b> associe :</p>
+<ul>
+<li>la <b>vasodilatation</b> des artères érectiles, la <b>fermeture des anastomoses</b> et le blocage du retour veineux ;</li>
+<li>la <b>relaxation des muscles lisses des aréoles</b> et la contraction des muscles striés du périnée.</li>
+</ul>
+<p>Elle est commandée par des centres de la moelle <b>lombaire et sacrée</b>. L'<b>éjaculation</b>, déclenchée par la sensibilité du gland et l'excitation psychique, se fait en deux temps : le sperme contenu dans les <b>ampoules des canaux déférents</b> passe dans l'urètre prostatique, puis il est expulsé par des contractions saccadées des muscles du périnée. La <b>détumescence</b> vient de la <b>vasoconstriction des artères</b>, de la <b>vasodilatation des veines</b> et de la contraction des muscles lisses.</p>
+<p><b>Le sperme</b> comprend une fraction <b>spermatique</b> (spermatozoïdes, sécrétions prostatiques et épididymaires) et une fraction <b>postspermatique</b> (sécrétions des vésicules séminales). Il est blanc laiteux : <b>2,5 à 4 ml</b>, avec <b>40 à 200 millions de spermatozoïdes par ml</b> (spermogramme). Il contient des facteurs immunodépresseurs qui empêchent les réactions immunitaires. Les spermatozoïdes survivent <b>trois jours</b> dans l'utérus et les trompes.</p>
+
+<h4>19. Autres détails du cours</h4>
+<p class="fiche-intro">Aucune question de l'app ne porte sur ces détails, mais ils sont dans le cours : lis-les une fois pour ne pas être surprise à l'examen.</p>
+<p><b>Morphologie au microscope.</b> Sur les images du cours, la cellule de Sertoli se reconnaît à son noyau euchromatique à nucléole ; le spermatocyte I au stade pachytène, aux tétrades de son noyau rond ; les spermatides précoces, à leur petit noyau rond. En phase de la coiffe, l'acrosome forme un croissant (rouge en microscopie optique, sombre en microscopie électronique) sur le pôle apical du noyau ; en phase acrosomienne, il chapeaute tout l'avant du noyau, où ne restent que quelques zones euchromatiques ; en phase finale, le noyau est filiforme et très hétérochromatique.</p>
+<p><b>Spermatozoïde au microscope.</b> Le noyau est petit, très hétérochromatique et lancéolé ; la pièce intermédiaire et le flagelle sont très fins. Les spermatogonies Ad font des cycles de mitoses constants à partir de la puberté.</p>
+<p><b>Glandes et pénis au microscope.</b> Les glandes prostatiques sont entourées d'un réseau lâche de muscle lisse, et une sympexion se colore en vert dans leur lumière. La glande de Cowper montre des lobules, des canaux intralobulaires et interlobulaires et des acini muqueux. Dans le corps caverneux, la cloison pectiniforme se colore en orange et les sinusoïdes veineux forment le tissu érectile.</p>
+<p><b>Épididyme.</b> La hauteur des cellules diminue de la tête vers la queue. En coupe, les points foncés de la lumière sont les noyaux des spermatozoïdes.</p>
+`
+  }
 ] });
