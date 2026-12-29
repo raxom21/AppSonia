@@ -1445,5 +1445,194 @@ HISTO.register({ fiches: [
 <p><b>Glandes de l'endomètre au microscope.</b> En phase sécrétoire débutante (20e-24e jour), les glandes très sinueuses ont une lumière très large encombrée de sécrétions, un noyau basal, et des cellules déciduales à gros noyau apparaissent dans un chorion œdémateux ; en phase sécrétoire tardive (24e-26e jour), l'œdème est très développé et le chorion est infiltré de nombreux polynucléaires. Au microscope électronique, le glycogène β s'accumule massivement au pôle basal des cellules glandulaires au 16e-17e jour.</p>
 <p><b>Ovaire après la ménopause.</b> Il est réduit à un conjonctif dense fibreux parsemé de corps blancs.</p>
 `
+  },
+  // ================================================================ 11. Organes lymphoïdes
+  { ch: 'lymphoide', complete: true, title: 'Fiche complète · Organes lymphoïdes', src: 'Cours 11, p. 1-42 ; questions de la banque, des annales et des tableaux du chapitre',
+    html: `
+<p class="fiche-intro">Lis cette fiche d'un bout à l'autre (30 à 35 minutes), puis fais les QCM, les tableaux et les définitions du chapitre 11 : tout ce qu'ils demandent est expliqué ici. Tout vient du cours, sauf les passages marqués « <b><i>Hors cours</i></b> » : ils donnent la réponse attendue par une question de la banque ou d'une annale que le cours de ce chapitre ne traite pas.</p>
+<p class="fiche-exam"><b>À l'examen</b> : les annales de 2017 et 2018 posent presque toujours les mêmes questions sur trois organes. Le <b>thymus</b> : où sont les corps de Hassal (dans la médullaire seulement), de quoi sont faites ses travées (de conjonctif, pas de cellules épithéliales), où sont les cellules nurses (dans le cortex thymique, jamais dans un ganglion). Le <b>ganglion lymphatique</b> : quelle zone est T dépendante (le paracortex) et où arrive la lymphe (le sinus marginal). La <b>rate</b> : qu'est-ce qui appartient à la pulpe blanche (artère centrale, manchon T) ou à la pulpe rouge (cordons de Billroth, sinusoïdes <b>sanguins</b>, recyclage du fer, hématopoïèse de l'embryon). S'y ajoute chaque année une question sur les IgA (section 10). Le tableau de la section 14 compare les trois organes : apprends-le.</p>
+
+<h4>1. Le système immunitaire et ses cellules</h4>
+<p>Le système immunitaire repose sur l'activation de plusieurs catégories de cellules, dont les <b>lymphocytes B et T</b> sont les composants clés. Il a cinq caractéristiques :</p>
+<ul>
+<li>la <b>spécificité</b> : la reconnaissance d'un pathogène par les lymphocytes est spécifique ;</li>
+<li>la <b>diversité</b> : les lymphocytes génèrent au hasard des récepteurs capables de reconnaître un très grand nombre d'antigènes ;</li>
+<li>la <b>mémoire</b> : des lymphocytes B et T mémoires reconnaissent et éliminent rapidement un antigène déjà rencontré ;</li>
+<li>la <b>limitation de la réponse</b> : la réponse cesse dès que l'antigène disparaît ;</li>
+<li>la <b>tolérance</b> : le système ne répond pas aux antigènes du soi (auto-antigènes) ni à des antigènes étrangers non pathogènes.</li>
+</ul>
+<p>Les cellules de l'immunité se répartissent en trois groupes :</p>
+<table>
+<tr><th>Groupe</th><th>Cellules</th></tr>
+<tr><td><b>Lymphocytes</b></td><td>Les <b>B</b> répondent à des antigènes libres ou liés à des cellules ; les <b>T helpers</b> et les <b>T cytotoxiques</b> répondent à des antigènes présentés par des cellules présentatrices</td></tr>
+<tr><td><b>Cellules accessoires</b> (présentatrices d'antigènes)</td><td>Macrophages, cellules dendritiques (par exemple les cellules de Langerhans de l'épiderme), <b>cellules dendritiques folliculaires</b> (des nodules lymphoïdes), cellules M de l'intestin</td></tr>
+<tr><td><b>Cellules effectrices</b> (éliminent pathogènes, corps étrangers et <b>cellules tumorales</b>)</td><td>Macrophages, polynucléaires neutrophiles, <b>lymphocytes T cytotoxiques</b>, natural killers (NK)</td></tr>
+</table>
+<p>Parmi les lymphocytes, c'est donc le <b>lymphocyte T</b> (cytotoxique) qui a une activité cytotoxique et qui peut détecter et éliminer des cellules tumorales ; le lymphocyte B et le plasmatocyte ne tuent pas de cellules.</p>
+<p>On distingue deux types de réactions :</p>
+<ul>
+<li>l'<b>immunité humorale</b>, qui repose sur les <b>anticorps</b> libérés par les <b>plasmatocytes</b> (plasmocytes) issus des lymphocytes B ;</li>
+<li>l'<b>immunité cellulaire</b>, qui passe par la phagocytose du pathogène, en particulier quand il est intracellulaire et donc inaccessible aux anticorps.</li>
+</ul>
+<p>Le système garde en mémoire les pathogènes rencontrés, mais l'agresseur (bactérie, virus, parasite) peut toujours développer des stratégies pour lui échapper, appelées <b>résistances</b>.</p>
+
+<h4>2. Les lymphocytes</h4>
+<p>Les lymphocytes assurent la reconnaissance spécifique et la mémoire du système immunitaire. Un adulte en compte environ <b>10<sup>12</sup></b>. Ce sont de petites cellules de <b>7 à 10 µm</b> sur un frottis sanguin, avec un <b>noyau rond très hétérochromatique</b> qui occupe presque tout le volume et très peu de cytoplasme. <b>Aucun critère morphologique</b>, même au microscope électronique, ne permet de distinguer les différents types : il faut détecter leurs molécules de surface (section 4).</p>
+<p>On les trouve dans le sang et la lymphe, dans les tissus et organes lymphoïdes, et dans le conjonctif lors des réactions immunitaires. Ils traversent l'endothélium des capillaires et des veinules post-capillaires (<b>diapédèse</b>) et peuvent même traverser les épithéliums des muqueuses jusque dans la lumière des organes.</p>
+<p>Caractères communs à tous les lymphocytes :</p>
+<ul>
+<li>à la différence des autres cellules du sang, ils <b>recirculent</b> en permanence du sang vers les tissus et inversement, y compris dans les organes lymphoïdes. Ils passent du sang vers les tissus dans les <b>veinules post-capillaires à hautes cellules endothéliales</b> (ganglions lymphatiques, plaques de Peyer, thymus) ;</li>
+<li>chaque lymphocyte porte des récepteurs qui reconnaissent <b>un seul antigène</b> (épitope) ;</li>
+<li>activé par son antigène, il subit une <b>prolifération clonale</b>, qui amplifie la réponse ;</li>
+<li>il garde la <b>mémoire</b> de l'antigène rencontré.</li>
+</ul>
+<p><b>Origine.</b> La <b>moelle osseuse</b> produit les lymphocytes B et T : ses cellules souches pluripotentes donnent des cellules souches lymphoïdes, qui produisent des cellules souches de type B, de type T et les natural killers. Les cellules souches B se différencient <b>dans la moelle osseuse</b> ; les cellules souches T se différencient <b>dans le thymus</b>. Les lymphocytes T qu'on observe dans le sang ou les organes lymphoïdes se sont donc différenciés dans le thymus. La moelle osseuse et le thymus sont les <b>organes lymphoïdes primaires</b>.</p>
+
+<h4>3. Les lymphocytes B</h4>
+<p><b>Sélection dans la moelle osseuse.</b> Les cellules souches B prolifèrent au contact des <b>cellules stromales</b> de la moelle. En mûrissant, elles expriment à leur surface des immunoglobulines (<b>IgM ou IgD</b>) et deux protéines, Igα et Igβ : l'ensemble forme le complexe récepteur d'antigène du lymphocyte B. Les antigènes du soi des cellules stromales testent ces récepteurs : les lymphocytes B qui se lient <b>fortement</b> aux antigènes du soi sont <b>éliminés par apoptose</b> ; ceux qui les reconnaissent avec une faible affinité sont sélectionnés et gagnent les organes lymphoïdes secondaires par la circulation.</p>
+<p><b>Les lymphocytes B matures</b> (B pour Bone marrow, ou pour bourse de Fabricius chez les oiseaux) portent des immunoglobulines qui servent de récepteurs aux antigènes. Ils se répartissent dans tous les organes lymphoïdes secondaires, en particulier dans les <b>nodules lymphoïdes</b> des ganglions et de la rate. Stimulés par un antigène, ils se divisent et se transforment en <b>plasmatocytes producteurs d'anticorps</b> (Ig). <b><i>Hors cours</i></b> : le plasmatocyte est une cellule très riche en REG (RER) ; c'est donc le lymphocyte B qui se différencie en une cellule très riche en RER.</p>
+<p>Leur activation passe par les <b>cellules présentatrices d'antigènes</b> et l'aide des <b>lymphocytes T helpers</b> (auxiliaires) : après avoir reconnu un antigène, le lymphocyte B a besoin d'un T helper avant de produire des immunoglobulines. Leur phase de prolifération a lieu le plus souvent dans les <b>centres germinatifs clairs</b> des nodules lymphoïdes. Ils donnent aussi des <b>lymphocytes B mémoires</b>, situés dans la <b>couronne lymphocytaire dense</b>, en périphérie du centre germinatif.</p>
+
+<h4>4. Les lymphocytes T et le système CD</h4>
+<p>Le thymus est l'organe de la prolifération, de la différenciation et de la maturation des lymphocytes T. Sa fonction est de sélectionner des lymphocytes T qui <b>reconnaissent le CMH</b> (complexe majeur d'histocompatibilité, MHC) mais <b>ne réagissent pas aux antigènes du soi</b> (sections 7 et 8). Il en sort trois types de lymphocytes :</p>
+<table>
+<tr><th>Type</th><th>Récepteurs</th><th>Reconnaît l'antigène présenté par</th><th>Rôle</th></tr>
+<tr><td><b>T cytotoxiques</b> (T tueurs)</td><td>TCR + <b>CD8</b></td><td>Le <b>CMH de classe I</b></td><td>Uniquement l'<b>immunité cellulaire</b> : ils tuent les cellules infectées par un virus et les cellules tumorales</td></tr>
+<tr><td><b>T helpers</b> (auxiliaires)</td><td>TCR + <b>CD4</b></td><td>Le <b>CMH de classe II</b></td><td>Deux sous-types : <b>TH1</b>, contre les pathogènes intracellulaires (virus, certaines bactéries comme les mycoplasmes, parasites unicellulaires comme Plasmodium) ; <b>TH2</b>, contre les parasitoses intestinales (helminthiases), avec production d'<b>IgE</b> par les plasmatocytes et activation des éosinophiles et des mastocytes (peu de macrophages)</td></tr>
+<tr><td><b>NK</b> (natural killers)</td><td><b>CD16</b></td><td></td><td>Cellules tueuses naturelles</td></tr>
+</table>
+<p><b>Le système CD.</b> Comme les lymphocytes ne se reconnaissent pas au microscope, on détecte des molécules de surface définies : les <b>antigènes CD</b> (Cluster of Differentiation). Chacun est défini par un groupe d'anticorps monoclonaux qui reconnaissent une molécule caractéristique d'un type cellulaire (même masse moléculaire, même distribution). On en connaît plus de deux cents, et la liste s'allonge. Ces « CD markers » servent au diagnostic : on les localise par immunohistochimie avec des anticorps monoclonaux. À retenir : <b>CD4</b> = récepteur du CMH II des <b>T helpers</b> ; <b>CD8</b> = <b>T cytotoxiques</b> ; <b>CD16</b> = <b>natural killers</b>.</p>
+<p>Les interactions entre lymphocytes B, lymphocytes T, cellules présentatrices et cellules mémoires sont régies par des molécules comme les <b>cytokines</b> et les <b>interleukines</b>. <b><i>Hors cours</i></b> : la banque attend que ce soit le <b>lymphocyte T helper</b> qui synthétise les interleukines ; le cours ne nomme pas la cellule productrice.</p>
+
+<h4>5. Les organes lymphoïdes</h4>
+<table>
+<tr><th>Organes lymphoïdes primaires</th><th>Organes lymphoïdes secondaires</th></tr>
+<tr><td>La <b>moelle osseuse</b> hématopoïétique (lymphocytes B)<br>Le <b>thymus</b> (lymphocytes T)</td><td>Les <b>ganglions lymphatiques</b>, branchés principalement sur la circulation <b>lymphatique</b><br>La <b>rate</b>, branchée sur la circulation <b>sanguine</b><br>Le tissu lymphoïde associé aux muqueuses (<b>MALT</b>), organisé par endroits en grandes structures : les <b>amygdales</b>, l'<b>appendice</b> et les <b>plaques de Peyer</b></td></tr>
+</table>
+<p>Après leur différenciation dans les organes primaires, les lymphocytes B et T gagnent les organes secondaires par le sang ou la lymphe. Là, au contact des antigènes, ils sont activés et se multiplient dans des follicules lymphoïdes. Selon l'antigène, la réponse produit des anticorps, des lymphocytes T cytotoxiques ou les deux. Ces réponses sont spécifiques et laissent une mémoire ; elles aboutissent toujours à une forte <b>expansion clonale</b>, qui donne des plasmatocytes sécréteurs d'anticorps, des lymphocytes T effecteurs (cytotoxiques) et des lymphocytes B et T mémoires.</p>
+
+<h4>6. Le thymus : organisation générale</h4>
+<p>Le thymus est un organe <b>bilobé</b> (deux lobes séparés par une cloison conjonctive), situé dans le <b>médiastin antérieur</b>, au-dessus du cœur, dans la zone des gros vaisseaux. Il pèse <b>20 g chez l'enfant</b> et <b>40 g à la puberté</b>, puis s'atrophie chez l'adulte.</p>
+<p>Chaque lobe est entouré d'une <b>capsule</b> qui envoie en profondeur des <b>travées conjonctives incomplètes</b> : elles délimitent les <b>lobules thymiques</b> (0,5 à 2 mm). Capsule et travées sont faites de <b>conjonctif dense</b> ; elles contiennent des adipocytes qui augmentent avec l'âge. Piège d'annale : les travées du thymus sont <b>conjonctives</b>, elles ne sont <b>pas formées de cellules épithéliales</b>. Il n'y a <b>pas de trame conjonctive à l'intérieur de l'organe</b>, et comme les travées sont incomplètes, les lobules communiquent entre eux par la médullaire.</p>
+<p>Chaque lobule a une <b>zone corticale</b> périphérique, <b>plus foncée</b> (plus dense, très riche en thymocytes), et une <b>zone médullaire</b> centrale, <b>plus claire</b>. Le thymus n'a <b>pas de nodules lymphoïdes</b>, contrairement aux organes lymphoïdes secondaires, et pas de sinus marginal.</p>
+<p><b>La vascularisation.</b> Le thymus est <b>branché sur la circulation sanguine</b>. Les artères thymiques entrent par la capsule et les cloisons puis se placent à la <b>jonction cortico-médullaire</b>, d'où partent des boucles capillaires vers le cortex. Les <b>veinules post-capillaires</b> sont aussi à la jonction cortico-médullaire : c'est par elles que les précurseurs des lymphocytes T venus de la moelle <b>entrent</b> dans le thymus, et par elles que les lymphocytes T matures, sélectionnés, <b>en ressortent</b> vers le sang.</p>
+
+<h4>7. Le thymus : les cellules stromales et la barrière sang-thymus</h4>
+<p>Le thymus contient deux populations de cellules : les <b>thymocytes</b> (les lymphocytes T en cours de maturation) et les <b>cellules stromales</b>, de cinq types :</p>
+<ol>
+<li><b>Les cellules épithéliales sous-capsulaires</b>, qui s'étendent aussi le long des travées et autour des vaisseaux.</li>
+<li><b>Les cellules épithéliales corticales</b> : des cellules <b>étoilées</b>, d'origine <b>ectodermique</b>, qui forment un réseau dans le cortex, reliées par des <b>desmosomes</b>, et qui produisent des facteurs thymiques. Certaines, les <b>cellules nourricières</b> ou <b>cellules nurses</b>, sont plus grandes (<b>plus de 50 µm</b>), avec de nombreux replis membranaires (zones de sélection des thymocytes) ; elles expriment le <b>CMH de classes I et II</b>. Les cellules nurses sont <b>propres au cortex thymique</b> : un ganglion lymphatique n'en a pas.</li>
+<li><b>Les cellules épithéliales médullaires</b>, d'origine <b>endodermique</b>. Après leur mort, elles s'accumulent et forment les <b>corps de Hassal</b>.</li>
+<li><b>Des cellules dendritiques</b>, issues de la moelle osseuse et <b>confinées dans la médullaire</b>.</li>
+<li><b>Des macrophages</b>, présents dans le cortex <b>et</b> la médullaire.</li>
+</ol>
+<p><b>La barrière sang-thymus.</b> Dans le cortex, les cellules épithéliales doublent les vaisseaux : le sang des capillaires corticaux est isolé des thymocytes par l'<b>endothélium</b>, une <b>double basale</b> et une <b>couche de cellules épithéliales</b> (avec des jonctions serrées). Des <b>macrophages</b> placés près de cette barrière capturent les antigènes apportés par le sang, ce qui limite le risque d'auto-immunité. La barrière sang-thymus n'existe que <b>dans le cortex</b> : la médullaire en est dépourvue.</p>
+
+<h4>8. La sélection des lymphocytes T</h4>
+<p>Les précurseurs des thymocytes viennent de la moelle osseuse par le sang, entrent à la jonction cortico-médullaire, puis migrent vers le <b>cortex superficiel</b>, où les <b>cellules nurses</b> les prennent en charge : elles favorisent leur multiplication et leur différenciation par des facteurs de croissance.</p>
+<p><b>Étape 1 : les doubles négatifs (cortex superficiel).</b> Ces thymocytes naïfs n'ont ni TCR (T cell receptor), ni CD4, ni CD8 : ce sont des « double negative T cells » (<b>DN</b>). Ils prolifèrent dans la région périphérique du cortex, passent par 4 stades DN au cours desquels leurs gènes se réarrangent, et commencent à exprimer un <b>pré-TCR</b> (CD3+).</p>
+<p><b>Étape 2 : les doubles positifs et la sélection positive (cortex profond).</b> Plus profondément, entourés par les cellules épithéliales corticales, les thymocytes deviennent <b>doubles positifs</b> (<b>DP</b> : CD4+ et CD8+) et deviennent réceptifs aux antigènes présentés par le CMH. Les cellules épithéliales corticales (et les cellules nurses), qui expriment le CMH I et II, font la <b>sélection positive</b> :</p>
+<ul>
+<li>les thymocytes dont le <b>TCR reconnaît un antigène présenté par le CMH I ou II</b> reçoivent des facteurs de croissance et survivent. Ils perdent ensuite l'un de leurs deux corécepteurs et deviennent CD4+ (T helper) ou CD8+ (T cytotoxique). Rappel : le CMH I est reconnu par le TCR associé au CD8, le CMH II par le TCR associé au CD4 ;</li>
+<li>ceux dont le TCR est absent ou non fonctionnel reçoivent des facteurs pro-apoptotiques et sont éliminés.</li>
+</ul>
+<p><b>Étape 3 : la sélection négative (médullaire et jonction cortico-médullaire).</b> Les <b>cellules épithéliales médullaires</b> et les <b>cellules dendritiques</b> présentent, par le CMH I ou II, tout l'éventail des antigènes du soi ; leur expression est contrôlée par la <b>protéine AIRE</b> (autoimmune regulator). Les lymphocytes qui reconnaissent le soi avec une <b>forte affinité</b> sont <b>éliminés par apoptose</b> : c'est la <b>sélection négative</b>. Ceux qui le reconnaissent avec une <b>faible affinité</b> (tolérants) sont sélectionnés et deviennent CD4+ ou CD8+. Une mutation du gène AIRE provoque le <b>syndrome polyendocrinien auto-immun de type 1</b> : les lymphocytes qui reconnaissent le soi ne sont plus éliminés, d'où de nombreuses maladies auto-immunes.</p>
+<p>Au total, <b>95 % des thymocytes</b> sont éliminés par apoptose : le thymus est l'organe lymphoïde au <b>taux d'apoptose le plus élevé</b>. Les thymocytes fonctionnels rejoignent la circulation par les veinules post-capillaires de la jonction cortico-médullaire.</p>
+<table>
+<tr><th>Zone</th><th>Cellules</th><th>Ce qui s'y passe</th></tr>
+<tr><td>Cortex superficiel</td><td>Cellules nurses, thymocytes doubles négatifs</td><td>Prolifération, pré-TCR</td></tr>
+<tr><td>Cortex profond</td><td>Cellules épithéliales corticales, thymocytes doubles positifs</td><td><b>Sélection positive</b> (TCR capable de reconnaître le CMH)</td></tr>
+<tr><td>Médullaire et jonction cortico-médullaire</td><td>Cellules épithéliales médullaires, cellules dendritiques, corps de Hassal</td><td><b>Sélection négative</b> (protéine AIRE), sortie des lymphocytes T matures</td></tr>
+</table>
+
+<h4>9. La médullaire du thymus et l'évolution avec l'âge</h4>
+<p>La médullaire ne contient que <b>15 à 20 %</b> des thymocytes matures venus du cortex (ne confonds pas avec les 95 % éliminés). Elle est faite surtout de cellules épithéliales d'origine endodermique et des <b>corps de Hassal</b> : des amas de <b>cellules épithéliales dégénérées</b> qui renferment un matériel fibrillaire <b>éosinophile</b>, surtout de la <b>kératohyaline</b>. Les corps de Hassal n'existent <b>que dans la médullaire</b> du thymus (jamais dans le cortex, ni dans la rate ou les ganglions), et ils <b>augmentent en taille et en nombre avec l'âge</b>.</p>
+<p><b>L'évolution avec l'âge.</b> Chez l'humain, le thymus est entièrement développé avant la naissance et produit beaucoup de lymphocytes T avant la puberté. À la naissance et pendant les premières années, il est très cellularisé et n'a pas (ou très peu) de corps de Hassal. Il commence à régresser <b>à partir de la puberté</b> (et non dès la naissance). Chez l'adulte, la régression est plus marquée : la <b>zone corticale se réduit</b> (moins de thymocytes), les corps de Hassal deviennent de plus en plus volumineux, les travées s'épaississent (sclérose, fibrose) et le tissu adipeux s'étend. Le thymus reste néanmoins <b>partiellement fonctionnel toute la vie</b>, pour former de nouveaux lymphocytes T.</p>
+
+<h4>10. Le MALT et le nodule lymphoïde</h4>
+<p><b>Le tissu lymphoïde diffus (MALT)</b> est associé aux muqueuses des grands systèmes d'organes, qu'il protège. Il n'a généralement pas d'organisation particulière : ses cellules sont espacées (lymphocytes B et T, cellules dendritiques, macrophages, plasmatocytes). On le trouve dans le derme ou dans le <b>chorion des muqueuses</b> digestive, respiratoire, urinaire et génitale. Par endroits, il s'organise en <b>nodules lymphoïdes</b>, particulièrement abondants dans les <b>plaques de Peyer</b> de l'iléon, l'<b>appendice</b> iléo-cæcal et les <b>amygdales</b>.</p>
+<p><b><i>Hors cours</i></b> (vu aux cours 3 et 4) : les IgA. Dans la muqueuse digestive, les plasmatocytes du tissu lymphoïde produisent des <b>IgA</b>, qui neutralisent les antigènes ; les lymphocytes B activés dans les centres germinatifs des <b>plaques de Peyer</b> retournent dans la muqueuse. Les annales en déduisent que les structures du MALT (amygdales palatines et pharyngées, appendice, plaques de Peyer, nodules du MALT) sont spécialisées dans la <b>production d'IgA</b>, contrairement aux <b>ganglions lymphatiques</b>, au thymus et à la rate. La banque ajoute que les IgA sont les immunoglobulines du lait, de la salive et du mucus intestinal. Le cours 3 décrit aussi l'<b>amygdale palatine</b> : ses <b>cryptes</b> sont bordées par l'épithélium buccal <b>pluristratifié</b> pavimenteux non kératinisé, au milieu du tissu lymphoïde.</p>
+<p><b>Le nodule lymphoïde</b> (ou follicule lymphoïde) est l'<b>unité fonctionnelle du système lymphoïde</b> : une sphère de tissu lymphoïde dense, de 100-200 µm à 1-3 mm selon son état d'activation, dont la matrice est faite de <b>réticuline (collagène III)</b>. Il en existe deux types :</p>
+<ul>
+<li>les <b>nodules primaires</b>, non actifs, <b>sans centre germinatif</b> ;</li>
+<li>les <b>nodules secondaires</b>, actifs, avec un <b>centre germinatif clair</b> bien visible et une couronne périphérique foncée. Chez un individu qui n'a jamais rencontré d'antigène, il n'y a donc <b>pas de centres germinatifs</b>.</li>
+</ul>
+<p>Un nodule actif comprend :</p>
+<table>
+<tr><th>Zone</th><th>Contenu</th></tr>
+<tr><td><b>Centre germinatif</b> (zone B dépendante)</td><td><b>Cellules dendritiques folliculaires</b> (FDC), <b>lymphoblastes B</b> (forte activité mitotique), plasmablastes, macrophages, et des <b>cellules réticulées</b> qui produisent le collagène III</td></tr>
+<tr><td><b>Manteau</b> ou couronne lymphocytaire dense (zone B dépendante)</td><td>Des <b>lymphocytes B différenciés</b> à noyau dense : les <b>lymphocytes B mémoires</b> ; des cellules dendritiques, surtout à la jonction avec le centre germinatif</td></tr>
+<tr><td>Zone marginale</td><td>Plus diffuse, elle fait la jonction avec les structures voisines</td></tr>
+<tr><td><b>Zone T dépendante</b> ou parafolliculaire</td><td>En forme de croissant : <b>lymphocytes T</b> (helpers, suppresseurs, cytotoxiques), macrophages et <b>veinules à hautes cellules endothéliales</b></td></tr>
+</table>
+<p>Les lymphocytes B mémoires sont donc dans la couronne, <b>pas au centre</b> du centre germinatif. Les <b>cellules dendritiques folliculaires</b> forment un réseau dans le nodule ; elles <b>ne proviennent pas de la moelle osseuse</b> (contrairement aux lymphoblastes, plasmablastes, plasmatocytes et macrophages). Elles gardent des antigènes à leur surface et les présentent aux lymphocytes B mûrs, qui sont activés si leurs immunoglobulines ont une haute affinité pour l'antigène.</p>
+
+<h4>11. Le ganglion lymphatique</h4>
+<p>Les ganglions lymphatiques sont des organes <b>réniformes</b> placés à des points de confluence des vaisseaux lymphatiques, en chaînes (régions inguinales et axillaires, ganglions mésentériques et médiastinaux). On en compte <b>500 à 1000</b> chez l'homme (500 à 800 g au total), de 1-2 mm à 5 cm selon leur état d'activation. Ils sont branchés <b>principalement sur la circulation lymphatique</b>, mais aussi sur la circulation sanguine (artère et veine au hile). Ils ont trois régions concentriques :</p>
+<p><b>1. La capsule et le sinus marginal.</b> La capsule, de conjonctif dense, est percée d'orifices où s'abouchent les <b>vaisseaux lymphatiques afférents</b>, pourvus de <b>valvules</b> anti-reflux. Ils s'ouvrent dans une cavité sous la capsule : le <b>sinus sous-capsulaire</b> ou <b>sinus marginal</b>, où se distribue la lymphe qui arrive. Sa paroi côté capsule est un endothélium ; sa paroi interne porte des <b>cellules dendritiques</b> ; sa lumière contient un fin réseau de réticuline, quelques cellules réticulées et des macrophages. Du sinus marginal partent les <b>sinus radiaires</b> (paratrabéculaires), qui s'enfoncent dans le cortex entre les nodules jusque dans la médullaire, le long de travées conjonctives issues de la capsule ; leur <b>endothélium est discontinu</b>. Un ganglion a toujours un sinus marginal.</p>
+<p><b>2. La zone corticale</b>, en deux couches :</p>
+<ul>
+<li>le <b>cortex externe</b>, riche en follicules lymphoïdes : il correspond à la <b>zone B dépendante</b> des nodules (centres germinatifs et manteaux) ;</li>
+<li>le <b>cortex interne</b>, aussi appelé <b>paracortex</b> (zone paracorticale) ou cortex profond : il réunit les zones T dépendantes des nodules. C'est la <b>zone T dépendante</b> du ganglion, où se concentrent les lymphocytes T, dont les T helpers CD4+.</li>
+</ul>
+<p><b>3. La zone médullaire</b> contient des <b>cordons médullaires</b>, en continuité avec le paracortex, qui renferment des <b>lymphocytes B</b>, des <b>plasmatocytes</b> (qui sécrètent les immunoglobulines), des <b>macrophages</b>, des <b>cellules réticulaires</b> et un réseau de réticuline : ce sont les cellules réticulaires qui fabriquent la trame conjonctive de la médullaire du ganglion. Entre les cordons se trouvent les <b>sinus radiaires médullaires</b>, drainés par les <b>vaisseaux lymphatiques efférents</b> (et non afférents). Le <b>hile</b> est la seule région de la médullaire qui n'est pas entourée par le cortex : c'est là qu'entrent l'artère et la veine et que part le gros vaisseau lymphatique efférent.</p>
+<p>Le trajet de la lymphe : lymphatiques afférents, sinus marginal, sinus radiaires corticaux, sinus radiaires médullaires, lymphatique efférent au hile. Le cours montre aussi la recherche du <b>ganglion sentinelle</b>, prélevé et analysé pour évaluer le risque de métastases d'un carcinome mammaire.</p>
+
+<h4>12. La rate : organisation et vascularisation</h4>
+<p>La rate pèse <b>150 à 200 g</b> (10 × 8 cm). Elle est située dans la partie supérieure de l'abdomen, sous le diaphragme, entourée par le péritoine ; c'est l'un des plus grands organes lymphoïdes. Elle est <b>branchée sur la circulation sanguine</b> : son drainage lymphatique se réduit à des capillaires lymphatiques issus de la pulpe blanche et à des vaisseaux efférents qui sortent au hile. Elle n'a pas de lymphatiques afférents ni de sinus marginal capsulaire.</p>
+<p>La rate n'a <b>pas de cortex ni de médullaire</b>, contrairement au ganglion. Elle a deux composants aux fonctions différentes :</p>
+<ul>
+<li>la <b>pulpe rouge</b>, qui représente <b>75 % du volume</b> de l'organe ;</li>
+<li>la <b>pulpe blanche</b>, faite de nodules lymphoïdes (1-2 mm) dispersés dans la pulpe rouge.</li>
+</ul>
+<p>Elle est entourée d'une <b>capsule de conjonctif dense</b> contenant quelques <b>fibres musculaires lisses</b> (et non d'un épithélium cubique). De la capsule partent des cloisons conjonctives (travées) incomplètes et ramifiées, par lesquelles entrent les gros vaisseaux. Le <b>stroma</b> est une trame de <b>réticuline (collagène III)</b>, qui forme l'armature des cordons de Billroth.</p>
+<p><b>La vascularisation artérielle</b>, dans l'ordre :</p>
+<ol>
+<li>l'<b>artère splénique</b> entre au hile et se ramifie en artères capsulaires ;</li>
+<li>les <b>artères trabéculaires</b> parcourent les travées. Ce sont des artères <b>musculaires</b> qui contrôlent le flux sanguin (régulation hémodynamique) ;</li>
+<li>à la sortie des travées, l'artériole est entourée d'un <b>manchon lymphoïde périartériel</b> (<b>PALS</b>) de lymphocytes T : c'est la <b>zone T dépendante</b> de la rate. De place en place, elle traverse des nodules lymphoïdes, placés de façon excentrique par rapport au manchon : on l'appelle alors <b>artère centrale</b>. Sa paroi est réduite à l'<b>endothélium et 1 à 2 couches de muscle lisse, sans adventice</b> ;</li>
+<li>en quittant le manchon, elle devient l'<b>artère pénicillée</b> (artériole de la pulpe rouge, <b>1 couche</b> de muscle lisse) ;</li>
+<li>puis l'<b>artériole à housse</b> (ou ellipsoïde), dont la <b>média a disparu, remplacée par une assise continue de macrophages</b>.</li>
+</ol>
+<p><b>Les sinusoïdes et les veines.</b> Les capillaires terminaux s'ouvrent soit dans les sinusoïdes spléniques (<b>circulation fermée</b>), soit directement dans la pulpe rouge (<b>circulation ouverte</b>). Chez l'homme, c'est la <b>circulation ouverte qui est la plus importante</b>. Les sinusoïdes se jettent dans de larges sinus veineux qui drainent la pulpe rouge, puis dans les veines trabéculaires, capsulaires et spléniques ; de petites veinules drainent la pulpe blanche.</p>
+
+<h4>13. La pulpe blanche et la pulpe rouge</h4>
+<p><b>La pulpe blanche</b> est faite de nodules lymphoïdes identiques à ceux des ganglions, sauf qu'ils contiennent l'<b>artère centrale</b> ; leur matrice est un réseau dense de réticuline. Elle comprend :</p>
+<ul>
+<li>une <b>zone T dépendante</b> : l'artère centrale entourée de son manchon de lymphocytes T et de cellules dendritiques (le PALS) ;</li>
+<li>une <b>zone B dépendante</b> : le nodule et son centre germinatif (lymphocytes B, cellules présentatrices, macrophages, quelques capillaires lymphatiques) ;</li>
+<li>un <b>sinus marginal</b> à la périphérie du nodule, à la jonction avec la pulpe rouge. Il reçoit les artérioles radiales issues de l'artère centrale et est drainé par de petits sinusoïdes périphériques.</li>
+</ul>
+<p>C'est au niveau de la <b>zone marginale</b> que le sang entre en contact avec la pulpe blanche : il y apporte les lymphocytes B et T, qui gagnent leurs zones respectives, et les antigènes, qui rencontrent les cellules présentatrices. La pulpe blanche est le <b>composant immunitaire</b> de la rate, avec les mêmes cellules que le ganglion ; la grande différence est que les antigènes arrivent <b>par le sang et non par la lymphe</b>. Elle est particulièrement importante lors des <b>bactériémies</b> : les macrophages capturent les bactéries du sang et présentent leurs antigènes aux lymphocytes ; ils éliminent aussi les pathogènes marqués par des immunoglobulines ou par le complément. Les macrophages se répartissent en zones, notamment autour des artères centrales.</p>
+<p><b>La pulpe rouge</b> est un réseau de <b>sinusoïdes sanguins</b> (pas lymphatiques), bordés de <b>cellules endothéliales allongées</b> dans le grand axe du sinusoïde, avec une <b>basale discontinue</b> et un réseau lâche de réticuline : les cellules sanguines passent dans la lumière par les espaces entre les cellules endothéliales. Entre les sinusoïdes s'intercalent les <b>cordons spléniques</b> ou <b>cordons de Billroth</b>, soutenus par une trame de réticuline (<b>collagène III</b>), qui contiennent des cellules réticulées, des <b>macrophages</b>, des plasmatocytes et des cellules sanguines, surtout des hématies. Les prolongements des macrophages passent dans la lumière des sinusoïdes entre les cellules endothéliales pour capturer des particules du sang ; ces macrophages viennent de la moelle osseuse par les <b>monocytes</b> circulants.</p>
+<p><b>Les rôles de la pulpe rouge :</b></p>
+<ul>
+<li>un rôle <b>hématopoïétique chez l'embryon</b> ;</li>
+<li>un rôle <b>hémodynamique</b> : elle régule le volume de sang circulant, et la rate stocke temporairement des globules rouges ;</li>
+<li>un rôle de <b>filtre sanguin</b> : ses macrophages éliminent les micro-organismes pathogènes (virus, bactéries, parasites) ;</li>
+<li>ses macrophages éliminent les <b>globules rouges âgés ou endommagés</b> (sénescents) et assurent la <b>récupération du fer</b>.</li>
+</ul>
+<p><b>La splénomégalie.</b> Les globules rouges anormaux (<b>sphérocytose</b>, due à une mutation de la protéine band 4.1, et <b>drépanocytose</b> ou anémie falciforme) ou infectés par <b>Plasmodium falciparum</b> (<b>malaria</b>) sont phagocytés en masse par les macrophages de la rate, dont le nombre augmente fortement : la rate grossit, c'est la splénomégalie.</p>
+
+<h4>14. Comparer le thymus, le ganglion et la rate</h4>
+<table>
+<tr><th></th><th>Thymus</th><th>Ganglion lymphatique</th><th>Rate</th></tr>
+<tr><td>Type d'organe</td><td>Primaire</td><td>Secondaire</td><td>Secondaire</td></tr>
+<tr><td>Circulation</td><td>Sanguine</td><td><b>Lymphatique</b> surtout, et sanguine</td><td><b>Sanguine</b></td></tr>
+<tr><td>Organisation</td><td>Lobules : cortex foncé, médullaire claire</td><td>Cortex externe, paracortex, médullaire</td><td>Pulpe rouge (75 %) et pulpe blanche, <b>sans cortex ni médullaire</b></td></tr>
+<tr><td>Capsule</td><td>Conjonctive, travées conjonctives incomplètes</td><td>Conjonctif dense percé par les lymphatiques afférents</td><td>Conjonctif dense avec quelques fibres musculaires lisses</td></tr>
+<tr><td>Sinus marginal</td><td>Aucun</td><td><b>Toujours</b>, sous la capsule, reçoit les lymphatiques afférents</td><td>Autour des nodules de la pulpe blanche</td></tr>
+<tr><td>Nodules lymphoïdes</td><td><b>Aucun</b></td><td>Dans le cortex externe</td><td>Dans la pulpe blanche</td></tr>
+<tr><td>Zone T dépendante</td><td>(Tout l'organe forme les lymphocytes T)</td><td>Le <b>paracortex</b></td><td>Le <b>manchon périartériel (PALS)</b> autour de l'artère centrale</td></tr>
+<tr><td>Structures propres</td><td><b>Corps de Hassal</b> (médullaire), <b>cellules nurses</b> (cortex), barrière sang-thymus (cortex)</td><td>Cordons médullaires (plasmatocytes), sinus radiaires, hile</td><td><b>Cordons de Billroth</b> et sinusoïdes sanguins (pulpe rouge), artère centrale, artériole à housse</td></tr>
+</table>
+
+<h4>15. Autres détails du cours</h4>
+<p class="fiche-intro">Aucune question de l'app ne porte sur ces détails, mais ils sont dans le cours : lis-les une fois pour ne pas être surprise à l'examen.</p>
+<p><b>Lymphocytes au microscope.</b> Sur la photo de diapédèse au microscope électronique, le lymphocyte traverse l'endothélium d'une veinule post-capillaire (avec ses péricytes et son collagène) en étranglant son noyau et son cytoplasme.</p>
+<p><b>Thymus au microscope.</b> Au faible grossissement, la lobulation est bien visible, avec un cortex plus foncé et une médullaire plus claire. Dans le cortex, on voit la capsule, les cellules épithéliales thymiques, des capillaires entourés d'un manchon de cellules épithéliales et de très nombreux thymocytes. Le thymus jeune montre de petits corps de Hassal, celui de l'adulte de volumineux corps de Hassal, avec des adipocytes et des travées conjonctives.</p>
+<p><b>MALT au microscope.</b> Le cours montre du MALT non organisé (un infiltrat diffus de lymphocytes entre les glandes rectales) et du MALT organisé en follicule lymphoïde (une plaque de Peyer du côlon).</p>
+<p><b>Rate et ganglion au microscope.</b> Les sinusoïdes de la pulpe rouge apparaissent remplis de sang (orange), ou vides avec une lumière blanche chez un animal perfusé. Au ganglion, les cordons médullaires sont foncés et les sinus radiaires médullaires clairs. L'immunofluorescence permet de localiser les différents types cellulaires dans les zones du ganglion et de la rate.</p>
+`
   }
 ] });
