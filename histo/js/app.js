@@ -1023,7 +1023,8 @@
   /* ============================================================== EXAMEN */
   const EX = { timerMode: 'up', duration: 120, words: 'free' };
   // Composition de l'examen : QCM, tableaux à relier et définitions (pas de Vrai / Faux à l'examen).
-  const COUNTS = { qcm: 60, words: 20, define: 5 };
+  // Tableaux à relier : 10 lignes par tableau (format annoncé pour l'examen 2027).
+  const COUNTS = { qcm: 60, words: 20, define: 5, rows: 10 };
   const WEIGHTS = { qcm: 8, tables: 6, words: 4, define: 2 };
   // Pas de définition à rédiger à l'examen (seulement retrouver le mot) : la partie « define » reste vide dans la simulation.
   const SECTIONS = [['qcm', 'QCM de synthèse'], ['tables', 'Tableaux à relier'], ['words', 'Mots mystères']];
@@ -1042,8 +1043,21 @@
     while (out.length < n && keys.some(k => groups[k].length)) keys.forEach(k => { if (out.length < n && groups[k].length) out.push(groups[k].shift()); });
     return out;
   }
-  function pickWords(n) {
-    const byCat = {}; uniqueWords(shuffle(HISTO.defs)).forEach(d => (byCat[d.cat] = byCat[d.cat] || []).push(d));
+  // Ce que les tableaux de l'épreuve laissent voir : le texte des lignes posées et toutes les réponses des menus.
+  function tableTerms(tables) {
+    const out = new Set();
+    tables.forEach(x => { x.rows.forEach(r => out.add(norm(r.l))); x.choices.forEach(c => out.add(norm(c))); });
+    return [...out].filter(Boolean);
+  }
+  /* Un mot mystère est écarté s'il apparaît dans un tableau (ligne ou menu), ou si sa définition cite un terme des tableaux :
+     sinon l'une des deux parties souffle la réponse de l'autre. */
+  function revealsTable(d, terms) {
+    const inside = (hay, n) => !!n && (' ' + hay + ' ').includes(' ' + n + ' ');
+    const vs = variants(d), txt = norm(d.d);
+    return terms.some(c => vs.some(v => inside(c, v) || (c.length >= 4 && inside(v, c))) || (c.length >= 5 && inside(txt, c)));
+  }
+  function pickWords(n, terms = []) {
+    const byCat = {}; uniqueWords(shuffle(HISTO.defs)).filter(d => !revealsTable(d, terms)).forEach(d => (byCat[d.cat] = byCat[d.cat] || []).push(d));
     const keys = shuffle(Object.keys(byCat)); const out = [];
     while (out.length < n && keys.some(k => byCat[k].length)) keys.forEach(k => { if (out.length < n && byCat[k].length) out.push(byCat[k].shift()); });
     return shuffle(out);
@@ -1066,24 +1080,28 @@
     };
     const active = SECTIONS.filter(([k]) => n[k]);
     const totalW = active.reduce((a, [k]) => a + WEIGHTS[k], 0);
-    $('#ex-composition').innerHTML = active.map(([k, l]) => `<tr><td>${l}</td><td>${k === 'tables' ? `${n[k]} tableau${n[k] > 1 ? 'x' : ''} de 20 lignes` : k === 'define' ? `${n[k]} terme${n[k] > 1 ? 's' : ''} à définir` : plural(n[k], 'question')} · ${fmt(20 * WEIGHTS[k] / totalW)} pts</td></tr>`).join('') +
+    $('#ex-composition').innerHTML = active.map(([k, l]) => `<tr><td>${l}</td><td>${k === 'tables' ? `${n[k]} tableau${n[k] > 1 ? 'x' : ''} de ${COUNTS.rows} lignes` : k === 'define' ? `${n[k]} terme${n[k] > 1 ? 's' : ''} à définir` : plural(n[k], 'question')} · ${fmt(20 * WEIGHTS[k] / totalW)} pts</td></tr>`).join('') +
       `<tr><td><b>Total</b></td><td><b>20 points</b></td></tr>`;
     $('#ex-availability').innerHTML = `
       <div class="summary-row"><span>QCM (une seule bonne réponse)</span><span>${HISTO.qcm.length}</span></div>
       <div class="summary-row"><span>Séries de tableaux d'examen</span><span>${HISTO.tables.filter(t => t.origin !== 'gen').length}</span></div>
       <div class="summary-row"><span>Définitions (mots mystères)</span><span>${uniqueWords(HISTO.defs).length}</span></div>
-      <p class="small muted" style="margin-top:12px">Les QCM sont répartis équitablement entre les chapitres ; chaque tableau est une série complète tirée au hasard dans sa catégorie.</p>`;
+      <p class="small muted" style="margin-top:12px">Les QCM sont répartis équitablement entre les chapitres. Chaque tableau pose ${COUNTS.rows} lignes d'une série d'examen de sa catégorie, réparties entre les chapitres ; ses menus gardent toutes les réponses de la série, donc des réponses en trop. Aucun mot mystère ne figure dans les tableaux, et aucune de leurs définitions n'en cite un terme.</p>`;
     $('#ex-start').onclick = startExam;
   }
 
   function startExam() {
-    // L'examen ne tire que des séries issues des documents d'examen (pas les compléments d'entraînement).
+    // L'examen ne tire que des séries issues des documents d'examen (pas les compléments d'entraînement) :
+    // 10 lignes par série, réparties entre les chapitres ; les menus gardent toutes les réponses de la série.
     const tables = Object.keys(CAT).map(c => shuffle(HISTO.tables.filter(t => t.cat === c && t.origin !== 'gen'))[0]).filter(Boolean)
-      .map(t => ({ t, order: shuffle(t.rows.map((_, i) => i)), choices: shuffle([...new Set(t.rows.map(r => r.r))]), store: {} }));
+      .map(t => {
+        const rows = pickBalanced(t.rows, COUNTS.rows);
+        return { t, rows, order: shuffle(rows.map((_, i) => i)), choices: shuffle([...new Set(t.rows.map(r => r.r))]), store: {} };
+      });
     EXAM = {
       qcm: pickBalanced(HISTO.qcm, COUNTS.qcm).map(q => ({ q, order: shuffle(q.opts.map((_, i) => i)) })),
       vf: [],
-      tables, words: pickWords(COUNTS.words),
+      tables, words: pickWords(COUNTS.words, tableTerms(tables)),
       qcmAns: {}, vfAns: {}, wordAns: {}, wordOk: {}, wordAi: {}, defAns: {}, defScore: {}, defAi: {},
       start: Date.now(), submitted: false, tab: 'qcm'
     };
@@ -1137,7 +1155,7 @@
     const sb = $('#ex-submit');
     if (sb) sb.onclick = async () => {
       const missing = (ex.qcm.length - Object.keys(ex.qcmAns).length) + (ex.vf.length - Object.keys(ex.vfAns).length) +
-        ex.tables.reduce((a, x) => a + x.t.rows.length - Object.values(x.store).filter(Boolean).length, 0) + (ex.words.length - Object.values(ex.wordAns).filter(v => v && v.trim()).length)
+        ex.tables.reduce((a, x) => a + x.rows.length - Object.values(x.store).filter(Boolean).length, 0) + (ex.words.length - Object.values(ex.wordAns).filter(v => v && v.trim()).length)
         + (ex.define.length - Object.values(ex.defAns).filter(v => v && v.trim()).length);
       const ok = await modal('Rendre la copie ?', `${missing ? missing + ' réponse(s) manquante(s) compteront 0 point. ' : ''}Vous ne pourrez plus modifier vos réponses.`, [{ label: "Continuer l'épreuve", cls: 'btn-ghost', value: false }, { label: 'Rendre', value: true }]);
       if (ok) submitExam(false);
@@ -1203,11 +1221,11 @@
 
   function tablesPanel(p) {
     const ex = EXAM;
-    p.innerHTML = `<p class="small muted section-intro">${ex.submitted ? 'Correction : la bonne association est indiquée sous chaque ligne fausse.' : 'Reliez chaque ligne. Les associations deviennent définitives à la remise de la copie.'}</p>` +
+    p.innerHTML = `<p class="small muted section-intro">${ex.submitted ? 'Correction : la bonne association est indiquée sous chaque ligne fausse.' : 'Reliez chaque ligne. Les menus proposent plus de réponses que de lignes : certaines ne servent pas. Un point précède les réponses déjà choisies ailleurs dans le tableau. Les associations deviennent définitives à la remise de la copie.'}</p>` +
       ex.tables.map((x, i) => `<div class="card q-card" style="margin-bottom:20px"><div class="q-type">Tableau ${i + 1} · ${esc(CAT[x.t.cat].label)}</div>
-        <h3>${esc(x.t.title)}</h3><p class="small muted" style="margin:6px 0 0">${esc(x.t.left)} → ${esc(x.t.right)}${ex.submitted ? ` · <b>${x.t.rows.filter((r, ri) => x.store[ri] === r.r).length} / ${x.t.rows.length}</b>` : ''}</p><div data-mt="${i}"></div></div>`).join('');
+        <h3>${esc(x.t.title)}</h3><p class="small muted" style="margin:6px 0 0">${esc(x.t.left)} → ${esc(x.t.right)} · ${plural(x.rows.length, 'ligne')}, ${x.choices.length} réponses proposées${ex.submitted ? ` · <b>${x.rows.filter((r, ri) => x.store[ri] === r.r).length} / ${x.rows.length}</b>` : ''}</p><div data-mt="${i}"></div></div>`).join('');
     ex.tables.forEach((x, i) => {
-      const mt = matchTable($(`[data-mt="${i}"]`, p), x.t, x.t.rows, { order: x.order, choices: x.choices, store: x.store, locked: ex.submitted, onChange: refreshTabs });
+      const mt = matchTable($(`[data-mt="${i}"]`, p), x.t, x.rows, { order: x.order, choices: x.choices, store: x.store, locked: ex.submitted, onChange: refreshTabs });
       if (ex.submitted) mt.correct();
     });
   }
@@ -1289,6 +1307,7 @@
     ex.submitted = true; ex.end = Date.now();
     clearInterval(ex.interval);
     ex.words.forEach(d => { ex.wordOk[d.id] = wordMatch(d, ex.wordAns[d.id]); });
+    ex.auto = !!auto;
     if (auto) toast('Temps écoulé', 'La copie a été rendue automatiquement.');
     ex.tab = 'result';
     renderExamRun();
@@ -1301,7 +1320,7 @@
     const part = {
       qcm: ex.qcm.length ? { ok: ex.qcm.filter(({ q }) => ex.qcmAns[q.id] === q.a).length, n: ex.qcm.length } : null,
       vf: ex.vf.length ? { ok: ex.vf.filter(q => ex.vfAns[q.id] === q.a).length, n: ex.vf.length } : null,
-      tables: ex.tables.length ? { ok: ex.tables.reduce((a, x) => a + x.t.rows.filter((r, ri) => x.store[ri] === r.r).length, 0), n: ex.tables.reduce((a, x) => a + x.t.rows.length, 0) } : null,
+      tables: ex.tables.length ? { ok: ex.tables.reduce((a, x) => a + x.rows.filter((r, ri) => x.store[ri] === r.r).length, 0), n: ex.tables.reduce((a, x) => a + x.rows.length, 0) } : null,
       words: ex.words.length ? { ok: ex.words.filter(d => ex.wordOk[d.id]).length, n: ex.words.length } : null,
       define: ex.define.length ? { ok: ex.define.reduce((a, d) => a + (ex.defScore[d.id] || 0), 0), n: ex.define.length } : null
     };
@@ -1309,6 +1328,112 @@
     const pts = {}; let note = 0;
     Object.keys(part).forEach(k => { if (!part[k]) return; pts[k] = 20 * WEIGHTS[k] / totalW * part[k].ok / part[k].n; note += pts[k]; });
     return { part, pts, note, totalW };
+  }
+
+  /* ------------------------------------------------ bilan de la séance
+     Construit à partir des seules données de l'app (corrigés, justifications, fiches) : aucune explication inventée. */
+  const plainText = s => String(s || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+  function firstSentence(s, max = 260) {
+    const t = plainText(s); if (!t) return '';
+    const m = /[.!?](?=\s+[A-ZÀ-ÖØ-Þ«(])/.exec(t);
+    let out = m && m.index < max ? t.slice(0, m.index + 1) : t;
+    if (out.length > max) out = out.slice(0, out.lastIndexOf(' ', max)) + '…';
+    return out;
+  }
+  const cut = (s, n) => { const t = plainText(s); return t.length > n ? t.slice(0, t.lastIndexOf(' ', n)) + '…' : t; };
+  const completeFiche = ch => HISTO.fiches.find(f => f.complete && f.ch === ch);
+  function examMistakes(ex) {
+    const all = [];
+    ex.qcm.forEach(({ q }) => {
+      const a = ex.qcmAns[q.id];
+      all.push({ part: 'qcm', ch: q.ch, ok: a === q.a, blank: a === undefined, q, given: a === undefined ? '' : q.opts[a] });
+    });
+    ex.tables.forEach(x => x.rows.forEach((r, ri) => {
+      const v = x.store[ri] || '';
+      // inversion : la réponse donnée est celle d'une autre ligne posée du même tableau
+      const swap = v && v !== r.r ? x.rows.find(o => o !== r && o.r === v) : null;
+      all.push({ part: 'tables', ch: r.ch, ok: v === r.r, blank: !v, r, t: x.t, given: v, swap });
+    }));
+    ex.words.forEach(d => {
+      const v = (ex.wordAns[d.id] || '').trim(), ok = !!ex.wordOk[d.id];
+      const g = norm(v), near = !ok && !!g && variants(d).some(w => lev(w, g) <= Math.max(2, Math.floor(w.length / 4)));
+      all.push({ part: 'words', ch: d.ch, ok, blank: !v, d, given: v, near });
+    });
+    return all;
+  }
+  function examReview(ex, sc) {
+    const all = examMistakes(ex), wrong = all.filter(x => !x.ok);
+    if (!wrong.length) return `<div class="card card-pad review"><p class="eyebrow">Bilan de la séance</p><p>Aucune erreur : toutes les réponses sont justes. Refaites un examen blanc dans quelques jours pour vérifier que c'est acquis.</p></div>`;
+    // 1. Chapitres : taux de réussite toutes parties confondues
+    const byCh = {};
+    all.forEach(x => { const c = byCh[x.ch] = byCh[x.ch] || { n: 0, ok: 0, err: [] }; c.n++; if (x.ok) c.ok++; else c.err.push(x); });
+    const chs = Object.keys(byCh).map(ch => ({ ch, ...byCh[ch], rate: byCh[ch].ok / byCh[ch].n }))
+      .sort((a, b) => a.rate - b.rate || b.err.length - a.err.length);
+    const level = c => c.err.length >= 2 && c.rate < 0.6 ? 'prio' : c.err.length >= 2 && c.rate < 0.8 ? 'mid' : 'ok';
+    const toReview = chs.filter(c => level(c) !== 'ok');
+    const chRow = c => {
+      const f = completeFiche(c.ch), ch = HISTO.chapter(c.ch) || {};
+      const pdf = f ? `docs/fiches/Fiche_ch${String(ch.cours).padStart(2, '0')}_${ch.id}.pdf` : '';
+      const lv = level(c);
+      return `<div class="rv-ch"${chStyle(c.ch)}><div class="rv-ch-head"><b>${esc(chLabel(c.ch))}</b>
+          <span class="tag ${lv === 'prio' ? 'rv-prio' : lv === 'mid' ? 'rv-mid' : ''}">${lv === 'prio' ? 'À revoir en priorité' : lv === 'mid' ? 'À consolider' : 'Acquis'}</span>
+          <span class="small muted">${c.ok} / ${c.n} justes · ${plural(c.err.length, 'erreur')}</span></div>
+        <div class="bar"><span style="width:${Math.round(100 * c.rate)}%"></span></div>
+        ${lv !== 'ok' && f ? `<div class="rv-actions"><button class="btn btn-ghost btn-sm" data-rvf="${c.ch}"><i class="fa-solid fa-book-open"></i> Relire la fiche</button><a class="btn btn-ghost btn-sm" href="${pdf}" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i> PDF</a></div>` : ''}</div>`;
+    };
+    // 2. Astuces tirées des erreurs
+    const tips = [];
+    const blanks = all.filter(x => x.blank).length;
+    if (blanks) tips.push(`<b>${plural(blanks, 'réponse')} laissée${blanks > 1 ? 's' : ''} vide${blanks > 1 ? 's' : ''}</b>${ex.auto ? ' (le temps a manqué)' : ''}. Une réponse fausse ne retire aucun point : ne laissez jamais une case vide. Écartez les propositions impossibles, puis choisissez parmi celles qui restent.${ex.auto ? " Gardez aussi un œil sur l'horloge : environ une minute par QCM, puis les tableaux et les mots." : ''}`);
+    const PART = { qcm: 'les QCM', tables: 'les tableaux à relier', words: 'les mots mystères' };
+    const pct = SECTIONS.filter(([k]) => sc.part[k]).map(([k]) => ({ k, l: PART[k], r: sc.part[k].ok / sc.part[k].n }));
+    if (pct.length > 1) {
+      const lo = pct.reduce((a, b) => b.r < a.r ? b : a), hi = pct.reduce((a, b) => b.r > a.r ? b : a);
+      if (hi.r - lo.r >= 0.15) tips.push(`<b>Partie la plus faible : ${lo.l}</b> (${Math.round(100 * lo.r)} % de réussite, contre ${Math.round(100 * hi.r)} % pour ${hi.l}). ${{
+        qcm: "Lisez la question jusqu'au bout et confrontez chaque proposition au cours : souvent, un seul mot (un chiffre, une localisation, « toujours ») rend une proposition fausse.",
+        tables: "Remplissez d'abord les lignes sûres, puis procédez par élimination. Attention, certaines réponses des menus ne servent à aucune ligne.",
+        words: "Apprenez les termes exacts, orthographe comprise : la définition seule ne suffit pas, il faut retrouver le mot précis. Le mode « Mots mystères » de l'entraînement travaille exactement cela."
+      }[lo.k]}`);
+    }
+    const swaps = wrong.filter(x => x.swap);
+    if (swaps.length) tips.push(`<b>${plural(swaps.length, 'confusion')} entre deux lignes d'un même tableau</b> : ${swaps.slice(0, 3).map(x => `« ${esc(cut(x.r.l, 50))} » a reçu la réponse de « ${esc(cut(x.swap.l, 50))} »`).join(' ; ')}${swaps.length > 3 ? ', etc' : ''}. Pour ces paires, retenez le détail qui les distingue, plutôt que chaque association séparément.`);
+    const near = wrong.filter(x => x.near);
+    if (near.length) tips.push(`<b>${plural(near.length, 'mot')} presque ${near.length > 1 ? 'justes' : 'juste'}</b>, refusé${near.length > 1 ? 's' : ''} pour l'orthographe : ${near.slice(0, 4).map(x => `${esc(x.given)} → <b>${esc(x.d.w)}</b>`).join(', ')}. L'idée était bonne : recopiez le terme exact deux ou trois fois.`);
+    const annales = wrong.filter(x => x.part === 'qcm' && x.q.origin === 'annale');
+    if (annales.length) tips.push(`<b>${plural(annales.length, "QCM d'annale")} raté${annales.length > 1 ? 's' : ''}</b> : ces questions sont déjà tombées à l'examen, refaites-les en priorité.`);
+    const incs = [...new Set(wrong.map(x => x.q && ficheOf(x.q)).filter(Boolean))].sort((a, b) => (b.freq || 0) - (a.freq || 0));
+    if (incs.length) tips.push(`<b>Thèmes incontournables touchés par vos erreurs</b> (ils reviennent presque chaque année) : ${incs.slice(0, 5).map((f, i) => `<button class="btn-link rv-inc" data-rvi="${i}">${esc(f.title)}</button>`).join(', ')}.`);
+    tips.push(ex.finalized ? 'Vos erreurs sont dans la liste « Erreurs » : refaites-les dans un ou deux jours, chacune en sort après deux réussites.'
+      : "Enregistrez la note : vos erreurs rejoindront la liste « Erreurs », où chacune reste jusqu'à deux réussites.");
+    // 3. Erreurs expliquées en bref, par chapitre
+    const line = x => {
+      const yours = x.blank ? '<span class="rv-blank">sans réponse</span>' : `vous : <s>${esc(cut(x.given, 90))}</s>`;
+      if (x.part === 'qcm') {
+        const why = firstSentence(x.q.exp);
+        return `<li><span class="rv-kind">QCM</span> ${esc(cut(x.q.q, 160))}<br><span class="rv-ans">${yours} · réponse attendue : <b>${esc(x.q.opts[x.q.a])}</b></span>${why ? `<div class="rv-why">${esc(why)}</div>` : ''}</li>`;
+      }
+      if (x.part === 'tables') return `<li><span class="rv-kind">Tableau</span> ${esc(x.r.l)} → <b>${esc(x.r.r)}</b><br><span class="rv-ans">${yours}</span>${x.r.note ? `<div class="rv-why">${esc(x.r.note)}</div>` : ''}</li>`;
+      return `<li><span class="rv-kind">Mot</span> ${esc(cut(x.d.d, 160))}<br><span class="rv-ans">${yours} · attendu : <b>${esc(x.d.w)}</b></span></li>`;
+    };
+    const errBlocks = chs.filter(c => c.err.length).sort((a, b) => b.err.length - a.err.length).map(c =>
+      `<details class="rv-err"${chStyle(c.ch)}><summary><b>${esc(chLabel(c.ch))}</b> · ${plural(c.err.length, 'erreur')}</summary><ul>${c.err.map(line).join('')}</ul></details>`).join('');
+    return `<div class="card card-pad review">
+      <p class="eyebrow">Bilan de la séance</p>
+      <h3>${toReview.length ? `${plural(toReview.length, 'chapitre')} à retravailler` : 'Aucun chapitre en difficulté'}</h3>
+      <p class="small muted">Réussite par chapitre, toutes parties confondues (QCM, lignes de tableaux, mots), du plus faible au plus solide. Pour chaque chapitre à retravailler : relisez la fiche complète, puis refaites ses QCM et ses tableaux à l'entraînement.</p>
+      <div class="rv-chs">${chs.map(chRow).join('')}</div>
+      <h3 style="margin-top:28px">Astuces</h3>
+      <ul class="rv-tips">${tips.map(t => `<li>${t}</li>`).join('')}</ul>
+      <h3 style="margin-top:28px">Vos erreurs en bref</h3>
+      <p class="small muted">Pour chaque erreur, la bonne réponse et, quand elle existe, la première phrase de la justification. La correction complète est dans chaque onglet.</p>
+      ${errBlocks}
+    </div>`;
+  }
+  function bindReview(p) {
+    $$('[data-rvf]', p).forEach(b => b.onclick = () => { const f = completeFiche(b.dataset.rvf); if (f) openFiche(f); });
+    const all = examMistakes(EXAM).filter(x => !x.ok);
+    const incs = [...new Set(all.map(x => x.q && ficheOf(x.q)).filter(Boolean))].sort((a, b) => (b.freq || 0) - (a.freq || 0));
+    $$('[data-rvi]', p).forEach(b => b.onclick = () => openFiche(incs[+b.dataset.rvi]));
   }
 
   function resultPanel(p) {
@@ -1319,17 +1444,18 @@
       <p class="muted">Durée ${hms(Math.floor((ex.end - ex.start) / 1000))}</p>
       <div class="breakdown">${SECTIONS.filter(([k]) => sc.part[k]).map(([k, l]) => `<div class="card"><div class="stat-label" style="margin:0 0 6px">${l}</div>
         <div class="stat-value" style="font-size:1.4rem">${fmt(sc.pts[k])} / ${fmt(20 * WEIGHTS[k] / sc.totalW)}</div><div class="small muted">${fmt(sc.part[k].ok)} / ${sc.part[k].n} ${k === 'define' ? 'points' : 'justes'}</div></div>`).join('')}</div>
-      <p class="small muted" style="margin-top:24px">Consultez la correction dans chaque onglet. Pour les mots mystères, vous pouvez valider un synonyme exact avant d'enregistrer : la note se met à jour.</p>
+      <p class="small muted" style="margin-top:24px">Votre bilan (chapitres à revoir, astuces, erreurs expliquées) est juste en dessous ; la correction complète est dans chaque onglet. Pour les mots mystères, vous pouvez valider un synonyme exact avant d'enregistrer : la note se met à jour.</p>
       <div style="display:flex;gap:10px;justify-content:center;margin-top:20px;flex-wrap:wrap">
         ${ex.finalized ? '<span class="tag tag-module">Note enregistrée</span>' : '<button class="btn btn-accent" id="ex-final">Enregistrer la note</button>'}
         <button class="btn btn-ghost" id="ex-new">Nouvel examen</button>
-      </div></div>`;
+      </div></div>${examReview(ex, sc)}`;
+    bindReview(p);
     const fin = $('#ex-final');
     if (fin) fin.onclick = () => {
       ex.finalized = true;
       ex.qcm.forEach(({ q }) => record(q, ex.qcmAns[q.id] === q.a, { silent: true }));
       ex.vf.forEach(q => record(q, ex.vfAns[q.id] === q.a, { silent: true }));
-      ex.tables.forEach(x => x.t.rows.forEach((r, ri) => record(r, x.store[ri] === r.r, { silent: true })));
+      ex.tables.forEach(x => x.rows.forEach((r, ri) => record(r, x.store[ri] === r.r, { silent: true })));
       ex.words.forEach(d => record(d, !!ex.wordOk[d.id], { silent: true, as: 'word' }));
       ex.define.forEach(d => record(d, (ex.defScore[d.id] || 0) >= 0.5, { silent: true, as: 'write' }));
       S.stats.exams++; S.xp += 100;
