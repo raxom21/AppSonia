@@ -1021,7 +1021,7 @@
   }
 
   /* ============================================================== EXAMEN */
-  const EX = { timerMode: 'up', duration: 120, words: 'free' };
+  const EX = { timerMode: 'up', duration: 120, words: 'free', link: 'draw' };
   // Composition de l'examen : QCM, tableaux à relier et définitions (pas de Vrai / Faux à l'examen).
   // Tableaux à relier : 10 lignes par tableau (format annoncé pour l'examen 2027).
   const COUNTS = { qcm: 60, words: 20, define: 5, rows: 10 };
@@ -1073,6 +1073,7 @@
     $('#ex-duration-field').hidden = EX.timerMode !== 'down';
     segBind('#ex-duration', v => { EX.duration = +v; }, EX.duration);
     segBind('#ex-words-mode', v => { EX.words = v; }, EX.words);
+    segBind('#ex-link-mode', v => { EX.link = v; }, EX.link);
     const n = {
       qcm: Math.min(COUNTS.qcm, HISTO.qcm.length),
       tables: Object.keys(CAT).filter(c => HISTO.tables.some(t => t.cat === c && t.origin !== 'gen')).length, words: Math.min(COUNTS.words, uniqueWords(HISTO.defs).length),
@@ -1086,17 +1087,17 @@
       <div class="summary-row"><span>QCM (une seule bonne réponse)</span><span>${HISTO.qcm.length}</span></div>
       <div class="summary-row"><span>Séries de tableaux d'examen</span><span>${HISTO.tables.filter(t => t.origin !== 'gen').length}</span></div>
       <div class="summary-row"><span>Définitions (mots mystères)</span><span>${uniqueWords(HISTO.defs).length}</span></div>
-      <p class="small muted" style="margin-top:12px">Les QCM sont répartis équitablement entre les chapitres. Chaque tableau pose ${COUNTS.rows} lignes d'une série d'examen de sa catégorie, réparties entre les chapitres ; ses menus gardent toutes les réponses de la série, donc des réponses en trop. Aucun mot mystère ne figure dans les tableaux, et aucune de leurs définitions n'en cite un terme.</p>`;
+      <p class="small muted" style="margin-top:12px">Les QCM sont répartis équitablement entre les chapitres. Chaque tableau pose ${COUNTS.rows} lignes d'une série d'examen de sa catégorie, réparties entre les chapitres, avec exactement ${COUNTS.rows} réponses : chacune sert une fois. Aucun mot mystère ne figure dans les tableaux, et aucune de leurs définitions n'en cite un terme.</p>`;
     $('#ex-start').onclick = startExam;
   }
 
   function startExam() {
     // L'examen ne tire que des séries issues des documents d'examen (pas les compléments d'entraînement) :
-    // 10 lignes par série, réparties entre les chapitres ; les menus gardent toutes les réponses de la série.
+    // 10 lignes par série, réparties entre les chapitres, et exactement leurs 10 réponses (une par ligne).
     const tables = Object.keys(CAT).map(c => shuffle(HISTO.tables.filter(t => t.cat === c && t.origin !== 'gen'))[0]).filter(Boolean)
       .map(t => {
         const rows = pickBalanced(t.rows, COUNTS.rows);
-        return { t, rows, order: shuffle(rows.map((_, i) => i)), choices: shuffle([...new Set(t.rows.map(r => r.r))]), store: {} };
+        return { t, rows, order: shuffle(rows.map((_, i) => i)), choices: shuffle([...new Set(rows.map(r => r.r))]), store: {} };
       });
     EXAM = {
       qcm: pickBalanced(HISTO.qcm, COUNTS.qcm).map(q => ({ q, order: shuffle(q.opts.map((_, i) => i)) })),
@@ -1127,7 +1128,7 @@
     const ex = EXAM;
     const cnt = {
       qcm: `${Object.keys(ex.qcmAns).length}/${ex.qcm.length}`, vf: `${Object.keys(ex.vfAns).length}/${ex.vf.length}`,
-      tables: ex.tables.length, words: `${Object.values(ex.wordAns).filter(v => v && v.trim()).length}/${ex.words.length}`,
+      tables: `${ex.tables.reduce((a, x) => a + Object.values(x.store).filter(Boolean).length, 0)}/${ex.tables.reduce((a, x) => a + x.rows.length, 0)}`, words: `${Object.values(ex.wordAns).filter(v => v && v.trim()).length}/${ex.words.length}`,
       define: `${Object.values(ex.defAns).filter(v => v && v.trim()).length}/${ex.define.length}`
     };
     return SECTIONS.filter(([k]) => k === 'tables' ? ex.tables.length : ex[k].length)
@@ -1219,13 +1220,112 @@
     }));
   }
 
+  /* Tableau à relier « comme sur la copie » : on trace un trait entre une ligne (à gauche) et sa réponse (à droite),
+     au stylet, au doigt ou à la souris ; ou on touche l'une puis l'autre. Toucher un trait l'efface. Une réponse ne
+     reçoit qu'un trait : la relier ailleurs déplace le trait. Mêmes données que matchTable (store[ri] = réponse). */
+  function drawTable(host, rows, opts) {
+    const order = opts.order, choices = opts.choices, store = opts.store;
+    let locked = !!opts.locked, drag = null, sel = null;
+    host.innerHTML = `<div class="draw-wrap${locked ? ' locked' : ''}"><svg class="draw-svg" aria-hidden="true"></svg>
+      <div class="draw-col">${order.map((ri, k) => `<div class="draw-item dl" data-ri="${ri}"${chStyle(rows[ri].ch)}><span class="num">${k + 1}</span><span class="dtxt">${esc(rows[ri].l)}<span class="fixbox"></span></span><span class="dot"></span></div>`).join('')}</div>
+      <div class="draw-gap"></div>
+      <div class="draw-col">${choices.map((c, j) => `<div class="draw-item dr" data-j="${j}"><span class="dot"></span><span class="letter">${String.fromCharCode(65 + j)}</span><span class="dtxt">${esc(c)}</span></div>`).join('')}</div>
+    </div>${locked ? '' : '<div class="draw-tools"><span class="small muted">Tracez un trait d\'une ligne à sa réponse, ou touchez l\'une puis l\'autre. Touchez un trait pour l\'effacer.</span><button class="btn-link draw-clear"><i class="fa-solid fa-eraser"></i> Tout effacer</button></div>'}`;
+    const wrap = $('.draw-wrap', host), svg = $('.draw-svg', host);
+    const NS = 'http://www.w3.org/2000/svg';
+    const center = el => { const d = $('.dot', el).getBoundingClientRect(), w = wrap.getBoundingClientRect(); return [d.left + d.width / 2 - w.left, d.top + d.height / 2 - w.top]; };
+    const leftEl = ri => $(`.dl[data-ri="${ri}"]`, wrap), rightEl = v => $(`.dr[data-j="${choices.indexOf(v)}"]`, wrap);
+    const mk = (tag, attrs) => { const e = document.createElementNS(NS, tag); Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v)); return e; };
+    let temp = null;
+    function redraw() {
+      svg.querySelectorAll('.ln').forEach(e => e.remove());
+      $$('.draw-item', wrap).forEach(e => e.classList.remove('linked'));
+      Object.keys(store).forEach(ri => {
+        const v = store[ri]; if (!v) return;
+        const a = leftEl(ri), b = rightEl(v); if (!a || !b) return;
+        a.classList.add('linked'); b.classList.add('linked');
+        const [x1, y1] = center(a), [x2, y2] = center(b);
+        const g = mk('g', { class: 'ln' + (locked ? (v === rows[ri].r ? ' ok' : ' ko') : ''), 'data-ri': ri });
+        g.appendChild(mk('line', { x1, y1, x2, y2, class: 'ln-hit' }));
+        g.appendChild(mk('line', { x1, y1, x2, y2, class: 'ln-ink' }));
+        if (!locked) g.onclick = () => { delete store[ri]; redraw(); if (opts.onChange) opts.onChange(store); };
+        svg.appendChild(g);
+      });
+    }
+    function link(a, b) {
+      const l = a.classList.contains('dl') ? a : b, r = l === a ? b : a;
+      const ri = l.dataset.ri, v = choices[+r.dataset.j];
+      Object.keys(store).forEach(k => { if (store[k] === v) delete store[k]; });
+      store[ri] = v; redraw(); if (opts.onChange) opts.onChange(store);
+    }
+    const setSel = el => { if (sel) sel.classList.remove('sel'); sel = el; if (sel) sel.classList.add('sel'); };
+    const side = el => el.classList.contains('dl') ? 'l' : 'r';
+    if (!locked) {
+      $$('.draw-item', wrap).forEach(el => el.addEventListener('pointerdown', e => {
+        if (e.button > 0) return;
+        e.preventDefault();
+        drag = { from: el, x: e.clientX, y: e.clientY, moved: false, id: e.pointerId };
+        try { wrap.setPointerCapture(e.pointerId); } catch (_) {}
+      }));
+      wrap.addEventListener('pointermove', e => {
+        if (!drag || e.pointerId !== drag.id) return;
+        if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 8) return;
+        drag.moved = true;
+        const [x1, y1] = center(drag.from), w = wrap.getBoundingClientRect();
+        if (!temp) { temp = mk('line', { class: 'ln-temp' }); svg.appendChild(temp); }
+        temp.setAttribute('x1', x1); temp.setAttribute('y1', y1);
+        temp.setAttribute('x2', e.clientX - w.left); temp.setAttribute('y2', e.clientY - w.top);
+      });
+      const end = e => {
+        if (!drag || e.pointerId !== drag.id) return;
+        const d = drag; drag = null;
+        if (temp) { temp.remove(); temp = null; }
+        if (e.type === 'pointercancel') return;
+        if (d.moved) {
+          const hit = document.elementFromPoint(e.clientX, e.clientY);
+          const to = hit && hit.closest('.draw-item');
+          if (to && wrap.contains(to) && side(to) !== side(d.from)) { link(d.from, to); setSel(null); }
+        } else if (!sel) setSel(d.from);
+        else if (sel === d.from) setSel(null);
+        else if (side(sel) !== side(d.from)) { link(sel, d.from); setSel(null); }
+        else setSel(d.from);
+      };
+      wrap.addEventListener('pointerup', end);
+      wrap.addEventListener('pointercancel', end);
+      $('.draw-clear', host).onclick = () => { Object.keys(store).forEach(k => delete store[k]); setSel(null); redraw(); if (opts.onChange) opts.onChange(store); };
+    }
+    if (window.ResizeObserver) new ResizeObserver(() => redraw()).observe(wrap);
+    requestAnimationFrame(redraw);
+    return {
+      store,
+      correct() {
+        locked = true; wrap.classList.add('locked'); setSel(null);
+        let ok = 0;
+        $$('.dl', wrap).forEach(el => {
+          const ri = el.dataset.ri, r = rows[ri], v = store[ri] || '', good = v === r.r;
+          if (good) ok++;
+          el.classList.toggle('ok', good); el.classList.toggle('ko', !good);
+          const fb = $('.fixbox', el);
+          fb.innerHTML = (good ? '' : `<span class="fix"><i class="fa-solid fa-arrow-right"></i> ${esc(r.r)}</span>`) + (r.note ? `<span class="rownote">${esc(r.note)}</span>` : '');
+          aiDeepen(fb, r, { given: v, compact: true });
+        });
+        redraw();
+        return ok;
+      }
+    };
+  }
+
   function tablesPanel(p) {
-    const ex = EXAM;
-    p.innerHTML = `<p class="small muted section-intro">${ex.submitted ? 'Correction : la bonne association est indiquée sous chaque ligne fausse.' : 'Reliez chaque ligne. Les menus proposent plus de réponses que de lignes : certaines ne servent pas. Un point précède les réponses déjà choisies ailleurs dans le tableau. Les associations deviennent définitives à la remise de la copie.'}</p>` +
+    const ex = EXAM, draw = EX.link === 'draw';
+    p.innerHTML = `<p class="small muted section-intro">${ex.submitted
+      ? 'Correction : trait vert si l\'association est juste, rouge si elle est fausse ; la bonne réponse est indiquée sous chaque ligne fausse.'
+      : (draw ? 'Reliez chaque ligne de gauche à sa réponse de droite par un trait, comme sur la copie. ' : 'Choisissez la réponse de chaque ligne. Un point précède les réponses déjà choisies ailleurs dans le tableau. ')
+        + `Chaque tableau a ${COUNTS.rows} lignes et ${COUNTS.rows} réponses ; chaque réponse sert une fois. Les associations deviennent définitives à la remise de la copie.`}</p>` +
       ex.tables.map((x, i) => `<div class="card q-card" style="margin-bottom:20px"><div class="q-type">Tableau ${i + 1} · ${esc(CAT[x.t.cat].label)}</div>
-        <h3>${esc(x.t.title)}</h3><p class="small muted" style="margin:6px 0 0">${esc(x.t.left)} → ${esc(x.t.right)} · ${plural(x.rows.length, 'ligne')}, ${x.choices.length} réponses proposées${ex.submitted ? ` · <b>${x.rows.filter((r, ri) => x.store[ri] === r.r).length} / ${x.rows.length}</b>` : ''}</p><div data-mt="${i}"></div></div>`).join('');
+        <h3>${esc(x.t.title)}</h3><p class="small muted" style="margin:6px 0 0">${esc(x.t.left)} → ${esc(x.t.right)} · ${plural(x.rows.length, 'ligne')}${ex.submitted ? ` · <b>${x.rows.filter((r, ri) => x.store[ri] === r.r).length} / ${x.rows.length}</b>` : ''}</p><div data-mt="${i}"></div></div>`).join('');
     ex.tables.forEach((x, i) => {
-      const mt = matchTable($(`[data-mt="${i}"]`, p), x.t, x.rows, { order: x.order, choices: x.choices, store: x.store, locked: ex.submitted, onChange: refreshTabs });
+      const host = $(`[data-mt="${i}"]`, p), o = { order: x.order, choices: x.choices, store: x.store, locked: ex.submitted, onChange: refreshTabs };
+      const mt = draw ? drawTable(host, x.rows, o) : matchTable(host, x.t, x.rows, o);
       if (ex.submitted) mt.correct();
     });
   }
@@ -1391,7 +1491,7 @@
       const lo = pct.reduce((a, b) => b.r < a.r ? b : a), hi = pct.reduce((a, b) => b.r > a.r ? b : a);
       if (hi.r - lo.r >= 0.15) tips.push(`<b>Partie la plus faible : ${lo.l}</b> (${Math.round(100 * lo.r)} % de réussite, contre ${Math.round(100 * hi.r)} % pour ${hi.l}). ${{
         qcm: "Lisez la question jusqu'au bout et confrontez chaque proposition au cours : souvent, un seul mot (un chiffre, une localisation, « toujours ») rend une proposition fausse.",
-        tables: "Remplissez d'abord les lignes sûres, puis procédez par élimination. Attention, certaines réponses des menus ne servent à aucune ligne.",
+        tables: "Remplissez d'abord les lignes sûres, puis procédez par élimination : chaque réponse sert une seule fois. Mais une association fausse en entraîne souvent une deuxième, alors vérifiez les dernières lignes une à une.",
         words: "Apprenez les termes exacts, orthographe comprise : la définition seule ne suffit pas, il faut retrouver le mot précis. Le mode « Mots mystères » de l'entraînement travaille exactement cela."
       }[lo.k]}`);
     }
