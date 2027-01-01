@@ -531,8 +531,26 @@
   /* Choix proposés pour un tableau : comme à l'examen, toutes les réponses de la série, même si seules les lignes d'un chapitre
      sont posées. Une série courte (compléments de 10 lignes) est complétée, jusqu'à 20 choix, par les réponses des séries de même
      catégorie et de même origine qui ne portent que sur d'autres chapitres ; t.avoid écarte celles qui pourraient aussi convenir. */
+  /* Lignes d'une même série dont la réponse pourrait se défendre pour l'autre (ex. la trompe a aussi un épithélium
+     cylindrique cilié) : quand une seule des deux est posée, la réponse de l'autre ne sert pas de réponse en trop. */
+  const PAIRS = {
+    tC: [['Couche luminale de la trompe utérine', 'Paroi des fosses nasales']],
+    tA2: [['Activation par la PTH', 'Activation par la calcitonine'], ['Synthèse de POMC', "Synthèse d'alpha-MSH"]],
+    tcP2: [['Inflammation aiguë', 'Phlébite'], ['Cryptorchidie', 'Azoospermie provisoire']],
+    tgP30: [["Cellules muqueuses de surface de l'estomac", 'Glandes de Brünner']],
+    tgB: [['Palais dur', 'Gencive']]
+  };
+  function pairAvoid(t, rows) {
+    const posed = new Set(rows.map(r => r.l)), out = [];
+    (PAIRS[t.id] || []).forEach(pr => pr.forEach((a, i) => {
+      const b = pr[1 - i];
+      if (posed.has(a) && !posed.has(b)) { const rb = t.rows.find(r => r.l === b); if (rb) out.push(rb.r); }
+    }));
+    return out;
+  }
   function tableChoices(t, rows) {
-    const own = [...new Set(t.rows.map(r => r.r))];
+    const pa = new Set(pairAvoid(t, rows));
+    const own = [...new Set(t.rows.filter(r => rows.includes(r) || !pa.has(r.r)).map(r => r.r))];
     if (own.length >= 20) return shuffle(own);
     const chs = new Set(rows.map(r => r.ch)), avoid = new Set(t.avoid || []);
     const extra = HISTO.tables.filter(o => o !== t && o.cat === t.cat && o.origin === t.origin && o.rows.every(r => !chs.has(r.ch)))
@@ -547,7 +565,7 @@
     const store = opts.store || {};
     host.innerHTML = `<table class="match"><tbody>${order.map((ri, k) => {
       const r = rows[ri];
-      return `<tr data-ri="${ri}"${chStyle(r.ch)}><td class="numcell" title="${esc(chLabel(r.ch))}"><span class="num">${k + 1}</span></td><td class="left">${esc(r.l)}</td>
+      return `<tr data-ri="${ri}"${opts.neutral ? '' : chStyle(r.ch)}><td class="numcell"${opts.neutral ? '' : ` title="${esc(chLabel(r.ch))}"`}><span class="num">${k + 1}</span></td><td class="left">${esc(r.l)}</td>
         <td><select ${opts.locked ? 'disabled' : ''}><option value="">Choisir…</option>${choices.map(c => `<option${store[ri] === c ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select><span class="fixbox"></span></td>
         <td class="mark"></td></tr>`;
     }).join('')}</tbody></table>`;
@@ -1024,7 +1042,7 @@
   const EX = { timerMode: 'up', duration: 120, words: 'free', link: 'draw' };
   // Composition de l'examen : QCM, tableaux à relier et définitions (pas de Vrai / Faux à l'examen).
   // Tableaux à relier : 10 lignes par tableau (format annoncé pour l'examen 2027).
-  const COUNTS = { qcm: 60, words: 20, define: 5, rows: 10 };
+  const COUNTS = { qcm: 60, words: 20, define: 5, rows: 10, extra: 5 };
   const WEIGHTS = { qcm: 8, tables: 6, words: 4, define: 2 };
   // Pas de définition à rédiger à l'examen (seulement retrouver le mot) : la partie « define » reste vide dans la simulation.
   const SECTIONS = [['qcm', 'QCM de synthèse'], ['tables', 'Tableaux à relier'], ['words', 'Mots mystères']];
@@ -1056,8 +1074,30 @@
     const vs = variants(d), txt = norm(d.d);
     return terms.some(c => vs.some(v => inside(c, v) || (c.length >= 4 && inside(v, c))) || (c.length >= 5 && inside(txt, c)));
   }
+  /* Niveau de la simulation : on sert d'abord ce qui n'est pas acquis. 0 = erreur en cours ou déjà ratée, 1 = jamais vue,
+     2 = toujours réussie (maîtrisée) ; les questions maîtrisées ne servent qu'à compléter. */
+  function tier(x) {
+    if (S.errors[x.id]) return 0;
+    const s = S.seen[x.id];
+    return !s ? 1 : s.ok < s.n ? 0 : 2;
+  }
+  const byTier = arr => shuffle(arr).sort((a, b) => tier(a) - tier(b));
+  function pickHard(arr, n) {
+    const groups = {}; byTier(arr).forEach(q => (groups[q.ch] = groups[q.ch] || []).push(q));
+    const keys = shuffle(Object.keys(groups)); const out = [];
+    while (out.length < n && keys.some(k => groups[k].length)) keys.forEach(k => { if (out.length < n && groups[k].length) out.push(groups[k].shift()); });
+    return out;
+  }
+  // Définition qui contient la racine d'un mot distinctif de la réponse (ex. « Mélanome » → « mélanocytes ») : trop facile pour l'examen.
+  const GENERIC = new Set(['glande', 'glandes', 'espace', 'cellule', 'cellules', 'corps', 'muscle', 'muscles', 'plexus', 'reseau', 'anneau', 'cordons', 'systeme', 'barriere', 'structure', 'epithelium', 'tissu', 'couche', 'zone']);
+  function givesRoot(d) {
+    const low = x => String(x || '').toLowerCase().replace(/œ/g, 'oe').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const txt = low(d.d);
+    return [d.w, ...(d.alt || [])].some(w => low(w).replace(/\([^)]*\)/g, ' ').split(/[^a-z0-9]+/)
+      .some(t => t.length >= 5 && !GENERIC.has(t) && txt.includes(t.slice(0, Math.max(5, Math.ceil(t.length * 0.7))))));
+  }
   function pickWords(n, terms = []) {
-    const byCat = {}; uniqueWords(shuffle(HISTO.defs)).filter(d => !revealsTable(d, terms)).forEach(d => (byCat[d.cat] = byCat[d.cat] || []).push(d));
+    const byCat = {}; byTier(uniqueWords(shuffle(HISTO.defs))).filter(d => !revealsTable(d, terms) && !givesRoot(d)).forEach(d => (byCat[d.cat] = byCat[d.cat] || []).push(d));
     const keys = shuffle(Object.keys(byCat)); const out = [];
     while (out.length < n && keys.some(k => byCat[k].length)) keys.forEach(k => { if (out.length < n && byCat[k].length) out.push(byCat[k].shift()); });
     return shuffle(out);
@@ -1087,20 +1127,41 @@
       <div class="summary-row"><span>QCM (une seule bonne réponse)</span><span>${HISTO.qcm.length}</span></div>
       <div class="summary-row"><span>Séries de tableaux (annales et cours)</span><span>${HISTO.tables.length}</span></div>
       <div class="summary-row"><span>Définitions (mots mystères)</span><span>${uniqueWords(HISTO.defs).length}</span></div>
-      <p class="small muted" style="margin-top:12px">Les QCM sont répartis équitablement entre les chapitres. Chaque tableau pose ${COUNTS.rows} lignes d'une série de sa catégorie (annale ou tableau rédigé d'après le cours), réparties entre les chapitres, avec exactement ${COUNTS.rows} réponses : chacune sert une fois. Aucun mot mystère ne figure dans les tableaux, et aucune de leurs définitions n'en cite un terme.</p>`;
+      <p class="small muted" style="margin-top:12px">Les QCM sont répartis équitablement entre les chapitres. Chaque tableau pose ${COUNTS.rows} lignes d'une série de sa catégorie (annale ou tableau rédigé d'après le cours), regroupées par chapitre pour que les réponses se ressemblent, et ${COUNTS.rows + COUNTS.extra} réponses proposées : ${COUNTS.extra} ne servent pas. Les questions ratées ou jamais vues passent en premier ; celles que vous réussissez toujours ne servent qu'à compléter. Pendant l'épreuve, le chapitre n'est pas indiqué. Aucun mot mystère ne figure dans les tableaux, et aucune de leurs définitions n'en cite un terme.</p>`;
     $('#ex-start').onclick = startExam;
+  }
+
+  /* Lignes d'un tableau : quelques chapitres, deux lignes ou plus par chapitre, pour que les réponses se ressemblent
+     (deux cellules de l'estomac, deux hormones de l'hypophyse…) au lieu de s'éliminer d'un coup d'œil. */
+  function pickCluster(all, n) {
+    const groups = {}; byTier(all).forEach(r => (groups[r.ch] = groups[r.ch] || []).push(r));
+    const chs = shuffle(Object.keys(groups)).sort((a, b) => (groups[b].length >= 2) - (groups[a].length >= 2));
+    const out = [];
+    for (const ch of chs) { for (const r of groups[ch]) { if (out.length < n) out.push(r); } if (out.length >= n) break; }
+    return out;
+  }
+  /* Réponses proposées : celles des lignes posées + COUNTS.extra réponses qui ne servent pas. Elles viennent d'abord des
+     lignes non posées de la même série (chaque réponse d'une série ne convient qu'à sa propre ligne), en priorité des mêmes
+     chapitres que les lignes posées ; sinon des séries de même catégorie, même origine et mêmes colonnes (t.avoid écarté). */
+  function examChoices(t, rows) {
+    const own = [...new Set(rows.map(r => r.r))], chs = new Set(rows.map(r => r.ch)), avoid = new Set([...(t.avoid || []), ...pairAvoid(t, rows)]);
+    const rest = shuffle(t.rows.filter(r => !rows.includes(r) && !own.includes(r.r))).sort((a, b) => chs.has(b.ch) - chs.has(a.ch)).map(r => r.r);
+    const other = shuffle(HISTO.tables.filter(o => o !== t && o.cat === t.cat && o.origin === t.origin && o.left === t.left && o.right === t.right && o.rows.every(r => !chs.has(r.ch)))
+      .flatMap(o => o.rows.map(r => r.r))).filter(r => !own.includes(r) && !avoid.has(r));
+    const extra = [...new Set([...rest, ...other])].slice(0, COUNTS.extra);
+    return shuffle([...own, ...extra]);
   }
 
   function startExam() {
     // Séries d'annales et tableaux rédigés d'après le cours (origin 'gen'), pour varier les thèmes d'un examen à l'autre :
-    // 10 lignes par série, réparties entre les chapitres, et exactement leurs 10 réponses (une par ligne).
+    // 10 lignes par série, regroupées par chapitre, et 15 réponses proposées (5 ne servent pas).
     const tables = Object.keys(CAT).map(c => shuffle(HISTO.tables.filter(t => t.cat === c))[0]).filter(Boolean)
       .map(t => {
-        const rows = pickBalanced(t.rows, COUNTS.rows);
-        return { t, rows, order: shuffle(rows.map((_, i) => i)), choices: shuffle([...new Set(rows.map(r => r.r))]), store: {} };
+        const rows = pickCluster(t.rows, COUNTS.rows);
+        return { t, rows, order: shuffle(rows.map((_, i) => i)), choices: examChoices(t, rows), store: {} };
       });
     EXAM = {
-      qcm: pickBalanced(HISTO.qcm, COUNTS.qcm).map(q => ({ q, order: shuffle(q.opts.map((_, i) => i)) })),
+      qcm: pickHard(HISTO.qcm, COUNTS.qcm).map(q => ({ q, order: shuffle(q.opts.map((_, i) => i)) })),
       vf: [],
       tables, words: pickWords(COUNTS.words, tableTerms(tables)),
       qcmAns: {}, vfAns: {}, wordAns: {}, wordOk: {}, wordAi: {}, defAns: {}, defScore: {}, defAi: {},
@@ -1180,8 +1241,8 @@
     p.innerHTML = `<p class="small muted section-intro">${ex.submitted ? 'Correction : en vert la bonne réponse, en rouge votre réponse si elle est fausse.' : 'Une seule bonne réponse par question. Cliquez à nouveau sur une lettre pour l\'effacer.'}</p>
       <div class="qcm-sheet">${ex.qcm.map(({ q, order }, i) => {
         const a = ex.qcmAns[q.id];
-        return `<div class="card qcm-row" data-q="${q.id}"${chStyle(q.ch)}>
-          <div class="qhead"><span class="qnum">${i + 1}</span><div><div class="small muted">${esc(chLabel(q.ch))}${q.origin === 'annale' ? ' · Annale' : ''}</div>${esc(q.q)}</div></div>
+        return `<div class="card qcm-row" data-q="${q.id}"${ex.submitted ? chStyle(q.ch) : ''}>
+          <div class="qhead"><span class="qnum">${i + 1}</span><div>${ex.submitted ? `<div class="small muted">${esc(chLabel(q.ch))}${q.origin === 'annale' ? ' · Annale' : ''}</div>` : ''}${esc(q.q)}</div></div>
           <div class="qopts">${order.map((oi, k) => {
             let cls = a === oi ? 'on' : '';
             if (ex.submitted) cls = oi === q.a ? 'ok' : a === oi ? 'ko' : '';
@@ -1227,7 +1288,7 @@
     const order = opts.order, choices = opts.choices, store = opts.store;
     let locked = !!opts.locked, drag = null, sel = null;
     host.innerHTML = `<div class="draw-wrap${locked ? ' locked' : ''}"><svg class="draw-svg" aria-hidden="true"></svg>
-      <div class="draw-col">${order.map((ri, k) => `<div class="draw-item dl" data-ri="${ri}"${chStyle(rows[ri].ch)}><span class="num">${k + 1}</span><span class="dtxt">${esc(rows[ri].l)}<span class="fixbox"></span></span><span class="dot"></span></div>`).join('')}</div>
+      <div class="draw-col">${order.map((ri, k) => `<div class="draw-item dl" data-ri="${ri}"${locked ? chStyle(rows[ri].ch) : ''}><span class="num">${k + 1}</span><span class="dtxt">${esc(rows[ri].l)}<span class="fixbox"></span></span><span class="dot"></span></div>`).join('')}</div>
       <div class="draw-gap"></div>
       <div class="draw-col">${choices.map((c, j) => `<div class="draw-item dr" data-j="${j}"><span class="dot"></span><span class="letter">${String.fromCharCode(65 + j)}</span><span class="dtxt">${esc(c)}</span></div>`).join('')}</div>
     </div>${locked ? '' : '<div class="draw-tools"><span class="small muted">Tracez un trait d\'une ligne à sa réponse, ou touchez l\'une puis l\'autre. Touchez un trait pour l\'effacer.</span><button class="btn-link draw-clear"><i class="fa-solid fa-eraser"></i> Tout effacer</button></div>'}`;
@@ -1320,11 +1381,11 @@
     p.innerHTML = `<p class="small muted section-intro">${ex.submitted
       ? 'Correction : trait vert si l\'association est juste, rouge si elle est fausse ; la bonne réponse est indiquée sous chaque ligne fausse.'
       : (draw ? 'Reliez chaque ligne de gauche à sa réponse de droite par un trait, comme sur la copie. ' : 'Choisissez la réponse de chaque ligne. Un point précède les réponses déjà choisies ailleurs dans le tableau. ')
-        + `Chaque tableau a ${COUNTS.rows} lignes et ${COUNTS.rows} réponses ; chaque réponse sert une fois. Les associations deviennent définitives à la remise de la copie.`}</p>` +
+        + `Chaque tableau a ${COUNTS.rows} lignes et ${COUNTS.rows + COUNTS.extra} réponses : ${COUNTS.extra} ne servent pas. Les associations deviennent définitives à la remise de la copie.`}</p>` +
       ex.tables.map((x, i) => `<div class="card q-card" style="margin-bottom:20px"><div class="q-type">Tableau ${i + 1} · ${esc(CAT[x.t.cat].label)}</div>
         <h3>${esc(x.t.title)}</h3>${x.t.origin === 'gen' ? '<div style="margin-top:6px"><span class="tag tag-gen">Rédigé d\'après le cours</span></div>' : ''}<p class="small muted" style="margin:6px 0 0">${esc(x.t.left)} → ${esc(x.t.right)} · ${plural(x.rows.length, 'ligne')}${ex.submitted ? ` · <b>${x.rows.filter((r, ri) => x.store[ri] === r.r).length} / ${x.rows.length}</b>` : ''}</p><div data-mt="${i}"></div></div>`).join('');
     ex.tables.forEach((x, i) => {
-      const host = $(`[data-mt="${i}"]`, p), o = { order: x.order, choices: x.choices, store: x.store, locked: ex.submitted, onChange: refreshTabs };
+      const host = $(`[data-mt="${i}"]`, p), o = { order: x.order, choices: x.choices, store: x.store, locked: ex.submitted, neutral: !ex.submitted, onChange: refreshTabs };
       const mt = draw ? drawTable(host, x.rows, o) : matchTable(host, x.t, x.rows, o);
       if (ex.submitted) mt.correct();
     });
@@ -1336,7 +1397,7 @@
       ${ex.submitted && Gemini.available() ? '<button class="btn btn-ghost btn-sm" id="w-gem-all" style="margin-bottom:14px"><i class="fa-solid fa-wand-magic-sparkles"></i> Faire juger les réponses refusées par Gemini</button>' : ''}
       <div class="vf-sheet">${ex.words.map((d, i) => {
         const v = ex.wordAns[d.id] || '', ok = ex.wordOk[d.id];
-        return `<div class="card word-row ${ex.submitted ? (ok ? 'ok' : 'ko') : ''}" data-d="${d.id}"${chStyle(d.ch)}><span class="num">${i + 1}</span>
+        return `<div class="card word-row ${ex.submitted ? (ok ? 'ok' : 'ko') : ''}" data-d="${d.id}"${ex.submitted ? chStyle(d.ch) : ''}><span class="num">${i + 1}</span>
           <div class="wdef">${esc(d.d)}</div>
           <input class="input" value="${esc(v)}" ${ex.submitted ? 'readonly' : ''} ${EX.words === 'list' ? 'list="words-list"' : ''} autocomplete="off" spellcheck="false" placeholder="Mot exact…">
           ${ex.submitted ? `<div class="wfix">${ok ? '<span style="color:var(--ok)"><i class="fa-solid fa-check"></i> Juste</span>' : `<span style="color:var(--ko)"><i class="fa-solid fa-xmark"></i></span>`}
@@ -1491,7 +1552,7 @@
       const lo = pct.reduce((a, b) => b.r < a.r ? b : a), hi = pct.reduce((a, b) => b.r > a.r ? b : a);
       if (hi.r - lo.r >= 0.15) tips.push(`<b>Partie la plus faible : ${lo.l}</b> (${Math.round(100 * lo.r)} % de réussite, contre ${Math.round(100 * hi.r)} % pour ${hi.l}). ${{
         qcm: "Lisez la question jusqu'au bout et confrontez chaque proposition au cours : souvent, un seul mot (un chiffre, une localisation, « toujours ») rend une proposition fausse.",
-        tables: "Remplissez d'abord les lignes sûres, puis procédez par élimination : chaque réponse sert une seule fois. Mais une association fausse en entraîne souvent une deuxième, alors vérifiez les dernières lignes une à une.",
+        tables: "Remplissez d'abord les lignes sûres, puis procédez par élimination. Attention, certaines réponses ne servent à aucune ligne, et elles ressemblent volontairement aux bonnes : vérifiez chaque ligne une à une.",
         words: "Apprenez les termes exacts, orthographe comprise : la définition seule ne suffit pas, il faut retrouver le mot précis. Le mode « Mots mystères » de l'entraînement travaille exactement cela."
       }[lo.k]}`);
     }
