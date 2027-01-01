@@ -166,6 +166,7 @@
     if (TR.chapters.length) pool = pool.filter(q => TR.chapters.includes(chKey(q)));
     if (TR.origin === 'annale') pool = pool.filter(q => q.annale);
     if (TR.origin === 'gen') pool = pool.filter(q => !q.annale);
+    if (TR.origin === 'doc') pool = pool.filter(q => q.doc); // images des documents de Sonia
     if (TR.origin === 'rec') pool = pool.filter(q => q.annale || q.rec);
     return pool;
   }
@@ -697,9 +698,10 @@
     cfg = cfg && cfg.pool ? cfg : null;
     const pool = cfg ? cfg.pool : ANAT.exam();
     const C = cfg ? cfg.counts : COUNTS, W = cfg ? cfg.weights : WEIGHTS;
-    const IM = pool.filter(q => q.kind === 'imaging');
+    // Examen blanc : les images viennent uniquement des documents « Schémas Anatomie » et « Tout à étudier » (doc:true).
+    const IM = pool.filter(q => q.kind === 'imaging' && (cfg || q.doc));
     const radio = IM.filter(q => /TDM|IRM|Radio|Scanner|Échographie|graphie/i.test(q.modality || ''));
-    const cadav = IM.filter(q => /anatomique|cadav|dissection/i.test(q.modality || ''));
+    const cadav = IM.filter(q => /anatomique|cadav|dissection|cœlioscopie/i.test(q.modality || ''));
     const schema = IM.filter(q => /Schéma/i.test(q.modality || ''));
     const plan = cfg ? cfg.imgPlan : { schema: 0, radio: 2, cadav: 2 };
     let imgs = [...pickBalanced(schema, plan.schema), ...pickBalanced(radio, plan.radio), ...pickBalanced(cadav, plan.cadav)];
@@ -1220,6 +1222,7 @@ Réponse de l'étudiante : ${ans && ans.text && ans.text.trim() ? ans.text.trim(
     exam: () => { if (EXAM && !EXAM.finalized && $('#exam-run') && !$('#exam-run').hidden) return; renderExamSetup(); },
     competition: renderCompetition,
     runner: renderRunner,
+    images: () => window.RevisionImages.render(),
     errors: renderErrors,
     fiches: renderFiches,
     collection: renderCollection,

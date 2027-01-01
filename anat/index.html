@@ -51,6 +51,7 @@
       <button class="nav-btn nav-hi" data-go="interro">Prépa interro</button>
       <button class="nav-btn" data-go="competition">Compétition</button>
       <button class="nav-btn" data-go="errors">Erreurs</button>
+      <button class="nav-btn" data-go="images">Images</button>
       <button class="nav-btn" data-go="fiches">Fiches</button>
       <button class="nav-btn" data-go="collection">Collection</button>
       <button class="nav-btn" data-go="settings">Réglages</button>
@@ -115,7 +116,7 @@
         <div class="field">
           <span class="field-label">5 · Origine des questions</span>
           <div class="seg" id="tr-origin">
-            <button data-v="all" class="on">Toutes</button><button data-v="annale">Annales</button><button data-v="gen">Générées</button><button data-v="rec">Points récurrents</button>
+            <button data-v="all" class="on">Toutes</button><button data-v="annale">Annales</button><button data-v="gen">Générées</button><button data-v="rec">Points récurrents</button><button data-v="doc">Images de mes documents</button>
           </div>
         </div>
       </div>
@@ -224,6 +225,19 @@
       <button class="btn btn-ghost" id="err-clear">Vider la liste</button>
     </div>
     <div class="card" id="err-list"></div>
+  </section>
+
+  <!-- ============ RÉVISION DES IMAGES ============ -->
+  <section class="view" id="view-images">
+    <div class="section-head">
+      <p class="eyebrow">Révision des images</p>
+      <h2>Toutes les images, avec les noms</h2>
+      <p class="lead">Chaque nom est relié à sa structure. Passe sur un nom pour repérer son trait. Pour te tester, cache les noms, puis touche un nom caché pour le voir.</p>
+    </div>
+    <div class="chips" id="ri-modules"></div>
+    <div class="chips" id="ri-types"></div>
+    <label class="ri-opt"><input type="checkbox" id="ri-cacher"> Cacher les noms</label>
+    <div id="ri-liste"></div>
   </section>
 
   <!-- ============ FICHES ============ -->
@@ -338,6 +352,7 @@
 <script src="data/exam_open_complements.js"></script>
 <script src="data/images_v4.js"></script>
 <script src="data/images_v5.js"></script>
+<script src="data/images_v6.js"></script>
 <script src="data/audit_notions.js"></script>
 <script src="data/cas_vf.js"></script>
 <script src="data/annales_2015.js"></script>
@@ -350,6 +365,7 @@
 <script src="js/draw.js"></script>
 <script src="js/gemini.js"></script>
 <script src="js/voice.js"></script>
+<script src="js/images_revision.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

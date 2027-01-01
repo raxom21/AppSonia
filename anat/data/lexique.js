@@ -100,6 +100,6 @@ ANAT.applyLexique = function () {
       return Object.assign({}, t, { label: cap(term), detail: same ? (t.detail || '') : `Sur l'image : ${t.label.toLowerCase()}` });
     });
     q.prompt = q.prompt.replace(/Identifiez (les \d+ structures[^.]*|les structures (portant les numéros|numérotées)[^.]*|chaque structure numérotée)\./, 'Identifiez les structures indiquées ci-dessous.');
-    return q.targets.length >= 2;
+    return q.targets.length >= (q.doc ? 1 : 2);
   });
 };

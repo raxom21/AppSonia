@@ -1076,7 +1076,7 @@
     segBind('#ex-link-mode', v => { EX.link = v; }, EX.link);
     const n = {
       qcm: Math.min(COUNTS.qcm, HISTO.qcm.length),
-      tables: Object.keys(CAT).filter(c => HISTO.tables.some(t => t.cat === c && t.origin !== 'gen')).length, words: Math.min(COUNTS.words, uniqueWords(HISTO.defs).length),
+      tables: Object.keys(CAT).filter(c => HISTO.tables.some(t => t.cat === c)).length, words: Math.min(COUNTS.words, uniqueWords(HISTO.defs).length),
       define: COUNTS.define
     };
     const active = SECTIONS.filter(([k]) => n[k]);
@@ -1085,16 +1085,16 @@
       `<tr><td><b>Total</b></td><td><b>20 points</b></td></tr>`;
     $('#ex-availability').innerHTML = `
       <div class="summary-row"><span>QCM (une seule bonne réponse)</span><span>${HISTO.qcm.length}</span></div>
-      <div class="summary-row"><span>Séries de tableaux d'examen</span><span>${HISTO.tables.filter(t => t.origin !== 'gen').length}</span></div>
+      <div class="summary-row"><span>Séries de tableaux (annales et cours)</span><span>${HISTO.tables.length}</span></div>
       <div class="summary-row"><span>Définitions (mots mystères)</span><span>${uniqueWords(HISTO.defs).length}</span></div>
-      <p class="small muted" style="margin-top:12px">Les QCM sont répartis équitablement entre les chapitres. Chaque tableau pose ${COUNTS.rows} lignes d'une série d'examen de sa catégorie, réparties entre les chapitres, avec exactement ${COUNTS.rows} réponses : chacune sert une fois. Aucun mot mystère ne figure dans les tableaux, et aucune de leurs définitions n'en cite un terme.</p>`;
+      <p class="small muted" style="margin-top:12px">Les QCM sont répartis équitablement entre les chapitres. Chaque tableau pose ${COUNTS.rows} lignes d'une série de sa catégorie (annale ou tableau rédigé d'après le cours), réparties entre les chapitres, avec exactement ${COUNTS.rows} réponses : chacune sert une fois. Aucun mot mystère ne figure dans les tableaux, et aucune de leurs définitions n'en cite un terme.</p>`;
     $('#ex-start').onclick = startExam;
   }
 
   function startExam() {
-    // L'examen ne tire que des séries issues des documents d'examen (pas les compléments d'entraînement) :
+    // Séries d'annales et tableaux rédigés d'après le cours (origin 'gen'), pour varier les thèmes d'un examen à l'autre :
     // 10 lignes par série, réparties entre les chapitres, et exactement leurs 10 réponses (une par ligne).
-    const tables = Object.keys(CAT).map(c => shuffle(HISTO.tables.filter(t => t.cat === c && t.origin !== 'gen'))[0]).filter(Boolean)
+    const tables = Object.keys(CAT).map(c => shuffle(HISTO.tables.filter(t => t.cat === c))[0]).filter(Boolean)
       .map(t => {
         const rows = pickBalanced(t.rows, COUNTS.rows);
         return { t, rows, order: shuffle(rows.map((_, i) => i)), choices: shuffle([...new Set(rows.map(r => r.r))]), store: {} };
@@ -1322,7 +1322,7 @@
       : (draw ? 'Reliez chaque ligne de gauche à sa réponse de droite par un trait, comme sur la copie. ' : 'Choisissez la réponse de chaque ligne. Un point précède les réponses déjà choisies ailleurs dans le tableau. ')
         + `Chaque tableau a ${COUNTS.rows} lignes et ${COUNTS.rows} réponses ; chaque réponse sert une fois. Les associations deviennent définitives à la remise de la copie.`}</p>` +
       ex.tables.map((x, i) => `<div class="card q-card" style="margin-bottom:20px"><div class="q-type">Tableau ${i + 1} · ${esc(CAT[x.t.cat].label)}</div>
-        <h3>${esc(x.t.title)}</h3><p class="small muted" style="margin:6px 0 0">${esc(x.t.left)} → ${esc(x.t.right)} · ${plural(x.rows.length, 'ligne')}${ex.submitted ? ` · <b>${x.rows.filter((r, ri) => x.store[ri] === r.r).length} / ${x.rows.length}</b>` : ''}</p><div data-mt="${i}"></div></div>`).join('');
+        <h3>${esc(x.t.title)}</h3>${x.t.origin === 'gen' ? '<div style="margin-top:6px"><span class="tag tag-gen">Rédigé d\'après le cours</span></div>' : ''}<p class="small muted" style="margin:6px 0 0">${esc(x.t.left)} → ${esc(x.t.right)} · ${plural(x.rows.length, 'ligne')}${ex.submitted ? ` · <b>${x.rows.filter((r, ri) => x.store[ri] === r.r).length} / ${x.rows.length}</b>` : ''}</p><div data-mt="${i}"></div></div>`).join('');
     ex.tables.forEach((x, i) => {
       const host = $(`[data-mt="${i}"]`, p), o = { order: x.order, choices: x.choices, store: x.store, locked: ex.submitted, onChange: refreshTabs };
       const mt = draw ? drawTable(host, x.rows, o) : matchTable(host, x.t, x.rows, o);
