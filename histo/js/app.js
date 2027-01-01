@@ -536,13 +536,15 @@
   const PAIRS = {
     tC: [['Couche luminale de la trompe utérine', 'Paroi des fosses nasales']],
     tA2: [['Activation par la PTH', 'Activation par la calcitonine'], ['Synthèse de POMC', "Synthèse d'alpha-MSH"]],
-    tcP2: [['Inflammation aiguë', 'Phlébite'], ['Cryptorchidie', 'Azoospermie provisoire']],
+    tcP2: [['Inflammation aiguë', 'Phlébite'], ['Cryptorchidie', 'Azoospermie provisoire'], ['Œdème', 'Inflammation aiguë'],
+      ['Splénomégalie', 'Malaria'], ['Splénomégalie', 'Sphérocytose']],
+    tMixP: [['Carie dentaire', 'Carie du collet']],
     tgP30: [["Cellules muqueuses de surface de l'estomac", 'Glandes de Brünner']],
     tgB: [['Palais dur', 'Gencive']]
   };
   function pairAvoid(t, rows) {
     const posed = new Set(rows.map(r => r.l)), out = [];
-    (PAIRS[t.id] || []).forEach(pr => pr.forEach((a, i) => {
+    (t.pairs || PAIRS[t.id] || []).forEach(pr => pr.forEach((a, i) => {
       const b = pr[1 - i];
       if (posed.has(a) && !posed.has(b)) { const rb = t.rows.find(r => r.l === b); if (rb) out.push(rb.r); }
     }));
@@ -1127,18 +1129,35 @@
       <div class="summary-row"><span>QCM (une seule bonne réponse)</span><span>${HISTO.qcm.length}</span></div>
       <div class="summary-row"><span>Séries de tableaux (annales et cours)</span><span>${HISTO.tables.length}</span></div>
       <div class="summary-row"><span>Définitions (mots mystères)</span><span>${uniqueWords(HISTO.defs).length}</span></div>
-      <p class="small muted" style="margin-top:12px">Les QCM sont répartis équitablement entre les chapitres. Chaque tableau pose ${COUNTS.rows} lignes d'une série de sa catégorie (annale ou tableau rédigé d'après le cours), regroupées par chapitre pour que les réponses se ressemblent, et ${COUNTS.rows + COUNTS.extra} réponses proposées : ${COUNTS.extra} ne servent pas. Les questions ratées ou jamais vues passent en premier ; celles que vous réussissez toujours ne servent qu'à compléter. Pendant l'épreuve, le chapitre n'est pas indiqué. Aucun mot mystère ne figure dans les tableaux, et aucune de leurs définitions n'en cite un terme.</p>`;
+      <p class="small muted" style="margin-top:12px">Les QCM sont répartis équitablement entre les chapitres. Chaque tableau pose ${COUNTS.rows} lignes d'une série de sa catégorie (annale ou tableau rédigé d'après le cours), réparties entre les chapitres comme à l'examen, au plus 2 par chapitre (le tableau des maladies puise dans toutes les séries réunies, sans doublon), et ${COUNTS.rows + COUNTS.extra} réponses proposées : ${COUNTS.extra} ne servent pas. Les questions ratées ou jamais vues passent en premier ; celles que vous réussissez toujours ne servent qu'à compléter. Pendant l'épreuve, le chapitre n'est pas indiqué. Aucun mot mystère ne figure dans les tableaux, et aucune de leurs définitions n'en cite un terme.</p>`;
     $('#ex-start').onclick = startExam;
   }
 
-  /* Lignes d'un tableau : quelques chapitres, deux lignes ou plus par chapitre, pour que les réponses se ressemblent
-     (deux cellules de l'estomac, deux hormones de l'hypophyse…) au lieu de s'éliminer d'un coup d'œil. */
-  function pickCluster(all, n) {
-    const groups = {}; byTier(all).forEach(r => (groups[r.ch] = groups[r.ch] || []).push(r));
-    const chs = shuffle(Object.keys(groups)).sort((a, b) => (groups[b].length >= 2) - (groups[a].length >= 2));
-    const out = [];
-    for (const ch of chs) { for (const r of groups[ch]) { if (out.length < n) out.push(r); } if (out.length >= n) break; }
+  /* Tableau des maladies : les 4 séries (annales B et E, grand tableau, série P2) se recoupent (21 maladies présentes dans
+     2 ou 3 séries, surtout endocriniennes). On les réunit en une seule réserve, une ligne par maladie (variante tirée au
+     hasard ; « Cirrhose » et « Cirrhose hépatique » comptent pour une), puis on tire 10 maladies de chapitres différents. */
+  /* Lignes d'un tableau d'examen : tirées au hasard (questions ratées ou jamais vues d'abord), au plus 2 par chapitre,
+     pour qu'un tableau mélange les chapitres comme à l'examen sans que la seule maladie d'un petit chapitre revienne à chaque fois. */
+  function pickSpread(all, n, cap = 2) {
+    const out = [], per = {}, pool = byTier(all);
+    pool.forEach(r => { if (out.length < n && (per[r.ch] || 0) < cap) { out.push(r); per[r.ch] = (per[r.ch] || 0) + 1; } });
+    pool.forEach(r => { if (out.length < n && !out.includes(r)) out.push(r); });
     return out;
+  }
+  function mergedPathologies() {
+    const srcs = HISTO.tables.filter(t => t.cat === 'pathologies');
+    const groups = [];
+    const same = (a, b) => a === b || (' ' + a + ' ').includes(' ' + b + ' ') || (' ' + b + ' ').includes(' ' + a + ' ');
+    shuffle(srcs.flatMap(t => t.rows)).forEach(r => {
+      const k = norm(r.l), g = groups.find(x => x.keys.some(y => same(y, k)));
+      if (g) g.keys.push(k); else groups.push({ keys: [k], row: r });
+    });
+    const rows = groups.map(g => g.row).filter((r, i, a) => a.findIndex(o => o.r === r.r) === i);
+    return {
+      id: 'tMixP', cat: 'pathologies', origin: 'mix', title: 'Pathologies · toutes les séries réunies (annales et cours)',
+      left: 'Pathologies', right: 'Descriptions, mécanismes ou cibles', src: srcs.map(t => t.title).join(' ; '),
+      rows, pairs: [...srcs.flatMap(t => PAIRS[t.id] || []), ...PAIRS.tMixP]
+    };
   }
   /* Réponses proposées : celles des lignes posées + COUNTS.extra réponses qui ne servent pas. Elles viennent d'abord des
      lignes non posées de la même série (chaque réponse d'une série ne convient qu'à sa propre ligne), en priorité des mêmes
@@ -1154,10 +1173,12 @@
 
   function startExam() {
     // Séries d'annales et tableaux rédigés d'après le cours (origin 'gen'), pour varier les thèmes d'un examen à l'autre :
-    // 10 lignes par série, regroupées par chapitre, et 15 réponses proposées (5 ne servent pas).
-    const tables = Object.keys(CAT).map(c => shuffle(HISTO.tables.filter(t => t.cat === c))[0]).filter(Boolean)
+    // 10 lignes par série, réparties entre les chapitres comme à l'examen, et 15 réponses proposées (5 ne servent pas).
+    // Les compléments d'un seul chapitre (vaisseaux, bouche, respiratoire, lymphoïde) restent à l'entraînement : à l'examen, un tableau mélange les chapitres.
+    const multi = t => new Set(t.rows.map(r => r.ch)).size >= 2;
+    const tables = Object.keys(CAT).map(c => c === 'pathologies' ? mergedPathologies() : shuffle(HISTO.tables.filter(t => t.cat === c && multi(t)))[0]).filter(Boolean)
       .map(t => {
-        const rows = pickCluster(t.rows, COUNTS.rows);
+        const rows = pickSpread(t.rows, COUNTS.rows);
         return { t, rows, order: shuffle(rows.map((_, i) => i)), choices: examChoices(t, rows), store: {} };
       });
     EXAM = {
@@ -1383,7 +1404,7 @@
       : (draw ? 'Reliez chaque ligne de gauche à sa réponse de droite par un trait, comme sur la copie. ' : 'Choisissez la réponse de chaque ligne. Un point précède les réponses déjà choisies ailleurs dans le tableau. ')
         + `Chaque tableau a ${COUNTS.rows} lignes et ${COUNTS.rows + COUNTS.extra} réponses : ${COUNTS.extra} ne servent pas. Les associations deviennent définitives à la remise de la copie.`}</p>` +
       ex.tables.map((x, i) => `<div class="card q-card" style="margin-bottom:20px"><div class="q-type">Tableau ${i + 1} · ${esc(CAT[x.t.cat].label)}</div>
-        <h3>${esc(x.t.title)}</h3>${x.t.origin === 'gen' ? '<div style="margin-top:6px"><span class="tag tag-gen">Rédigé d\'après le cours</span></div>' : ''}<p class="small muted" style="margin:6px 0 0">${esc(x.t.left)} → ${esc(x.t.right)} · ${plural(x.rows.length, 'ligne')}${ex.submitted ? ` · <b>${x.rows.filter((r, ri) => x.store[ri] === r.r).length} / ${x.rows.length}</b>` : ''}</p><div data-mt="${i}"></div></div>`).join('');
+        <h3>${esc(x.t.title)}</h3>${x.t.origin === 'mix' ? '<div style="margin-top:6px"><span class="tag tag-gen">Annales et cours réunis</span></div>' : x.t.origin === 'gen' ? '<div style="margin-top:6px"><span class="tag tag-gen">Rédigé d\'après le cours</span></div>' : ''}<p class="small muted" style="margin:6px 0 0">${esc(x.t.left)} → ${esc(x.t.right)} · ${plural(x.rows.length, 'ligne')}${ex.submitted ? ` · <b>${x.rows.filter((r, ri) => x.store[ri] === r.r).length} / ${x.rows.length}</b>` : ''}</p><div data-mt="${i}"></div></div>`).join('');
     ex.tables.forEach((x, i) => {
       const host = $(`[data-mt="${i}"]`, p), o = { order: x.order, choices: x.choices, store: x.store, locked: ex.submitted, neutral: !ex.submitted, onChange: refreshTabs };
       const mt = draw ? drawTable(host, x.rows, o) : matchTable(host, x.t, x.rows, o);
