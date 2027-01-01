@@ -1503,6 +1503,76 @@
   }
   const cut = (s, n) => { const t = plainText(s); return t.length > n ? t.slice(0, t.lastIndexOf(' ', n)) + '…' : t; };
   const completeFiche = ch => HISTO.fiches.find(f => f.complete && f.ch === ch);
+
+  /* ----------------------------- passages de la fiche liés aux erreurs
+     Chaque paragraphe et chaque ligne de tableau de la fiche complète est comparé aux mots de l'erreur (bonne réponse,
+     question, justification) : les mots rares dans la fiche pèsent plus lourd (idf). Le meilleur passage de chaque erreur est
+     surligné ; les passages changent donc avec les erreurs de chaque séance. */
+  const PSTOP = new Set(['dans', 'sont', 'avec', 'pour', 'elle', 'elles', 'plus', 'leur', 'cette', 'entre', 'chez', 'font', 'fait',
+    'partie', 'type', 'role', 'cour', 'comme', 'aussi', 'mais', 'donc', 'tres', 'peut', 'etre', 'sous', 'vers', 'tout', 'tou', 'toute',
+    'quel', 'quelle', 'suivant', 'suivante', 'proposition', 'seule', 'correcte', 'incorrecte', 'exacte', 'fausse', 'parmi', 'quoi',
+    'lors', 'apre', 'avant', 'autre', 'ceux', 'celle', 'celui', 'dont', 'leurs', 'selon', 'avoir', 'ont', 'qui', 'que', 'est', 'une',
+    'par', 'sur', 'ces', 'ses', 'son', 'sans', 'non', 'pa', 'page', 'fiche', 'reponse', 'question', 'annale', 'examen']);
+  const ptoks = t => norm(plainText(t)).split(' ').filter(w => w.length >= 3 && !PSTOP.has(w));
+  function errQuery(x) {
+    const q = new Map(), add = (t, w) => ptoks(t).forEach(k => q.set(k, Math.max(q.get(k) || 0, w)));
+    if (x.part === 'qcm') { add(x.q.q, 1); add(firstSentence(x.q.exp, 400), 1.5); add(x.q.opts[x.q.a], 2.5); }
+    else if (x.part === 'tables') { add(x.r.note, 1); add(x.r.l, 2); add(x.r.r, 2.5); }
+    else { add(x.d.d, 1.2); [x.d.w, ...(x.d.alt || [])].forEach(w => add(w, 3)); }
+    return q;
+  }
+  function findPassages(f, errs) {
+    const box = document.createElement('div'); box.innerHTML = f.html;
+    const blocks = [...box.querySelectorAll('p, li, tr')].filter(el => !el.matches('.fiche-intro, .fiche-exam') && !el.querySelector('p, li, tr') && !(el.matches('tr') && !el.querySelector('td')));
+    const bt = blocks.map(el => new Set(ptoks(el.textContent)));
+    const df = new Map(); bt.forEach(set => set.forEach(k => df.set(k, (df.get(k) || 0) + 1)));
+    const idf = k => Math.log((blocks.length + 1) / ((df.get(k) || 0) + 0.5));
+    const section = el => { let n = el.closest('table, ul, ol') || el; while (n && n.previousElementSibling) { n = n.previousElementSibling; if (n.tagName === 'H4') return n.textContent.trim(); } return ''; };
+    // Le titre de section compte aussi : « nodule lymphoïde » dans la question oriente vers la section du nodule.
+    const heads = blocks.map(el => new Set(ptoks(section(el))));
+    const subject = x => new Set(ptoks(x.part === 'qcm' ? x.q.q : x.part === 'tables' ? x.r.l : [x.d.w, ...(x.d.alt || [])].join(' ')));
+    const hits = errs.map(x => {
+      const q = errQuery(x), sub = subject(x); let best = -1, bs = 0;
+      bt.forEach((set, i) => {
+        let sc = 0; q.forEach((w, k) => { if (set.has(k)) sc += w * idf(k); });
+        sub.forEach(k => { if (heads[i].has(k)) sc += 2 * idf(k); });
+        if (sc > bs) { bs = sc; best = i; }
+      });
+      return bs >= 6 ? best : -1;
+    });
+    const used = new Map();
+    hits.forEach((b, i) => { if (b >= 0) { if (!used.has(b)) used.set(b, []); used.get(b).push(i); } });
+    used.forEach((list, b) => {
+      const el = blocks[b]; el.classList.add('hl-err'); el.id = 'hlp-' + b;
+      const tag = `<span class="hl-tag">Erreur${list.length > 1 ? 's' : ''} ${list.map(i => i + 1).join(', ')}</span>`;
+      if (el.matches('tr')) el.lastElementChild.insertAdjacentHTML('beforeend', ' ' + tag); else el.insertAdjacentHTML('afterbegin', tag + ' ');
+    });
+    return { html: box.innerHTML, hits: hits.map(b => b >= 0 ? { id: 'hlp-' + b, section: section(blocks[b]) } : null) };
+  }
+  HISTO.findPassages = findPassages;
+  const errLabel = x => x.part === 'qcm' ? `${cut(x.q.q, 90)} → ${cut(x.q.opts[x.q.a], 70)}`
+    : x.part === 'tables' ? `${cut(x.r.l, 70)} → ${cut(x.r.r, 70)}` : `Mot mystère → ${x.d.w}`;
+  // Ouvre la fiche complète du chapitre : en tête, la liste des erreurs avec un lien vers leur passage surligné.
+  function openFicheFocus(ch, errs, focus) {
+    const f = completeFiche(ch); if (!f) return;
+    const { html, hits } = findPassages(f, errs);
+    const found = new Set(hits.filter(Boolean).map(h => h.id)).size;
+    const list = errs.map((x, i) => `<li><span class="hl-num">${i + 1}</span><span>${esc(errLabel(x))}</span>${hits[i]
+      ? `<button class="btn-link hl-go" data-hl="${hits[i].id}"><i class="fa-solid fa-arrow-down"></i> ${esc(hits[i].section ? cut(hits[i].section, 50) : 'Voir le passage')}</button>`
+      : '<span class="small muted">pas de passage précis : relisez la justification dans la correction</span>'}</li>`).join('');
+    modal(f.title, `<div class="hl-summary"><p class="eyebrow" style="margin:0 0 6px">Passages à relire pour vos erreurs</p>
+      <p class="small muted" style="margin:0 0 10px">${found} passage${found > 1 ? 's' : ''} surligné${found > 1 ? 's' : ''} dans la fiche pour ${plural(errs.length, 'erreur')} de ce chapitre. Cliquez sur une erreur pour aller à son passage.</p>
+      <ol class="hl-list">${list}</ol></div>
+      <div class="fiche">${html}<div class="source">Source : ${esc(f.src)}</div></div>`, [{ label: 'Fermer', value: true }], true);
+    const root = $('#modal-root');
+    const goTo = id => {
+      const el = root.querySelector('#' + id); if (!el) return;
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      el.classList.toggle('hl-flash', false); void el.offsetWidth; el.classList.toggle('hl-flash', true);
+    };
+    root.querySelectorAll('[data-hl]').forEach(b => b.onclick = () => goTo(b.dataset.hl));
+    if (focus != null && hits[focus]) setTimeout(() => goTo(hits[focus].id), 250);
+  }
   function examMistakes(ex) {
     const all = [];
     ex.qcm.forEach(({ q }) => {
@@ -1540,7 +1610,7 @@
           <span class="tag ${lv === 'prio' ? 'rv-prio' : lv === 'mid' ? 'rv-mid' : ''}">${lv === 'prio' ? 'À revoir en priorité' : lv === 'mid' ? 'À consolider' : 'Acquis'}</span>
           <span class="small muted">${c.ok} / ${c.n} justes · ${plural(c.err.length, 'erreur')}</span></div>
         <div class="bar"><span style="width:${Math.round(100 * c.rate)}%"></span></div>
-        ${lv !== 'ok' && f ? `<div class="rv-actions"><button class="btn btn-ghost btn-sm" data-rvf="${c.ch}"><i class="fa-solid fa-book-open"></i> Relire la fiche</button><a class="btn btn-ghost btn-sm" href="${pdf}" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i> PDF</a></div>` : ''}</div>`;
+        ${lv !== 'ok' && f ? `<div class="rv-actions"><button class="btn btn-ghost btn-sm" data-rvf="${c.ch}"><i class="fa-solid fa-highlighter"></i> Relire mes passages</button><a class="btn btn-ghost btn-sm" href="${pdf}" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i> PDF</a></div>` : ''}</div>`;
     };
     // 2. Astuces tirées des erreurs
     const tips = [];
@@ -1567,17 +1637,18 @@
     tips.push(ex.finalized ? 'Vos erreurs sont dans la liste « Erreurs » : refaites-les dans un ou deux jours, chacune en sort après deux réussites.'
       : "Enregistrez la note : vos erreurs rejoindront la liste « Erreurs », où chacune reste jusqu'à deux réussites.");
     // 3. Erreurs expliquées en bref, par chapitre
-    const line = x => {
+    const line = (x, i) => {
+      const pass = completeFiche(x.ch) ? `<button class="btn-link rv-pass" data-rvp="${x.ch}|${i}"><i class="fa-solid fa-book-open"></i> Voir le passage dans la fiche</button>` : '';
       const yours = x.blank ? '<span class="rv-blank">sans réponse</span>' : `vous : <s>${esc(cut(x.given, 90))}</s>`;
       if (x.part === 'qcm') {
         const why = firstSentence(x.q.exp);
-        return `<li><span class="rv-kind">QCM</span> ${esc(cut(x.q.q, 160))}<br><span class="rv-ans">${yours} · réponse attendue : <b>${esc(x.q.opts[x.q.a])}</b></span>${why ? `<div class="rv-why">${esc(why)}</div>` : ''}</li>`;
+        return `<li><span class="rv-kind">QCM</span> ${esc(cut(x.q.q, 160))}<br><span class="rv-ans">${yours} · réponse attendue : <b>${esc(x.q.opts[x.q.a])}</b></span>${why ? `<div class="rv-why">${esc(why)}</div>` : ''}${pass}</li>`;
       }
-      if (x.part === 'tables') return `<li><span class="rv-kind">Tableau</span> ${esc(x.r.l)} → <b>${esc(x.r.r)}</b><br><span class="rv-ans">${yours}</span>${x.r.note ? `<div class="rv-why">${esc(x.r.note)}</div>` : ''}</li>`;
-      return `<li><span class="rv-kind">Mot</span> ${esc(cut(x.d.d, 160))}<br><span class="rv-ans">${yours} · attendu : <b>${esc(x.d.w)}</b></span></li>`;
+      if (x.part === 'tables') return `<li><span class="rv-kind">Tableau</span> ${esc(x.r.l)} → <b>${esc(x.r.r)}</b><br><span class="rv-ans">${yours}</span>${x.r.note ? `<div class="rv-why">${esc(x.r.note)}</div>` : ''}${pass}</li>`;
+      return `<li><span class="rv-kind">Mot</span> ${esc(cut(x.d.d, 160))}<br><span class="rv-ans">${yours} · attendu : <b>${esc(x.d.w)}</b></span>${pass}</li>`;
     };
     const errBlocks = chs.filter(c => c.err.length).sort((a, b) => b.err.length - a.err.length).map(c =>
-      `<details class="rv-err"${chStyle(c.ch)}><summary><b>${esc(chLabel(c.ch))}</b> · ${plural(c.err.length, 'erreur')}</summary><ul>${c.err.map(line).join('')}</ul></details>`).join('');
+      `<details class="rv-err"${chStyle(c.ch)}><summary><b>${esc(chLabel(c.ch))}</b> · ${plural(c.err.length, 'erreur')}</summary><ul>${c.err.map((x, i) => line(x, i)).join('')}</ul></details>`).join('');
     return `<div class="card card-pad review">
       <p class="eyebrow">Bilan de la séance</p>
       <h3>${toReview.length ? `${plural(toReview.length, 'chapitre')} à retravailler` : 'Aucun chapitre en difficulté'}</h3>
@@ -1591,8 +1662,10 @@
     </div>`;
   }
   function bindReview(p) {
-    $$('[data-rvf]', p).forEach(b => b.onclick = () => { const f = completeFiche(b.dataset.rvf); if (f) openFiche(f); });
     const all = examMistakes(EXAM).filter(x => !x.ok);
+    const errsOf = ch => all.filter(x => x.ch === ch);
+    $$('[data-rvf]', p).forEach(b => b.onclick = () => openFicheFocus(b.dataset.rvf, errsOf(b.dataset.rvf)));
+    $$('[data-rvp]', p).forEach(b => b.onclick = () => { const [ch, i] = b.dataset.rvp.split('|'); openFicheFocus(ch, errsOf(ch), +i); });
     const incs = [...new Set(all.map(x => x.q && ficheOf(x.q)).filter(Boolean))].sort((a, b) => (b.freq || 0) - (a.freq || 0));
     $$('[data-rvi]', p).forEach(b => b.onclick = () => openFiche(incs[+b.dataset.rvi]));
   }
